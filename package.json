@@ -1,0 +1,9 @@
+{
+  "name": "stat253-site",
+  "private": true,
+  "scripts": {
+    "check": "python3 -m unittest discover -s tests && node --test tests/*.test.mjs && python3 scripts/build.py",
+    "build": "python3 scripts/build.py",
+    "preview": "python3 scripts/preview.py"
+  }
+}

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3.2: Unions and Intersections of Events</title>
+    <!-- September 2026: removed external fonts, math typesetting, and syntax-highlighting dependencies. System fonts and native MathML keep these pages self-contained. -->
+    <style>
+        :root {
+            --primary: #0466c8;
+            --primary-light: #e0f2fe;
+            --accent: #0353a4;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --success: #38b000;
+            --warning: #ffbe0b;
+            --info: #4361ee;
+            --danger: #dc3545;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+        }
+        
+        /* Global font and layout setup */
+        html {
+            font-size: 100%;
+            box-sizing: border-box;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #333333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Heading styles */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 1.5em;
+            margin-bottom: 0.75em;
+            color: #222222;
+        }
+        
+        h1 {
+            font-size: 2.25rem;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 { font-size: 1.875rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+        
+        /* Responsive media elements */
+        img, video, iframe {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .definition-box {
+            background-color: var(--primary-light);
+            border-left: 5px solid var(--primary);
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .example-box {
+            background-color: #fff8e6;
+            border-left: 5px solid var(--warning);
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .formula-box {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .venn-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .venn-diagram-simple {
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .simple-venn {
+            margin: 15px 0;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        
+        .data-table th,
+        .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .data-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .highlight-union {
+            background-color: rgba(255, 190, 11, 0.3) !important;
+        }
+        
+        .highlight-intersection {
+            background-color: rgba(255, 190, 11, 0.6) !important;
+        }
+        
+        .interactive-die {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .die-grid {
+            display: grid;
+            /* minmax(0, 1fr), not 1fr: a bare 1fr track will not shrink below
+               its content, so six 50px faces plus the gaps forced the page 47px
+               wider than a 350px phone column and the whole page scrolled
+               sideways. Measured 2026-09-07. */
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .die-number {
+            width: 100%;
+            max-width: 50px;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .die-number:hover {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .in-a {
+            background-color: rgba(4, 102, 200, 0.3) !important;
+            border-color: var(--primary) !important;
+        }
+        
+        .in-b {
+            background-color: rgba(56, 176, 0, 0.3) !important;
+            border-color: var(--success) !important;
+        }
+        
+        .in-both {
+            background-color: rgba(255, 190, 11, 0.6) !important;
+            border-color: var(--warning) !important;
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        /* Table wrapper for horizontal scrolling */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .results-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--info);
+            display: none;
+        }
+        
+        .results-panel.show {
+            display: block;
+        }
+        
+        /* Venn diagram styles */
+        .venn-explorer svg {
+            width: 100%;
+            height: auto;
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .highlight path {
+            fill: #ffcc4d !important;
+            stroke: #333;
+            stroke-width: 2px;
+        }
+        
+        .dimmed path {
+            fill: #e0e0e0 !important;
+            stroke: #bbb;
+            stroke-width: 1px;
+        }
+        
+        .venn-area {
+            cursor: pointer;
+        }
+        
+        .venn-area:hover path {
+            stroke-width: 2px;
+            stroke: var(--primary);
+        }
+        
+        /* Code and monospace styling */
+        pre, code {
+            font-family: 'Roboto Mono', "Courier New", monospace;
+            font-size: 0.9375rem;
+            background-color: #f4f4f4;
+            border-radius: 4px;
+        }
+        
+        code {
+            padding: 0.2em 0.4em;
+        }
+        
+        pre {
+            padding: 1em;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        
+        /* Links */
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Paragraphs and content width for readability */
+        p, ul, ol, dl, blockquote {
+            margin-bottom: 1em;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        
+        /* Math rendering compatibility */
+        .katex {
+            font-size: 1.1em !important;
+        }
+        
+        /* Mobile-first responsive design */
+        @media (max-width: 480px) {
+            body {
+                font-size: 0.9rem;
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .venn-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .venn-diagram-simple {
+                min-width: 200px;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-buttons .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .data-table {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) and (min-width: 481px) {
+            h1 {
+                font-size: 1.875rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .venn-container {
+                flex-direction: column;
+            }
+            
+            .venn-diagram-simple {
+                min-width: 250px;
+            }
+            
+            .card {
+                padding: 18px;
+            }
+        }
+        
+        @media (hover: none) and (pointer: coarse) {
+            .die-number:hover,
+            .btn:hover,
+            .venn-area:hover {
+                transform: none;
+            }
+        }
+
+.predict-reveals { margin: 1.5rem 0; padding: 1.1rem; border: 1px solid #dfe3e8; border-radius: 6px; background: #fff; color: #202124; }
+/* Native mathematics and predict-reveals follow Section 3.1 Parts A and B. */
+math { font-family: "Cambria Math", "STIX Two Math", serif; }
+math[display="block"] { display: block; max-width: 100%; overflow-x: auto; padding: 0.5rem 0; }
+.check { border: 1px solid #dfe3e8; border-radius: 5px; margin-bottom: 0.7rem; background: #fff; }
+.check > summary { padding: 0.75rem 1rem; cursor: pointer; font-weight: 700; color: #1f3864; background: #f4f6f9; border-radius: 4px; list-style-position: inside; }
+.check > summary:hover { background: #e9eef5; }
+.check[open] > summary { border-bottom: 1px solid #dfe3e8; border-radius: 4px 4px 0 0; }
+.check .body { padding: 0.9rem 1rem; color: #202124; }
+.check .body p:last-child { margin-bottom: 0; }
+summary:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; box-shadow: 0 0 0 1px #202124; }
+.course-explorer { width: 100%; height: 1050px; border: 1px solid #c7d0dd; border-radius: 6px; }
+@media (max-width: 640px) { .course-explorer { height: 1550px; } }
+    </style>
+</head>
+<body>
+    <h1>Section 3.2: Unions and Intersections of Events</h1>
+    
+    
+    <div class="card">
+        <h2>Compound Events: Building Complex Events from Simple Ones</h2>
+        <p>Events can often be viewed as compositions of two or more other events. These are called <strong>compound events</strong>, and they can be formed in two fundamental ways.</p>
+        
+        <div class="definition-box">
+            <h3>Union of Events (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cup B</annotation></semantics></math>)</h3>
+            <p><strong>Definition:</strong> The event that occurs if <em>either A or B (or both)</em> occurs on a single performance of the experiment.</p>
+            <p><strong>In other words:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cup B</annotation></semantics></math> consists of all sample points that belong to A or B or both.</p>
+        </div>
+        
+        <div class="definition-box">
+            <h3>Intersection of Events (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cap B</annotation></semantics></math>)</h3>
+            <p><strong>Definition:</strong> The event that occurs if <em>both A and B</em> occur on a single performance of the experiment.</p>
+            <p><strong>In other words:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cap B</annotation></semantics></math> consists of all sample points belonging to both A and B.</p>
+        </div>
+    </div>
+    <div class="card">
+        <h2>Optional video: Basics of Probability: Unions, Intersections, and Complements</h2>
+        <p>15:15 · English captions available. This video provides another explanation of the section's ideas. The worked examples and activities on this page cover the material without requiring the video.</p>
+        <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 800px; margin: 1rem auto;">
+            <iframe src="https://www.youtube-nocookie.com/embed/B1v9OeCTlu0" title="Basics of Probability: Unions, Intersections, and Complements (15:15)" data-video-review="2026-09-04" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px;"></iframe>
+        </div>
+        <p><a href="https://www.youtube.com/watch?v=B1v9OeCTlu0" target="_blank" rel="noopener">Open Basics of Probability: Unions, Intersections, and Complements on YouTube</a>.</p>
+    </div>
+    
+    <div class="card">
+        <h2>Venn Diagrams: Visualizing Unions and Intersections</h2>
+        <div class="venn-container">
+            <div class="venn-diagram-simple">
+                <h4>Union: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cup B</annotation></semantics></math></h4>
+                <div class="simple-venn">
+                    <svg width="250" height="150" viewBox="0 0 250 150" role="img" aria-labelledby="venn-union-title venn-union-desc">
+                <title id="venn-union-title">Union of A and B</title>
+                <desc id="venn-union-desc">Venn diagram with two overlapping circles, A and B, inside a rectangle for the sample space. Both circles are shaded completely, including the part where they overlap. Only the area outside both circles is unshaded, so the union of A and B holds every sample point in A, in B, or in both.</desc>
+                        <defs>
+                            <clipPath id="unionClip">
+                                <circle cx="85" cy="75" r="50"/>
+                                <circle cx="165" cy="75" r="50"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Background rectangle -->
+                        <rect x="20" y="20" width="210" height="110" fill="none" stroke="black" stroke-width="2" rx="8"/>
+                        <!-- Union shading -->
+                        <rect x="20" y="20" width="210" height="110" fill="#ffcccc" clip-path="url(#unionClip)"/>
+                        <!-- Circles -->
+                        <circle cx="85" cy="75" r="50" fill="none" stroke="black" stroke-width="2"/>
+                        <circle cx="165" cy="75" r="50" fill="none" stroke="black" stroke-width="2"/>
+                        <!-- Labels -->
+                        <text x="60" y="80" font-size="18" font-weight="bold" fill="black">A</text>
+                        <text x="190" y="80" font-size="18" font-weight="bold" fill="black">B</text>
+                    </svg>
+                </div>
+                <p><strong>Shaded:</strong> All points in A or B</p>
+            </div>
+            
+            <div class="venn-diagram-simple">
+                <h4>Intersection: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cap B</annotation></semantics></math></h4>
+                <div class="simple-venn">
+                    <svg width="250" height="150" viewBox="0 0 250 150" role="img" aria-labelledby="venn-intersect-title venn-intersect-desc">
+                <title id="venn-intersect-title">Intersection of A and B</title>
+                <desc id="venn-intersect-desc">Venn diagram with two overlapping circles, A and B, inside a rectangle for the sample space. Only the region where the two circles overlap is shaded. The rest of A, the rest of B, and the area outside both circles are unshaded, so the intersection of A and B holds only sample points in both events.</desc>
+                        <defs>
+                            <clipPath id="circleA">
+                                <circle cx="85" cy="75" r="50"/>
+                            </clipPath>
+                            <clipPath id="circleB">
+                                <circle cx="165" cy="75" r="50"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Background rectangle -->
+                        <rect x="20" y="20" width="210" height="110" fill="none" stroke="black" stroke-width="2" rx="8"/>
+                        <!-- Intersection shading -->
+                        <circle cx="165" cy="75" r="50" fill="#ffcccc" clip-path="url(#circleA)"/>
+                        <!-- Circles -->
+                        <circle cx="85" cy="75" r="50" fill="none" stroke="black" stroke-width="2"/>
+                        <circle cx="165" cy="75" r="50" fill="none" stroke="black" stroke-width="2"/>
+                        <!-- Labels -->
+                        <text x="60" y="80" font-size="18" font-weight="bold" fill="black">A</text>
+                        <text x="190" y="80" font-size="18" font-weight="bold" fill="black">B</text>
+                    </svg>
+                </div>
+                <p><strong>Shaded:</strong> Only points in both A and B</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Experiment Simulator: Die Toss</h2>
+        
+        <div class="example-box">
+            <h4>The Experiment:</h4>
+            <p>We roll a single fair six-sided die and observe the number that appears on the top face. The sample space contains six equally likely outcomes: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S = \{1, 2, 3, 4, 5, 6\}</annotation></semantics></math>, each with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{6}</annotation></semantics></math>.</p>
+            
+            <h4>Define the Events:</h4>
+            <p><strong>Event A:</strong> "Roll an even number" = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2, 4, 6\}</annotation></semantics></math></p>
+            <p><strong>Event B:</strong> "Roll a number less than or equal to 3" = <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1, 2, 3\}</annotation></semantics></math></p>
+            
+            <p><strong>Set Notation Connection:</strong> The symbol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∪</mi><annotation encoding="application/x-tex">\cup</annotation></semantics></math> means "union" (OR), while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∩</mi><annotation encoding="application/x-tex">\cap</annotation></semantics></math> means "intersection" (AND). So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cup B</annotation></semantics></math> represents outcomes in either event A or event B (or both), while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \cap B</annotation></semantics></math> represents outcomes in both events simultaneously.</p>
+        </div>
+        
+        <div class="interactive-die">
+            <h4>Experiment Simulator</h4>
+            <p>Click the buttons below to see which numbers belong to each event:</p>
+            
+            <div class="control-buttons">
+                <button class="btn btn-primary" onclick="showEvent('A')">Show Event A (Even)</button>
+                <button class="btn btn-success" onclick="showEvent('B')">Show Event B (≤ 3)</button>
+                <button class="btn btn-info" onclick="showEvent('union')">Show A ∪ B</button>
+                <button class="btn btn-danger" onclick="showEvent('intersection')">Show A ∩ B</button>
+                <button class="btn btn-secondary" onclick="showEvent('clear')">Clear All</button>
+            </div>
+            
+            <div class="die-grid">
+                <div class="die-number" data-number="1">1</div>
+                <div class="die-number" data-number="2">2</div>
+                <div class="die-number" data-number="3">3</div>
+                <div class="die-number" data-number="4">4</div>
+                <div class="die-number" data-number="5">5</div>
+                <div class="die-number" data-number="6">6</div>
+            </div>
+            
+            <div id="results" class="results-panel">
+                <h4 id="resultTitle"></h4>
+                <p id="resultDescription"></p>
+                <p id="resultProbability"></p>
+                <p id="resultNotation"></p>
+            </div>
+        </div>
+        
+        <div class="formula-box">
+            <h4>Solution Summary:</h4>
+            <p><strong>Union:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A \cup B = \{1, 2, 3, 4, 6\}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>≈</mo><mn>0.833</mn></mrow><annotation encoding="application/x-tex">P(A \cup B) = \frac{5}{6} \approx 0.833</annotation></semantics></math></p>
+            <p><strong>Intersection:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A \cap B = \{2\}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>≈</mo><mn>0.167</mn></mrow><annotation encoding="application/x-tex">P(A \cap B) = \frac{1}{6} \approx 0.167</annotation></semantics></math></p>
+            <p><em>The union includes all outcomes that satisfy either condition, while the intersection includes only outcomes that satisfy both conditions.</em></p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Real-World Application: Birth Mother Study</h2>
+        <div class="example-box">
+            <p><strong>Study:</strong> <em>Family Planning Perspectives</em> analyzed over 200,000 births in New Jersey, investigating the link between mother's race and age at birth.</p>
+            
+            <div class="table-container">
+                <table class="data-table" id="birthTable">
+                <tr>
+                    <th rowspan="2">Maternal Age</th>
+                    <th colspan="2">Race</th>
+                </tr>
+                <tr>
+                    <th>White</th>
+                    <th>Black</th>
+                </tr>
+                <tr>
+                    <td>≤ 17 years</td>
+                    <td class="cell" data-event="A B">2%</td>
+                    <td class="cell" data-event="B">2%</td>
+                </tr>
+                <tr>
+                    <td>18-19 years</td>
+                    <td class="cell" data-event="A B">3%</td>
+                    <td class="cell" data-event="B">2%</td>
+                </tr>
+                <tr>
+                    <td>20-29 years</td>
+                    <td class="cell" data-event="A">41%</td>
+                    <td class="cell" data-event="">12%</td>
+                </tr>
+                <tr>
+                    <td>≥ 30 years</td>
+                    <td class="cell" data-event="A">33%</td>
+                    <td class="cell" data-event="">5%</td>
+                </tr>
+                </table>
+            </div>
+            
+            <p><strong>Define Events:</strong></p>
+            <p><strong>A:</strong> Birth mother is white</p>
+            <p><strong>B:</strong> Mother was a teenager (≤ 19 years) when giving birth</p>
+            
+            <div class="control-buttons">
+                <button class="btn btn-primary" onclick="highlightTable('A')">Highlight Event A</button>
+                <button class="btn btn-success" onclick="highlightTable('B')">Highlight Event B</button>
+                <button class="btn btn-info" onclick="highlightTable('union')">Highlight A ∪ B</button>
+                <button class="btn btn-danger" onclick="highlightTable('intersection')">Highlight A ∩ B</button>
+                <button class="btn btn-secondary" onclick="highlightTable('clear')">Clear Highlights</button>
+            </div>
+            
+            <div id="table-results" class="results-panel">
+                <h4 id="tableResultTitle"></h4>
+                <p id="tableResultNotation"></p>
+                <p id="tableResultCalculation"></p>
+            </div>
+        </div>
+        
+        <div class="formula-box">
+            <h4>Probability Calculations:</h4>
+            <p><strong>P(A):</strong> Sum all "White" percentages = 2% + 3% + 41% + 33% = <strong>79%</strong></p>
+            <p><strong>P(B):</strong> Sum all "Teenager" percentages = 2% + 3% + 2% + 2% = <strong>9%</strong></p>
+            <p><strong>P(A ∪ B):</strong> White OR Teenager = 2% + 3% + 41% + 33% + 2% + 2% = <strong>83%</strong></p>
+            <p><strong>P(A ∩ B):</strong> White AND Teenager = 2% + 3% = <strong>5%</strong></p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Venn Diagram Explorer</h2>
+        <p>Choose A ∪ B, then A ∩ B in the event menu. Predict which regions will be included before changing the selection. Regions represent membership; use the displayed weights to compare probabilities.</p>
+        <p><a href="../section-3-4-explorer/?mode=3.4" target="_blank" rel="noopener">Open the Venn diagram explorer in a new tab</a>.</p>
+        <iframe class="course-explorer" src="../section-3-4-explorer/?mode=3.4" title="Unions and intersections: Venn diagram explorer" loading="lazy"></iframe>
+    </div>
+    
+    <div class="card">
+        <h2>Key Strategies for Finding Unions and Intersections</h2>
+        
+        <div class="definition-box">
+            <h3>Step-by-Step Approach:</h3>
+            <ol>
+                <li><strong>Identify the Sample Space:</strong> List all possible outcomes</li>
+                <li><strong>Define Each Event:</strong> Determine which sample points belong to each event</li>
+                <li><strong>For Union (A ∪ B):</strong> Include sample points in A, B, or both</li>
+                <li><strong>For Intersection (A ∩ B):</strong> Include only sample points in both A and B</li>
+                <li><strong>Calculate Probability:</strong> Sum the probabilities of relevant sample points</li>
+            </ol>
+        </div>
+        
+        <div class="example-box">
+            <h4>Key Insights:</h4>
+            <ul>
+                <li><strong>Union = "OR":</strong> At least one event occurs</li>
+                <li><strong>Intersection = "AND":</strong> Both events occur simultaneously</li>
+                <li><strong>Venn Diagrams:</strong> Visual tools to avoid counting errors</li>
+                <li><strong>Two-Way Tables:</strong> Organize complex probability scenarios</li>
+            </ul>
+        </div>
+        
+        <div class="highlight-insight">
+            <h4>Next Steps</h4>
+            <p>Now that you understand unions and intersections, you're ready to explore complementary events in Section 3.3, where we'll learn how "what doesn't happen" can simplify complex probability calculations!</p>
+        </div>
+    </div>
+    
+
+    <section class="card predict-reveals" aria-labelledby="predict-heading">
+        <h2 id="predict-heading">Predict, then check</h2>
+        <p>Make a prediction before opening each answer. Return to these questions after working through the page.</p>
+        <details class="check"><summary>On a fair die, A is even and B is at most three. Which outcomes belong to both?</summary><div class="body"><p>Only 2 is both even and at most three. Thus A ∩ B = {2} and P(A ∩ B) = 1/6. The word both tells you to find the intersection.</p></div></details>
+        <details class="check"><summary>For those same events, does A or B include a roll of two?</summary><div class="body"><p>Yes. Probability uses inclusive or: an outcome may satisfy either condition or both. The union is {1, 2, 3, 4, 6}, so its probability is 5/6.</p></div></details>
+        <details class="check"><summary>If a point lies in all three circles of a Venn diagram, does it also belong to A ∩ B?</summary><div class="body"><p>Yes. A ∩ B requires membership in A and B, without excluding C. The smaller region called A and B only excludes C. Keep that extra word only in mind when selecting regions.</p></div></details>
+    </section>
+<script>
+        const eventDefinitions = {
+            A: { 
+                numbers: [2, 4, 6], 
+                color: 'in-a', 
+                name: 'Event A (Even Numbers)', 
+                description: 'Numbers: {2, 4, 6}', 
+                probability: '3/6 = 1/2',
+                notation: 'P(A) = P({2, 4, 6}) = 3/6 = 1/2'
+            },
+            B: { 
+                numbers: [1, 2, 3], 
+                color: 'in-b', 
+                name: 'Event B (≤ 3)', 
+                description: 'Numbers: {1, 2, 3}', 
+                probability: '3/6 = 1/2',
+                notation: 'P(B) = P({1, 2, 3}) = 3/6 = 1/2'
+            },
+            union: { 
+                numbers: [1, 2, 3, 4, 6], 
+                color: 'in-a', 
+                name: 'Union: A ∪ B', 
+                description: 'Numbers: {1, 2, 3, 4, 6}', 
+                probability: '5/6 ≈ 0.833',
+                notation: 'P(A ∪ B) = P({1, 2, 3, 4, 6}) = 5/6'
+            },
+            intersection: { 
+                numbers: [2], 
+                color: 'in-both', 
+                name: 'Intersection: A ∩ B', 
+                description: 'Numbers: {2}', 
+                probability: '1/6 ≈ 0.167',
+                notation: 'P(A ∩ B) = P({2}) = 1/6'
+            }
+        };
+
+        function showEvent(eventType) {
+            // Clear all highlights
+            document.querySelectorAll('.die-number').forEach(num => {
+                num.className = 'die-number';
+            });
+            
+            const resultsPanel = document.getElementById('results');
+            
+            if (eventType === 'clear') {
+                resultsPanel.classList.remove('show');
+                return;
+            }
+            
+            const event = eventDefinitions[eventType];
+            
+            // Highlight relevant numbers
+            event.numbers.forEach(num => {
+                const element = document.querySelector(`[data-number="${num}"]`);
+                element.classList.add(event.color);
+            });
+            
+            // Show results
+            document.getElementById('resultTitle').textContent = event.name;
+            document.getElementById('resultDescription').textContent = event.description;
+            document.getElementById('resultProbability').textContent = `Probability: ${event.probability}`;
+            document.getElementById('resultNotation').textContent = `Set Notation: ${event.notation}`;
+            resultsPanel.classList.add('show');
+        }
+
+        function highlightTable(eventType) {
+            // Clear all highlights
+            document.querySelectorAll('.cell').forEach(cell => {
+                cell.classList.remove('highlight-union', 'highlight-intersection');
+            });
+            
+            const tableResults = document.getElementById('table-results');
+            const titleElement = document.getElementById('tableResultTitle');
+            const notationElement = document.getElementById('tableResultNotation');
+            const calculationElement = document.getElementById('tableResultCalculation');
+            
+            if (eventType === 'clear') {
+                tableResults.classList.remove('show');
+                return;
+            }
+            
+            document.querySelectorAll('.cell').forEach(cell => {
+                const events = cell.dataset.event;
+                
+                if (eventType === 'A' && events.includes('A')) {
+                    cell.classList.add('highlight-union');
+                } else if (eventType === 'B' && events.includes('B')) {
+                    cell.classList.add('highlight-union');
+                } else if (eventType === 'union' && (events.includes('A') || events.includes('B'))) {
+                    cell.classList.add('highlight-union');
+                } else if (eventType === 'intersection' && events.includes('A') && events.includes('B')) {
+                    cell.classList.add('highlight-intersection');
+                }
+            });
+            
+            // Show appropriate results
+            const tableEventInfo = {
+                'A': {
+                    title: 'Event A: White Mothers',
+                    notation: 'P(A) = P(White Mother)',
+                    calculation: 'Sum all White percentages: 2% + 3% + 41% + 33% = 79%'
+                },
+                'B': {
+                    title: 'Event B: Teenage Mothers',
+                    notation: 'P(B) = P(Teenage Mother)',
+                    calculation: 'Sum all Teenage percentages: 2% + 3% + 2% + 2% = 9%'
+                },
+                'union': {
+                    title: 'Union: A ∪ B (White OR Teenage)',
+                    notation: 'P(A ∪ B) = P(White OR Teenage)',
+                    calculation: 'All highlighted cells: 2% + 3% + 41% + 33% + 2% + 2% = 83%'
+                },
+                'intersection': {
+                    title: 'Intersection: A ∩ B (White AND Teenage)',
+                    notation: 'P(A ∩ B) = P(White AND Teenage)',
+                    calculation: 'Only cells in both events: 2% + 3% = 5%'
+                }
+            };
+            
+            const info = tableEventInfo[eventType];
+            if (info) {
+                titleElement.textContent = info.title;
+                notationElement.textContent = info.notation;
+                calculationElement.textContent = info.calculation;
+                tableResults.classList.add('show');
+            }
+        }
+
+    </script>
+</body>
+</html>

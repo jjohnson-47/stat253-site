@@ -1,0 +1,174 @@
+{
+  "course": "STAT A253",
+  "site_url": "https://jjohnson-47.github.io/stat253-site/",
+  "items": [
+    {
+      "id": "monty-hall-game",
+      "title": "Monty Hall Conditional Probability Lab",
+      "route": "interactive/monty-hall-game/",
+      "height": 900
+    },
+    {
+      "id": "poker-break",
+      "title": "\ud83c\udccf Poker Break",
+      "route": "interactive/poker-break/",
+      "height": 900
+    },
+    {
+      "id": "r-guide-probability",
+      "title": "R Guide for Chapter 3: Probability",
+      "route": "interactive/r-guide-probability/",
+      "height": 900
+    },
+    {
+      "id": "section-3-1-overview",
+      "title": "Section 3.1: Events, Sample Spaces, and Probability",
+      "route": "interactive/section-3-1-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-1-part-a",
+      "title": "Section 3.1 Part A: Events, Sample Spaces, and Probability",
+      "route": "interactive/section-3-1-part-a/",
+      "height": 900
+    },
+    {
+      "id": "section-3-1-part-b",
+      "title": "Section 3.1 Part B: Counting Rules and Assigning Probabilities",
+      "route": "interactive/section-3-1-part-b/",
+      "height": 900
+    },
+    {
+      "id": "section-3-2-overview",
+      "title": "Section 3.2: Unions and Intersections of Events",
+      "route": "interactive/section-3-2-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-3-overview",
+      "title": "Section 3.3: Complementary Events",
+      "route": "interactive/section-3-3-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-4-explorer",
+      "title": "Section 3.4: Three-Event Probability Explorer",
+      "route": "interactive/section-3-4-explorer/",
+      "height": 900
+    },
+    {
+      "id": "section-3-4-overview",
+      "title": "Section 3.4: The Additive Rule and Mutually Exclusive Events",
+      "route": "interactive/section-3-4-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-5-overview",
+      "title": "Section 3.5: Conditional Probability",
+      "route": "interactive/section-3-5-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-6-overview",
+      "title": "Section 3.6: Multiplicative Rule and Independent Events",
+      "route": "interactive/section-3-6-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-7-overview",
+      "title": "Section 3.7: Additional Counting Rules",
+      "route": "interactive/section-3-7-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-3-8-overview",
+      "title": "Section 3.8: Bayes' Rule",
+      "route": "interactive/section-3-8-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-4-1-overview",
+      "title": "Section 4.1 - Two Types of Random Variables | STAT A253",
+      "route": "interactive/section-4-1-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-4-2-overview",
+      "title": "Section 4.2 - Probability Distributions for Discrete Random Variables | STAT A253",
+      "route": "interactive/section-4-2-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-4-3-overview",
+      "title": "Section 4.3 - Expected Values of Discrete Random Variables | STAT A253",
+      "route": "interactive/section-4-3-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-4-4-overview",
+      "title": "Section 4.4 - The Binomial Random Variable | STAT A253",
+      "route": "interactive/section-4-4-overview/",
+      "height": 900
+    },
+    {
+      "id": "section-4-5-overview",
+      "title": "Section 4.5 - The Poisson Random Variable | STAT A253",
+      "route": "interactive/section-4-5-overview/",
+      "height": 900
+    },
+    {
+      "id": "week3-overview",
+      "title": "Chapter 3: Probability",
+      "route": "interactive/week3-overview/",
+      "height": 900
+    },
+    {
+      "id": "week4-overview",
+      "title": "Chapter 4: Random Variables",
+      "route": "interactive/week4-overview/",
+      "height": 900
+    },
+    {
+      "id": "relative-frequency",
+      "title": "Relative Frequency Lab",
+      "route": "interactive/relative-frequency/",
+      "height": 900
+    },
+    {
+      "id": "expected-value-lab",
+      "title": "Expected Value Convergence Lab",
+      "route": "interactive/expected-value-lab/",
+      "height": 1880
+    },
+    {
+      "id": "distribution-builder",
+      "title": "Distribution Builder",
+      "route": "interactive/distribution-builder/",
+      "height": 1770
+    },
+    {
+      "id": "countable-or-measurable",
+      "title": "Countable or Measurable",
+      "route": "interactive/countable-or-measurable/",
+      "height": 1750
+    },
+    {
+      "id": "same-mean-different-spread",
+      "title": "Same Mean, Different Spread",
+      "route": "interactive/same-mean-different-spread/",
+      "height": 1580
+    },
+    {
+      "id": "section-5-3-normal-explorer",
+      "title": "Normal Area Explorer",
+      "route": "interactive/section-5-3-normal-explorer/",
+      "height": 1834
+    },
+    {
+      "id": "section-5-5-binomial-normal",
+      "title": "Normal Approximation to the Binomial",
+      "route": "interactive/section-5-5-binomial-normal/",
+      "height": 1905
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4 Overview - Random Variables | STAT A253</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            /* Was 30px with a 2.5em title over a 40px content pad, which put the
+               first paragraph 304px down. The Blackboard reading panel is 720px,
+               so that was a shade over 40 percent of it spent before the page
+               said anything. Measured 2026-09-07. */
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            font-weight: 300;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 24px;
+        }
+
+        .overview-section {
+            margin-bottom: 40px;
+        }
+
+        .overview-section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .learning-objectives {
+            background: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .learning-objectives h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .emoji {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .objectives-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objectives-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .objectives-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .section-card {
+            background: white;
+            border: 2px solid #e74c3c;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #c0392b;
+        }
+
+        .section-card h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .section-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .section-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .section-link:hover {
+            background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+            transform: scale(1.05);
+        }
+
+        .week-topics {
+            background: linear-gradient(135deg, #f7f9fc 0%, #e8f4f8 100%);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .topic-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #9b59b6;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .topic-item h4 {
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .tools-section {
+            margin-bottom: 0;
+        }
+
+        .tool-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .tool-list li {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .tool-list a {
+            color: #1f618d;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Chapter 4 Overview</h1>
+            <div class="subtitle">Introduction to Random Variables</div>
+        </div>
+
+        <div class="content">
+            <div class="overview-section">
+                <h2>Introduction to Chapter 4</h2>
+                <p>This chapter marks a significant transition in our statistical journey as we move from basic probability concepts to the powerful world of random variables. Random variables provide the mathematical framework that connects probability theory to real-world data analysis and statistical inference.</p>
+            </div>
+
+            <div class="learning-objectives">
+                <h3>Learning Objectives</h3>
+                <ul class="objectives-list">
+                    <li>Understand the concept and definition of random variables</li>
+                    <li>Distinguish between discrete and continuous random variables</li>
+                    <li>Work with probability distributions and their properties</li>
+                    <li>Calculate expected values and variances for discrete random variables</li>
+                    <li>Apply random variable concepts to real-world scenarios</li>
+                    <li>Interpret the meaning of expected value and variance in practical contexts</li>
+                </ul>
+            </div>
+
+            <div class="week-topics">
+                <h3>Key Topics in This Chapter</h3>
+                <div class="topics-grid">
+                    <div class="topic-item">
+                        <h4>Random Variables</h4>
+                        <p>Mathematical functions that assign numerical values to outcomes of random experiments</p>
+                    </div>
+                    <div class="topic-item">
+                        <h4>Discrete vs Continuous</h4>
+                        <p>Understanding the fundamental distinction between countable and uncountable random variables</p>
+                    </div>
+                    <div class="topic-item">
+                        <h4>Expected Value</h4>
+                        <p>The long-run average value of a random variable - a measure of central tendency</p>
+                    </div>
+                    <div class="topic-item">
+                        <h4>Variance & Standard Deviation</h4>
+                        <p>Measures of variability that quantify how spread out the values of a random variable are</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <h2>Course Sections</h2>
+                <div class="section-grid">
+                    <div class="section-card">
+                        <h3>Section 4.1</h3>
+                        <p><strong>Introduction to Random Variables</strong></p>
+                        <p>Learn the fundamental concepts of random variables, their notation, and how they connect probability to numerical outcomes.</p>
+                        <a href="../section-4-1-overview/" class="section-link">Start Section 4.1</a>
+                    </div>
+                    <div class="section-card">
+                        <h3>Section 4.2</h3>
+                        <p><strong>Probability Distributions</strong></p>
+                        <p>Dive deep into probability distributions for discrete random variables, with hands-on R examples and real-world applications.</p>
+                        <a href="../section-4-2-overview/" class="section-link">Start Section 4.2</a>
+                    </div>
+                    <div class="section-card">
+                        <h3>Section 4.3</h3>
+                        <p><strong>Expected Values</strong></p>
+                        <p>Master the calculation and interpretation of expected values and variance for discrete random variables.</p>
+                        <a href="../section-4-3-overview/" class="section-link">Start Section 4.3</a>
+                    </div>
+                    <div class="section-card">
+                        <h3>Section 4.4</h3>
+                        <p><strong>Binomial Random Variable</strong></p>
+                        <p>Explore the most important discrete distribution with comprehensive R examples and interactive tools.</p>
+                        <a href="../section-4-4-overview/" class="section-link">Start Section 4.4</a>
+                    </div>
+                    <div class="section-card">
+                        <h3>Section 4.5</h3>
+                        <p><strong>Poisson Random Variable</strong></p>
+                        <p>Master the distribution of rare events with real-world applications and approximation techniques.</p>
+                        <a href="../section-4-5-overview/" class="section-link">Start Section 4.5</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-section tools-section">
+                <h2>Interactive tools</h2>
+                <p>Each tool opens in a new tab. Use it while you work through the section it serves.</p>
+                <ul class="tool-list">
+                    <li><a href="../countable-or-measurable/" target="_blank" rel="noopener">Countable or Measurable</a> (Section 4.1): sort real quantities into discrete or continuous and read the reason for each.</li>
+                    <li><a href="../distribution-builder/" target="_blank" rel="noopener">Distribution Builder</a> (Sections 4.2 and 4.3): build a probability table the page checks for validity, then read its expected value and standard deviation.</li>
+                    <li><a href="../expected-value-lab/" target="_blank" rel="noopener">Expected Value Convergence Lab</a> (Section 4.3): predict the long-run average, then run many trials and watch the running average settle near E(X).</li>
+                    <li><a href="../same-mean-different-spread/" target="_blank" rel="noopener">Same Mean, Different Spread</a> (Section 4.3): move probability between values and watch the spread change while the expected value stays the same.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

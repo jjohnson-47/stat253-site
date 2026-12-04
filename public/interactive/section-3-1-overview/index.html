@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 3.1: Events, Sample Spaces, and Probability</title>
+    <!-- September 2026: removed external fonts, math typesetting, and syntax-highlighting dependencies. System fonts and native MathML keep these pages self-contained. -->
+    <style>
+        :root {
+            --primary: #0466c8;
+            --primary-light: #e0f2fe;
+            --accent: #0353a4;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --success: #38b000;
+            --warning: #ffbe0b;
+            --info: #4361ee;
+            --danger: #dc3545;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+        }
+        
+        /* Global font and layout setup */
+        html {
+            font-size: 100%;
+            box-sizing: border-box;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #333333;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        /* Heading styles */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 1.5em;
+            margin-bottom: 0.75em;
+            color: #222222;
+        }
+        
+        h1 {
+            font-size: 2.25rem;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 { font-size: 1.875rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+        
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+        }
+        
+        .step-card h2 {
+            font-size: 1.875rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .action-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .sub-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        .sub-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .sub-section h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+        
+        .highlight-confirmed {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .highlight-insight {
+            background: linear-gradient(135deg, #cce7ff, #b3d9ff);
+            border: 2px solid var(--info);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .highlight-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid var(--warning);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .highlight-danger {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border: 2px solid var(--danger);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .formula-display {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 20px 0;
+        }
+        
+        .data-table th,
+        .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .data-table th {
+            background: linear-gradient(135deg, var(--dark), #34495e);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .data-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .question-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .question-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .question-header:hover {
+            background-color: var(--accent);
+        }
+        
+        .question-header::after {
+            content: "▼";
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .question-header.active::after {
+            transform: rotate(180deg);
+        }
+        
+        .question-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background-color: var(--light);
+        }
+        
+        .question-content.show {
+            padding: 20px;
+            max-height: 800px;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .key-terms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .term-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--info);
+        }
+        
+        .term-title {
+            font-weight: bold;
+            color: var(--info);
+            margin-bottom: 8px;
+        }
+
+        .tree-diagram {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .tree-node {
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            font-weight: bold;
+            min-width: 40px;
+        }
+
+        .tree-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .branch-label {
+            font-size: 0.8em;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .sample-point {
+            background: var(--success);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .step-sequence {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .step-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(4, 102, 200, 0.3);
+        }
+        
+        .step-content {
+            flex: 1;
+            font-size: 1rem;
+        }
+        
+        .step-content h4 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        
+        .probability-explorer {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .experiment-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .exp-btn {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+        }
+
+        .exp-btn:hover {
+            background: var(--accent);
+        }
+
+        .experiment-result {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid var(--success);
+            display: none;
+        }
+
+        .counting-calculator {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .calc-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .calc-input input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            width: 80px;
+            font-size: 1rem;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+        
+        .calc-input button {
+            padding: 12px 20px;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+        }
+
+        .calc-result {
+            background: var(--primary-light);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        /* Code and monospace styling */
+        pre, code {
+            font-family: 'Roboto Mono', "Courier New", monospace;
+            font-size: 0.9375rem;
+            background-color: #f4f4f4;
+            border-radius: 4px;
+        }
+        
+        code {
+            padding: 0.2em 0.4em;
+        }
+        
+        pre {
+            padding: 1em;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        
+        /* Links */
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive images and media */
+        img, video, iframe {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Paragraphs and content width for readability */
+        p, ul, ol, dl, blockquote {
+            margin-bottom: 1em;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        
+        /* Math rendering compatibility */
+        .katex {
+            font-size: 1.1em !important;
+        }
+        
+        /* Touch-friendly interactive elements */
+        button, .exp-btn, input[type="button"], input[type="submit"] {
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(0,0,0,0.2);
+        }
+        
+        /* Ensure step cards are touch-friendly */
+        .step-item {
+            touch-action: manipulation;
+        }
+        
+        .step-item:hover {
+            transform: none;
+        }
+        
+        /* Mobile-first responsive design */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+                padding: 15px 0;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .step-card {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .step-card h2 {
+                font-size: 1.4rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .action-box {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .sub-section {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .data-table {
+                font-size: 0.75rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 8px 4px;
+            }
+            
+            .experiment-buttons {
+                gap: 8px;
+            }
+            
+            .exp-btn {
+                padding: 10px 15px;
+                font-size: 0.85rem;
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .calc-input {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .calc-input input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .formula-display {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) and (min-width: 481px) {
+            body {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 1.875rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .step-card {
+                padding: 18px;
+            }
+            
+            .data-table {
+                font-size: 0.8rem;
+            }
+            
+            .exp-btn {
+                flex: 1;
+                min-width: 100px;
+            }
+        }
+        
+        @media (hover: none) and (pointer: coarse) {
+            .step-card:hover {
+                transform: none;
+            }
+            
+            .step-item:hover {
+                transform: none;
+                background: #f8f9fa;
+            }
+            
+            .exp-btn:hover {
+                background: var(--primary);
+            }
+        }
+
+.predict-reveals { margin: 1.5rem 0; padding: 1.1rem; border: 1px solid #dfe3e8; border-radius: 6px; background: #fff; color: #202124; }
+/* Native mathematics and predict-reveals follow Section 3.1 Parts A and B. */
+math { font-family: "Cambria Math", "STIX Two Math", serif; }
+math[display="block"] { display: block; max-width: 100%; overflow-x: auto; padding: 0.5rem 0; }
+.check { border: 1px solid #dfe3e8; border-radius: 5px; margin-bottom: 0.7rem; background: #fff; }
+.check > summary { padding: 0.75rem 1rem; cursor: pointer; font-weight: 700; color: #1f3864; background: #f4f6f9; border-radius: 4px; list-style-position: inside; }
+.check > summary:hover { background: #e9eef5; }
+.check[open] > summary { border-bottom: 1px solid #dfe3e8; border-radius: 4px 4px 0 0; }
+.check .body { padding: 0.9rem 1rem; color: #202124; }
+.check .body p:last-child { margin-bottom: 0; }
+summary:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; box-shadow: 0 0 0 1px #202124; }
+.course-explorer { width: 100%; height: 1050px; border: 1px solid #c7d0dd; border-radius: 6px; }
+@media (max-width: 640px) { .course-explorer { height: 1550px; } }
+    </style>
+</head>
+<body>
+    <h1>Section 3.1: Events, Sample Spaces, and Probability</h1>
+    
+    <div class="step-card">
+        <h2>Why Probability Matters</h2>
+        
+        <div class="action-box">
+            <p><strong>Core Concept:</strong> Probability is the reverse of statistics - we use our knowledge of populations to predict the likelihood of sample outcomes</p>
+        </div>
+        
+        <div class="sub-section">
+            <h3>Real-World Application: Oil Drilling Investment</h3>
+            <p>An oil exploration company has drilled 10 wells in the past year. <strong>All 10 came up dry.</strong></p>
+            <p><strong>Question:</strong> If the company claims to hit oil 50% of the time, would you invest?</p>
+            <p><strong>Answer:</strong> Probably not! Getting 10 dry wells when the success rate should be 50% is extremely improbable if their claim is true.</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="../../images/binomial_oil_wells_plot.png" 
+                     alt="Binomial probability distribution showing likelihood of getting 0-10 successes out of 10 trials with p=0.5" 
+                     style="max-width: 85%; width: 85%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
+                <div style="margin-top: 10px;">
+                    <a href="../../r-code/oilplot.R" 
+                       download="oilplot.R" 
+                       style="display: inline-flex; align-items: center; gap: 8px; color: #0466c8; text-decoration: none; font-size: 0.9em; padding: 6px 12px; background: #f8f9fa; border-radius: 4px; border: 1px solid #dee2e6; transition: all 0.2s ease;"
+                       onmouseover="this.style.background='#e9ecef'; this.style.transform='translateY(-1px)'"
+                       onmouseout="this.style.background='#f8f9fa'; this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.1em;">📊</span>
+                        Generate this plot yourself with R
+                    </a>
+                </div>
+            </div>
+            
+            <div class="formula-display">
+                <h4>Mathematical Analysis</h4>
+                <p>The probability of getting 0 successes out of 10 trials when the true success rate is 50%:</p>
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mn>0</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>10</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>1024</mn></mfrac><mo>≈</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">P(X = 0) = \binom{10}{0}(0.5)^{10} = \frac{1}{1024} \approx 0.001</annotation></semantics></math>
+                <p><strong>Only 0.1% chance!</strong> This suggests the company's claim is false.</p>
+            </div>
+        </div>
+        
+        <div class="sub-section">
+            <h3>Suspicious Card Game Analysis</h3>
+            <p>You're playing poker. In three consecutive hands, one player gets four aces each time.</p>
+            <p><strong>Question:</strong> Are the cards properly shuffled?</p>
+            <p><strong>Answer:</strong> Almost certainly not! This outcome is so improbable with fair shuffling that you should suspect cheating.</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="../../images/four_aces_probabilities.png" 
+                     alt="Probability calculations for getting four aces in consecutive poker hands" 
+                     style="max-width: 90%; width: 90%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
+                <div style="margin-top: 10px;">
+                    <a href="../../r-code/four_aces_probabilities.R" 
+                       download="four_aces_probabilities.R" 
+                       style="display: inline-flex; align-items: center; gap: 8px; color: #0466c8; text-decoration: none; font-size: 0.9em; padding: 6px 12px; background: #f8f9fa; border-radius: 4px; border: 1px solid #dee2e6; transition: all 0.2s ease;"
+                       onmouseover="this.style.background='#e9ecef'; this.style.transform='translateY(-1px)'"
+                       onmouseout="this.style.background='#f8f9fa'; this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.1em;">🃏</span>
+                        Generate this analysis yourself with R
+                    </a>
+                </div>
+            </div>
+            
+            <div class="formula-display">
+                <h4>Mathematical Analysis</h4>
+                <p>Single hand: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">four aces</mtext><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mfrac><mn>48</mn><mrow><mn>270</mn><mo>,</mo><mn>725</mn></mrow></mfrac><mo>≈</mo><mn>0.00018</mn></mrow><annotation encoding="application/x-tex">P(\text{four aces}) \approx \frac{48}{270,725} \approx 0.00018</annotation></semantics></math></p>
+                <p>Three consecutive hands: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.00018</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>≈</mo><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(0.00018)^3 \approx 2.4 \times 10^{-11}</annotation></semantics></math></p>
+                <p><strong>Essentially impossible!</strong> Strong evidence of cheating.</p>
+            </div>
+        </div>
+        
+        <div class="highlight-confirmed">
+            <h3>Key Insight</h3>
+            <p>We need probability theory to determine when observed results are "too improbable" to believe they occurred by chance. This is the foundation of statistical hypothesis testing!</p>
+        </div>
+    </div>
+    
+    <div class="step-card">
+        <h2>Essential Definitions</h2>
+        
+        <div class="action-box">
+            <p><strong>Building Blocks:</strong> Master these four fundamental concepts to understand probability</p>
+        </div>
+        
+        <div class="step-sequence">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Experiment</h4>
+                    <p><strong>Definition:</strong> An act or process of observation that leads to a single outcome that cannot be predicted with certainty.</p>
+                    <p><strong>Examples:</strong> Toss a coin, roll a die, survey a voter, measure dissolved oxygen</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Sample Point</h4>
+                    <p><strong>Definition:</strong> The most basic outcome of an experiment—cannot be decomposed further.</p>
+                    <p><strong>Examples:</strong> H, T (coin); 1,2,3,4,5,6 (die); HH, HT, TH, TT (two coins)</p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Sample Space (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>)</h4>
+                    <p><strong>Definition:</strong> The set of all possible sample points for an experiment.</p>
+                    <p><strong>Notation:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S = \{H, T\}</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S = \{1, 2, 3, 4, 5, 6\}</annotation></semantics></math></p>
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Event (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>)</h4>
+                    <p><strong>Definition:</strong> Any collection (subset) of one or more sample points in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+                    <p><strong>Example:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="normal">even number</mtext><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A = \{\text{even number}\} = \{2, 4, 6\}</annotation></semantics></math></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="step-card">
+        <h2>Interactive Experiment Explorer</h2>
+        
+        <div class="action-box">
+            <p><strong>Hands-On Learning:</strong> Explore different experiments and see their sample spaces in action</p>
+        </div>
+        
+        <div class="probability-explorer">
+            <div class="experiment-buttons">
+                <button class="exp-btn" onclick="showExperiment('coin')">Single Coin</button>
+                <button class="exp-btn" onclick="showExperiment('die')">Single Die</button>
+                <button class="exp-btn" onclick="showExperiment('twoCoins')">Two Coins</button>
+                <button class="exp-btn" onclick="showExperiment('business')">Business Venture</button>
+            </div>
+            
+            <div id="experimentResult" class="experiment-result">
+                <h4 id="expTitle"></h4>
+                <p><strong>Experiment:</strong> <span id="expDescription"></span></p>
+                <p><strong>Sample Space <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>:</strong> <span id="expSampleSpace"></span></p>
+                <p><strong>Number of Sample Points:</strong> <span id="expCount"></span></p>
+                <div id="expTree"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="step-card">
+        <h2>Understanding Sample Points: Two Coins Example</h2>
+        
+        <div class="highlight-insight">
+            <h4>Why Order Matters</h4>
+            <p>Let's carefully analyze tossing two coins to understand why we get four sample points instead of three</p>
+        </div>
+        
+        <div class="tree-diagram">
+            <h4>Tree Diagram for Two Coin Tosses</h4>
+            <div class="tree-level">
+                <div class="tree-node">Start</div>
+            </div>
+            <div class="tree-level">
+                <div class="tree-branch">
+                    <div class="branch-label">Coin 1: H</div>
+                    <div class="tree-node">H</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="branch-label">Coin 1: T</div>
+                    <div class="tree-node">T</div>
+                </div>
+            </div>
+            <div class="tree-level">
+                <div class="tree-branch">
+                    <div class="branch-label">Coin 2: H</div>
+                    <div class="sample-point">HH</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="branch-label">Coin 2: T</div>
+                    <div class="sample-point">HT</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="branch-label">Coin 2: H</div>
+                    <div class="sample-point">TH</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="branch-label">Coin 2: T</div>
+                    <div class="sample-point">TT</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight-confirmed">
+            <h3>Why Four Sample Points?</h3>
+            <p>Even though the coins look identical, we must distinguish between them. HT means "Head on coin 1, Tail on coin 2" while TH means "Tail on coin 1, Head on coin 2." These are different outcomes!</p>
+            <p><strong>Sample Space:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>H</mi><mo>,</mo><mi>H</mi><mi>T</mi><mo>,</mo><mi>T</mi><mi>H</mi><mo>,</mo><mi>T</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S = \{HH, HT, TH, TT\}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n(S) = 4</annotation></semantics></math></p>
+        </div>
+    </div>
+    
+    <div class="step-card">
+        <h2>Counting Sample Points: Essential Rules</h2>
+        
+        <div class="action-box">
+            <p><strong>Strategic Counting:</strong> Use these powerful rules to count sample points efficiently</p>
+        </div>
+        
+        <div class="sub-section">
+            <h3>Multiplication Rule</h3>
+            <div class="formula-display">
+                <p>If an experiment has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> stages with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">n_1, n_2, \ldots, n_k</annotation></semantics></math> possible outcomes at each stage:</p>
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Total Sample Points</mtext><mo>=</mo><msub><mi>n</mi><mn>1</mn></msub><mo>×</mo><msub><mi>n</mi><mn>2</mn></msub><mo>×</mo><mi>⋯</mi><mo>×</mo><msub><mi>n</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\text{Total Sample Points} = n_1 \times n_2 \times \cdots \times n_k</annotation></semantics></math>
+            </div>
+            
+            <h4>Examples Using Multiplication Rule:</h4>
+            <ul>
+                <li><strong>Two coin tosses:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \times 2 = 4</annotation></semantics></math> sample points</li>
+                <li><strong>Rolling two dice:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">6 \times 6 = 36</annotation></semantics></math> sample points</li>
+                <li><strong>Three coin tosses:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2 \times 2 \times 2 = 8</annotation></semantics></math> sample points</li>
+            </ul>
+        </div>
+        
+        <div class="sub-section">
+            <h3>Combinations Rule</h3>
+            <div class="formula-display">
+                <p>Number of ways to choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> objects from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> objects (without replacement):</p>
+                <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>N</mi><mi>!</mi></mrow><mrow><mi>n</mi><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\binom{N}{n} = \frac{N!}{n!(N-n)!}</annotation></semantics></math>
+                <p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>=</mo><mi>n</mi><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>⋯</mi><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n! = n \times (n-1) \times (n-2) \times \cdots \times 2 \times 1</annotation></semantics></math></p>
+            </div>
+        </div>
+        
+        <div class="counting-calculator">
+            <h4>Interactive Combinations Calculator</h4>
+            <div class="calc-input">
+                <label>Choose <input type="number" id="nInput" value="2" min="0"> objects from <input type="number" id="NInput" value="4" min="0"> total objects</label>
+                <button onclick="calculateCombination()" class="exp-btn">Calculate</button>
+            </div>
+            <div id="calcResult" class="calc-result" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <div class="step-card">
+        <h2>Real-World Application: AAMFT Divorce Study</h2>
+        
+        <div class="action-box">
+            <p><strong>Research Application:</strong> See how probability theory applies to real psychological research</p>
+        </div>
+        
+        <div class="sub-section">
+            <h3>Study Overview</h3>
+            <p><strong>Research Question:</strong> The American Association for Marriage and Family Therapy studied 100 divorced couples and classified them into relationship types.</p>
+            
+            <table class="data-table">
+                <tr>
+                    <th>Relationship Type</th>
+                    <th>Description</th>
+                    <th>Proportion</th>
+                </tr>
+                <tr>
+                    <td>Perfect Pals (PP)</td>
+                    <td>Joint-custody parents who get along well</td>
+                    <td>0.12</td>
+                </tr>
+                <tr>
+                    <td>Cooperative Colleagues (CC)</td>
+                    <td>Occasional conflict, likely to be remarried</td>
+                    <td>0.38</td>
+                </tr>
+                <tr>
+                    <td>Angry Associates (AA)</td>
+                    <td>Cooperate on children-related issues only</td>
+                    <td>0.25</td>
+                </tr>
+                <tr>
+                    <td>Fiery Foes (FF)</td>
+                    <td>Communicate only through children, hostile</td>
+                    <td>0.25</td>
+                </tr>
+            </table>
+            
+            <div class="formula-display">
+                <h4>Probability Analysis</h4>
+                <p><strong>Sample Space:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mi>P</mi><mo>,</mo><mi>C</mi><mi>C</mi><mo>,</mo><mi>A</mi><mi>A</mi><mo>,</mo><mi>F</mi><mi>F</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S = \{PP, CC, AA, FF\}</annotation></semantics></math></p>
+                <p><strong>Sample Point Probabilities:</strong> Must sum to 1.0</p>
+                <p><strong>Event Example:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="normal">Some conflict</mtext><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>C</mi><mi>C</mi><mo>,</mo><mi>A</mi><mi>A</mi><mo>,</mo><mi>F</mi><mi>F</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A = \{\text{Some conflict}\} = \{CC, AA, FF\}</annotation></semantics></math></p>
+                <p><strong>Probability Calculation:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.38</mn><mo>+</mo><mn>0.25</mn><mo>+</mo><mn>0.25</mn><mo>=</mo><mn>0.88</mn></mrow><annotation encoding="application/x-tex">P(A) = 0.38 + 0.25 + 0.25 = 0.88</annotation></semantics></math></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Optional video resource</h2>
+        <p>The explanations and activities on this page cover sample spaces and events. If you choose an additional video, <a href="https://www.youtube.com/watch?v=PamWL2WN-to" target="_blank" rel="noopener">Sample Spaces and Events</a> runs 11:42 and has automatic captions only.</p>
+    </div>
+    
+    <div class="step-card">
+        <h2>Probability Rules for Sample Points</h2>
+        
+        <div class="action-box">
+            <p><strong>Mathematical Foundation:</strong> These rules govern all probability calculations</p>
+        </div>
+        
+        <div class="sub-section">
+            <h3>Fundamental Rules</h3>
+            <p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math> represent the probability of sample point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Then:</p>
+            <ol>
+                <li><strong>Range Rule:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>p</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0 \leq p_i \leq 1</annotation></semantics></math> for all sample points</li>
+                <li><strong>Sum Rule:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum p_i = 1</annotation></semantics></math> (all probabilities must sum to 1)</li>
+            </ol>
+        </div>
+        
+        <div class="formula-display">
+            <h3>Probability of an Event</h3>
+            <p>The probability of event <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is the sum of probabilities of all sample points in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>:</p>
+            <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mrow><mtext mathvariant="normal">sample points in </mtext><mspace width="0.333em"></mspace></mrow><mi>A</mi></mrow></munder><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P(A) = \sum_{\text{sample points in } A} p_i</annotation></semantics></math>
+        </div>
+    </div>
+    
+    <div class="step-card">
+        <h2>Check Your Understanding</h2>
+        
+        <div class="action-box">
+            <p><strong>Self-Assessment:</strong> Test your understanding with these conceptual questions</p>
+        </div>
+        
+        <div class="question-card">
+            <div class="question-header">
+                What's the difference between a sample point and an event?
+            </div>
+            <div class="question-content">
+                <p><strong>Sample Point:</strong> The most basic, indivisible outcome of an experiment.</p>
+                <p><strong>Event:</strong> A collection of one or more sample points.</p>
+                <p><strong>Example:</strong> Rolling a die</p>
+                <ul>
+                    <li><strong>Sample Points:</strong> 1, 2, 3, 4, 5, 6 (six individual outcomes)</li>
+                    <li><strong>Event:</strong> "Roll an even number" = {2, 4, 6} (three sample points combined)</li>
+                </ul>
+                <div class="highlight-insight">
+                    <h4>Key Insight</h4>
+                    <p>Every sample point is an event, but not every event is a sample point!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question-card">
+            <div class="question-header">
+                Why do we use combinations instead of just counting by hand?
+            </div>
+            <div class="question-content">
+                <p>For simple cases, counting by hand works fine. But consider these scenarios:</p>
+                <ul>
+                    <li><strong>Choose 5 marines from 1,000:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>1000</mn><mn>5</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>8.25</mn><mo>×</mo><msup><mn>10</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">\binom{1000}{5} = 8.25 \times 10^{13}</annotation></semantics></math> ways!</li>
+                    <li><strong>Choose 5 movies from 20:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>20</mn><mn>5</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>15</mn><mo>,</mo><mn>504</mn></mrow><annotation encoding="application/x-tex">\binom{20}{5} = 15,504</annotation></semantics></math> ways</li>
+                    <li><strong>DNA sequences:</strong> Millions of possible arrangements</li>
+                </ul>
+                <div class="highlight-confirmed">
+                    <p>The combinations formula gives us exact counts for complex scenarios where listing each possibility would be impossible.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question-card">
+            <div class="question-header">
+                How do we assign probabilities to sample points?
+            </div>
+            <div class="question-content">
+                <p><strong>Method 1: Equal Likelihood (Classical Approach)</strong></p>
+                <p>For fair coins, dice, etc.: Each sample point gets equal probability</p>
+                <p>Example: Fair die → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">each face</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{each face}) = \frac{1}{6}</annotation></semantics></math></p>
+                
+                <p><strong>Method 2: Relative Frequency (Empirical Approach)</strong></p>
+                <p>Based on observed data or historical records</p>
+                <p>Example: AAMFT study → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">P(PP) = 0.12</annotation></semantics></math> based on 12% of 100 couples</p>
+                
+                <p><strong>Method 3: Subjective Assessment</strong></p>
+                <p>Expert judgment for unique situations</p>
+                <p>Example: Business venture → <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Success</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">P(\text{Success}) = 0.8</annotation></semantics></math> based on market analysis</p>
+            </div>
+        </div>
+        
+        <div class="question-card">
+            <div class="question-header">
+                Practice Problem: Marine Selection
+            </div>
+            <div class="question-content">
+                <p><strong>Problem:</strong> How many ways can we choose 2 marines from a group of 4 for a dangerous mission?</p>
+                <p><strong>Solution Using Combinations:</strong></p>
+                <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>4</mn><mi>!</mi></mrow><mrow><mn>2</mn><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mi>!</mi></mrow><mrow><mn>2</mn><mi>!</mi><mo>⋅</mo><mn>2</mn><mi>!</mi></mrow></mfrac><mo>=</mo><mfrac><mn>24</mn><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\binom{4}{2} = \frac{4!}{2!(4-2)!} = \frac{4!}{2! \cdot 2!} = \frac{24}{2 \cdot 2} = 6</annotation></semantics></math> ways</p>
+                
+                <p><strong>Let's verify by listing them:</strong></p>
+                <p>If marines are M₁, M₂, M₃, M₄, the 6 ways are:</p>
+                <p>{M₁,M₂}, {M₁,M₃}, {M₁,M₄}, {M₂,M₃}, {M₂,M₄}, {M₃,M₄}</p>
+                
+                <div class="highlight-confirmed">
+                    <p><strong>✓ The formula gives the correct count!</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <section class="card predict-reveals" aria-labelledby="predict-heading">
+        <h2 id="predict-heading">Predict, then check</h2>
+        <p>Make a prediction before opening each answer. Return to these questions after working through the page.</p>
+        <details class="check"><summary>Two fair coins are tossed. Is getting one head just as likely as getting no heads?</summary><div class="body"><p>No. The equally likely ordered outcomes are HH, HT, TH, and TT. One head occurs in HT or TH, so its probability is 2/4; no heads occurs only in TT, so its probability is 1/4. The three possible head counts are not equally likely.</p></div></details>
+        <details class="check"><summary>If a study lists four possible responses, can you assign probability 1/4 to each just by counting them?</summary><div class="body"><p>Only if the responses are equally likely. A study&#x27;s observed response proportions can be very different. List the sample points first, then use the probability assigned to each point rather than assuming equal weights.</p></div></details>
+        <details class="check"><summary>Choose five movies from twenty to watch this month. Should changing the viewing order create a different selection?</summary><div class="body"><p>For a selection of five movies, no. Use combinations: 20! divided by 5!15!, giving 15,504 selections. If the question instead asks for a five-movie viewing schedule, order matters and each selection has 5! different schedules.</p></div></details>
+    </section>
+<script>
+        const experiments = {
+            coin: {
+                title: "Single Coin Toss",
+                description: "Toss one fair coin and observe the up face",
+                sampleSpace: "{H, T}",
+                count: "2",
+                tree: "H ← Start → T"
+            },
+            die: {
+                title: "Single Die Roll",
+                description: "Roll one fair six-sided die and observe the up face",
+                sampleSpace: "{1, 2, 3, 4, 5, 6}",
+                count: "6",
+                tree: "1, 2, 3, 4, 5, 6 ← Start"
+            },
+            twoCoins: {
+                title: "Two Coin Tosses",
+                description: "Toss two fair coins and observe both up faces",
+                sampleSpace: "{HH, HT, TH, TT}",
+                count: "4",
+                tree: "Start → H: {HH, HT}, T: {TH, TT}"
+            },
+            business: {
+                title: "Business Venture",
+                description: "Invest in a business venture and observe the outcome",
+                sampleSpace: "{Success, Failure}",
+                count: "2",
+                tree: "Success ← Investment → Failure"
+            }
+        };
+
+        function showExperiment(type) {
+            const exp = experiments[type];
+            document.getElementById('expTitle').textContent = exp.title;
+            document.getElementById('expDescription').textContent = exp.description;
+            document.getElementById('expSampleSpace').textContent = exp.sampleSpace;
+            document.getElementById('expCount').textContent = exp.count;
+            document.getElementById('expTree').textContent = exp.tree;
+            document.getElementById('experimentResult').style.display = 'block';
+        }
+
+        function calculateCombination() {
+            const n = parseInt(document.getElementById('nInput').value);
+            const N = parseInt(document.getElementById('NInput').value);
+            
+            if (n > N || n < 0 || N < 0) {
+                document.getElementById('calcResult').innerHTML = "Error: Invalid input (n must be ≤ N, both ≥ 0)";
+                document.getElementById('calcResult').style.display = 'block';
+                return;
+            }
+            
+            const factorial = (num) => {
+                if (num <= 1) return 1;
+                return num * factorial(num - 1);
+            };
+            
+            const combinations = factorial(N) / (factorial(n) * factorial(N - n));
+            
+            document.getElementById('calcResult').innerHTML = 
+                `<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo>(</mo><mfrac linethickness="0"><mn>${N}</mn><mn>${n}</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mn>${N}</mn><mo>!</mo></mrow><mrow><mn>${n}</mn><mo>!</mo><mo>(</mo><mn>${N}</mn><mo>−</mo><mn>${n}</mn><mo>)</mo><mo>!</mo></mrow></mfrac><mo>=</mo><mn>${combinations}</mn></mrow></math> ways`;
+            document.getElementById('calcResult').style.display = 'block';
+        }
+
+        // Add interactivity to question cards
+        document.querySelectorAll('.question-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const isActive = this.classList.contains('active');
+                
+                // Close all other questions
+                document.querySelectorAll('.question-header').forEach(h => {
+                    h.classList.remove('active');
+                    h.nextElementSibling.classList.remove('show');
+                });
+                
+                // Toggle current question
+                if (!isActive) {
+                    this.classList.add('active');
+                    content.classList.add('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

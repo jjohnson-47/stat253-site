@@ -1,0 +1,2 @@
+# Preserve the published bytes, including teaching data with CRLF endings.
+public/** -text

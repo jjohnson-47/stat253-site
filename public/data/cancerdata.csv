@@ -1,0 +1,2433 @@
+Year,Region,Region Code,Age Groups,Age Groups Code,Sex,Sex Code,Count
+1999,Northeast,CENS-R1,< 1 year,1,Female,F,82
+1999,Northeast,CENS-R1,< 1 year,1,Male,M,91
+1999,Northeast,CENS-R1,1-4 years,1-4,Female,F,253
+1999,Northeast,CENS-R1,1-4 years,1-4,Male,M,317
+1999,Northeast,CENS-R1,5-9 years,5-9,Female,F,181
+1999,Northeast,CENS-R1,5-9 years,5-9,Male,M,247
+1999,Northeast,CENS-R1,10-14 years,10-14,Female,F,235
+1999,Northeast,CENS-R1,10-14 years,10-14,Male,M,252
+1999,Northeast,CENS-R1,15-19 years,15-19,Female,F,350
+1999,Northeast,CENS-R1,15-19 years,15-19,Male,M,399
+1999,Northeast,CENS-R1,20-24 years,20-24,Female,F,552
+1999,Northeast,CENS-R1,20-24 years,20-24,Male,M,531
+1999,Northeast,CENS-R1,25-29 years,25-29,Female,F,1111
+1999,Northeast,CENS-R1,25-29 years,25-29,Male,M,877
+1999,Northeast,CENS-R1,30-34 years,30-34,Female,F,2202
+1999,Northeast,CENS-R1,30-34 years,30-34,Male,M,1378
+1999,Northeast,CENS-R1,35-39 years,35-39,Female,F,4132
+1999,Northeast,CENS-R1,35-39 years,35-39,Male,M,2056
+1999,Northeast,CENS-R1,40-44 years,40-44,Female,F,7280
+1999,Northeast,CENS-R1,40-44 years,40-44,Male,M,3368
+1999,Northeast,CENS-R1,45-49 years,45-49,Female,F,9980
+1999,Northeast,CENS-R1,45-49 years,45-49,Male,M,5255
+1999,Northeast,CENS-R1,50-54 years,50-54,Female,F,12785
+1999,Northeast,CENS-R1,50-54 years,50-54,Male,M,9051
+1999,Northeast,CENS-R1,55-59 years,55-59,Female,F,13157
+1999,Northeast,CENS-R1,55-59 years,55-59,Male,M,12882
+1999,Northeast,CENS-R1,60-64 years ,60-64,Female,F,13940
+1999,Northeast,CENS-R1,60-64 years ,60-64,Male,M,16765
+1999,Northeast,CENS-R1,65-69 years,65-69,Female,F,16679
+1999,Northeast,CENS-R1,65-69 years,65-69,Male,M,21780
+1999,Northeast,CENS-R1,70-74 years,70-74,Female,F,19875
+1999,Northeast,CENS-R1,70-74 years,70-74,Male,M,24948
+1999,Northeast,CENS-R1,75-79 years,75-79,Female,F,19867
+1999,Northeast,CENS-R1,75-79 years,75-79,Male,M,21242
+1999,Northeast,CENS-R1,80-84 years,80-84,Female,F,15188
+1999,Northeast,CENS-R1,80-84 years,80-84,Male,M,13308
+1999,Northeast,CENS-R1,85+ years,85+,Female,F,13874
+1999,Northeast,CENS-R1,85+ years,85+,Male,M,8961
+1999,Midwest,CENS-R2,< 1 year,1,Female,F,92
+1999,Midwest,CENS-R2,< 1 year,1,Male,M,112
+1999,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,324
+1999,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,354
+1999,Midwest,CENS-R2,5-9 years,9-May,Female,F,208
+1999,Midwest,CENS-R2,5-9 years,9-May,Male,M,263
+1999,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,282
+1999,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,315
+1999,Midwest,CENS-R2,15-19 years,15-19,Female,F,441
+1999,Midwest,CENS-R2,15-19 years,15-19,Male,M,509
+1999,Midwest,CENS-R2,20-24 years,20-24,Female,F,746
+1999,Midwest,CENS-R2,20-24 years,20-24,Male,M,716
+1999,Midwest,CENS-R2,25-29 years,25-29,Female,F,1358
+1999,Midwest,CENS-R2,25-29 years,25-29,Male,M,1017
+1999,Midwest,CENS-R2,30-34 years,30-34,Female,F,2387
+1999,Midwest,CENS-R2,30-34 years,30-34,Male,M,1457
+1999,Midwest,CENS-R2,35-39 years,35-39,Female,F,4494
+1999,Midwest,CENS-R2,35-39 years,35-39,Male,M,2256
+1999,Midwest,CENS-R2,40-44 years,40-44,Female,F,7658
+1999,Midwest,CENS-R2,40-44 years,40-44,Male,M,3628
+1999,Midwest,CENS-R2,45-49 years,45-49,Female,F,10566
+1999,Midwest,CENS-R2,45-49 years,45-49,Male,M,6210
+1999,Midwest,CENS-R2,50-54 years,50-54,Female,F,12949
+1999,Midwest,CENS-R2,50-54 years,50-54,Male,M,9916
+1999,Midwest,CENS-R2,55-59 years,55-59,Female,F,14243
+1999,Midwest,CENS-R2,55-59 years,55-59,Male,M,14415
+1999,Midwest,CENS-R2,60-64 years ,60-64,Female,F,15670
+1999,Midwest,CENS-R2,60-64 years ,60-64,Male,M,18998
+1999,Midwest,CENS-R2,65-69 years,65-69,Female,F,18103
+1999,Midwest,CENS-R2,65-69 years,65-69,Male,M,24488
+1999,Midwest,CENS-R2,70-74 years,70-74,Female,F,20830
+1999,Midwest,CENS-R2,70-74 years,70-74,Male,M,27405
+1999,Midwest,CENS-R2,75-79 years,75-79,Female,F,20277
+1999,Midwest,CENS-R2,75-79 years,75-79,Male,M,23193
+1999,Midwest,CENS-R2,80-84 years,80-84,Female,F,15443
+1999,Midwest,CENS-R2,80-84 years,80-84,Male,M,14388
+1999,Midwest,CENS-R2,85+ years,85+,Female,F,14524
+1999,Midwest,CENS-R2,85+ years,85+,Male,M,9713
+1999,South,CENS-R3,< 1 year,1,Female,F,135
+1999,South,CENS-R3,< 1 year,1,Male,M,166
+1999,South,CENS-R3,1-4 years,4-Jan,Female,F,407
+1999,South,CENS-R3,1-4 years,4-Jan,Male,M,555
+1999,South,CENS-R3,5-9 years,9-May,Female,F,338
+1999,South,CENS-R3,5-9 years,9-May,Male,M,433
+1999,South,CENS-R3,10-14 years,14-Oct,Female,F,368
+1999,South,CENS-R3,10-14 years,14-Oct,Male,M,426
+1999,South,CENS-R3,15-19 years,15-19,Female,F,566
+1999,South,CENS-R3,15-19 years,15-19,Male,M,681
+1999,South,CENS-R3,20-24 years,20-24,Female,F,1050
+1999,South,CENS-R3,20-24 years,20-24,Male,M,952
+1999,South,CENS-R3,25-29 years,25-29,Female,F,1921
+1999,South,CENS-R3,25-29 years,25-29,Male,M,1390
+1999,South,CENS-R3,30-34 years,30-34,Female,F,3549
+1999,South,CENS-R3,30-34 years,30-34,Male,M,2138
+1999,South,CENS-R3,35-39 years,35-39,Female,F,6754
+1999,South,CENS-R3,35-39 years,35-39,Male,M,3386
+1999,South,CENS-R3,40-44 years,40-44,Female,F,11083
+1999,South,CENS-R3,40-44 years,40-44,Male,M,5659
+1999,South,CENS-R3,45-49 years,45-49,Female,F,14895
+1999,South,CENS-R3,45-49 years,45-49,Male,M,9194
+1999,South,CENS-R3,50-54 years,50-54,Female,F,18681
+1999,South,CENS-R3,50-54 years,50-54,Male,M,15435
+1999,South,CENS-R3,55-59 years,55-59,Female,F,20330
+1999,South,CENS-R3,55-59 years,55-59,Male,M,21835
+1999,South,CENS-R3,60-64 years ,60-64,Female,F,21654
+1999,South,CENS-R3,60-64 years ,60-64,Male,M,27996
+1999,South,CENS-R3,65-69 years,65-69,Female,F,25495
+1999,South,CENS-R3,65-69 years,65-69,Male,M,36540
+1999,South,CENS-R3,70-74 years,70-74,Female,F,28594
+1999,South,CENS-R3,70-74 years,70-74,Male,M,38205
+1999,South,CENS-R3,75-79 years,75-79,Female,F,26945
+1999,South,CENS-R3,75-79 years,75-79,Male,M,31738
+1999,South,CENS-R3,80-84 years,80-84,Female,F,19022
+1999,South,CENS-R3,80-84 years,80-84,Male,M,18381
+1999,South,CENS-R3,85+ years,85+,Female,F,16920
+1999,South,CENS-R3,85+ years,85+,Male,M,11983
+1999,West,CENS-R4,< 1 year,1,Female,F,75
+1999,West,CENS-R4,< 1 year,1,Male,M,116
+1999,West,CENS-R4,1-4 years,4-Jan,Female,F,344
+1999,West,CENS-R4,1-4 years,4-Jan,Male,M,403
+1999,West,CENS-R4,5-9 years,9-May,Female,F,242
+1999,West,CENS-R4,5-9 years,9-May,Male,M,316
+1999,West,CENS-R4,10-14 years,14-Oct,Female,F,293
+1999,West,CENS-R4,10-14 years,14-Oct,Male,M,273
+1999,West,CENS-R4,15-19 years,15-19,Female,F,436
+1999,West,CENS-R4,15-19 years,15-19,Male,M,485
+1999,West,CENS-R4,20-24 years,20-24,Female,F,661
+1999,West,CENS-R4,20-24 years,20-24,Male,M,750
+1999,West,CENS-R4,25-29 years,25-29,Female,F,1294
+1999,West,CENS-R4,25-29 years,25-29,Male,M,1040
+1999,West,CENS-R4,30-34 years,30-34,Female,F,2242
+1999,West,CENS-R4,30-34 years,30-34,Male,M,1481
+1999,West,CENS-R4,35-39 years,35-39,Female,F,4183
+1999,West,CENS-R4,35-39 years,35-39,Male,M,2217
+1999,West,CENS-R4,40-44 years,40-44,Female,F,7081
+1999,West,CENS-R4,40-44 years,40-44,Male,M,3435
+1999,West,CENS-R4,45-49 years,45-49,Female,F,9734
+1999,West,CENS-R4,45-49 years,45-49,Male,M,5444
+1999,West,CENS-R4,50-54 years,50-54,Female,F,11845
+1999,West,CENS-R4,50-54 years,50-54,Male,M,8722
+1999,West,CENS-R4,55-59 years,55-59,Female,F,12315
+1999,West,CENS-R4,55-59 years,55-59,Male,M,12018
+1999,West,CENS-R4,60-64 years ,60-64,Female,F,13208
+1999,West,CENS-R4,60-64 years ,60-64,Male,M,15433
+1999,West,CENS-R4,65-69 years,65-69,Female,F,14831
+1999,West,CENS-R4,65-69 years,65-69,Male,M,20030
+1999,West,CENS-R4,70-74 years,70-74,Female,F,16778
+1999,West,CENS-R4,70-74 years,70-74,Male,M,21900
+1999,West,CENS-R4,75-79 years,75-79,Female,F,16691
+1999,West,CENS-R4,75-79 years,75-79,Male,M,19565
+1999,West,CENS-R4,80-84 years,80-84,Female,F,11718
+1999,West,CENS-R4,80-84 years,80-84,Male,M,12299
+1999,West,CENS-R4,85+ years,85+,Female,F,10466
+1999,West,CENS-R4,85+ years,85+,Male,M,8081
+2000,Northeast,CENS-R1,< 1 year,1,Female,F,98
+2000,Northeast,CENS-R1,< 1 year,1,Male,M,83
+2000,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,283
+2000,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,338
+2000,Northeast,CENS-R1,5-9 years,9-May,Female,F,207
+2000,Northeast,CENS-R1,5-9 years,9-May,Male,M,261
+2000,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,234
+2000,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,253
+2000,Northeast,CENS-R1,15-19 years,15-19,Female,F,378
+2000,Northeast,CENS-R1,15-19 years,15-19,Male,M,397
+2000,Northeast,CENS-R1,20-24 years,20-24,Female,F,597
+2000,Northeast,CENS-R1,20-24 years,20-24,Male,M,558
+2000,Northeast,CENS-R1,25-29 years,25-29,Female,F,1134
+2000,Northeast,CENS-R1,25-29 years,25-29,Male,M,828
+2000,Northeast,CENS-R1,30-34 years,30-34,Female,F,2209
+2000,Northeast,CENS-R1,30-34 years,30-34,Male,M,1318
+2000,Northeast,CENS-R1,35-39 years,35-39,Female,F,4307
+2000,Northeast,CENS-R1,35-39 years,35-39,Male,M,2071
+2000,Northeast,CENS-R1,40-44 years,40-44,Female,F,7571
+2000,Northeast,CENS-R1,40-44 years,40-44,Male,M,3394
+2000,Northeast,CENS-R1,45-49 years,45-49,Female,F,10279
+2000,Northeast,CENS-R1,45-49 years,45-49,Male,M,5748
+2000,Northeast,CENS-R1,50-54 years,50-54,Female,F,13363
+2000,Northeast,CENS-R1,50-54 years,50-54,Male,M,10003
+2000,Northeast,CENS-R1,55-59 years,55-59,Female,F,13840
+2000,Northeast,CENS-R1,55-59 years,55-59,Male,M,13866
+2000,Northeast,CENS-R1,60-64 years ,60-64,Female,F,14371
+2000,Northeast,CENS-R1,60-64 years ,60-64,Male,M,17438
+2000,Northeast,CENS-R1,65-69 years,65-69,Female,F,16256
+2000,Northeast,CENS-R1,65-69 years,65-69,Male,M,22045
+2000,Northeast,CENS-R1,70-74 years,70-74,Female,F,19457
+2000,Northeast,CENS-R1,70-74 years,70-74,Male,M,25145
+2000,Northeast,CENS-R1,75-79 years,75-79,Female,F,19603
+2000,Northeast,CENS-R1,75-79 years,75-79,Male,M,21929
+2000,Northeast,CENS-R1,80-84 years,80-84,Female,F,15261
+2000,Northeast,CENS-R1,80-84 years,80-84,Male,M,13714
+2000,Northeast,CENS-R1,85+ years,85+,Female,F,13940
+2000,Northeast,CENS-R1,85+ years,85+,Male,M,9119
+2000,Midwest,CENS-R2,< 1 year,1,Female,F,93
+2000,Midwest,CENS-R2,< 1 year,1,Male,M,100
+2000,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,327
+2000,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,378
+2000,Midwest,CENS-R2,5-9 years,9-May,Female,F,202
+2000,Midwest,CENS-R2,5-9 years,9-May,Male,M,297
+2000,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,280
+2000,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,304
+2000,Midwest,CENS-R2,15-19 years,15-19,Female,F,474
+2000,Midwest,CENS-R2,15-19 years,15-19,Male,M,518
+2000,Midwest,CENS-R2,20-24 years,20-24,Female,F,731
+2000,Midwest,CENS-R2,20-24 years,20-24,Male,M,713
+2000,Midwest,CENS-R2,25-29 years,25-29,Female,F,1355
+2000,Midwest,CENS-R2,25-29 years,25-29,Male,M,1031
+2000,Midwest,CENS-R2,30-34 years,30-34,Female,F,2315
+2000,Midwest,CENS-R2,30-34 years,30-34,Male,M,1486
+2000,Midwest,CENS-R2,35-39 years,35-39,Female,F,4404
+2000,Midwest,CENS-R2,35-39 years,35-39,Male,M,2304
+2000,Midwest,CENS-R2,40-44 years,40-44,Female,F,7826
+2000,Midwest,CENS-R2,40-44 years,40-44,Male,M,3692
+2000,Midwest,CENS-R2,45-49 years,45-49,Female,F,10971
+2000,Midwest,CENS-R2,45-49 years,45-49,Male,M,6398
+2000,Midwest,CENS-R2,50-54 years,50-54,Female,F,13581
+2000,Midwest,CENS-R2,50-54 years,50-54,Male,M,10771
+2000,Midwest,CENS-R2,55-59 years,55-59,Female,F,14672
+2000,Midwest,CENS-R2,55-59 years,55-59,Male,M,14587
+2000,Midwest,CENS-R2,60-64 years ,60-64,Female,F,15779
+2000,Midwest,CENS-R2,60-64 years ,60-64,Male,M,19094
+2000,Midwest,CENS-R2,65-69 years,65-69,Female,F,17697
+2000,Midwest,CENS-R2,65-69 years,65-69,Male,M,23769
+2000,Midwest,CENS-R2,70-74 years,70-74,Female,F,20461
+2000,Midwest,CENS-R2,70-74 years,70-74,Male,M,27316
+2000,Midwest,CENS-R2,75-79 years,75-79,Female,F,19964
+2000,Midwest,CENS-R2,75-79 years,75-79,Male,M,23186
+2000,Midwest,CENS-R2,80-84 years,80-84,Female,F,15632
+2000,Midwest,CENS-R2,80-84 years,80-84,Male,M,14701
+2000,Midwest,CENS-R2,85+ years,85+,Female,F,14623
+2000,Midwest,CENS-R2,85+ years,85+,Male,M,9748
+2000,South,CENS-R3,< 1 year,1,Female,F,163
+2000,South,CENS-R3,< 1 year,1,Male,M,170
+2000,South,CENS-R3,1-4 years,4-Jan,Female,F,462
+2000,South,CENS-R3,1-4 years,4-Jan,Male,M,584
+2000,South,CENS-R3,5-9 years,9-May,Female,F,336
+2000,South,CENS-R3,5-9 years,9-May,Male,M,425
+2000,South,CENS-R3,10-14 years,14-Oct,Female,F,414
+2000,South,CENS-R3,10-14 years,14-Oct,Male,M,473
+2000,South,CENS-R3,15-19 years,15-19,Female,F,587
+2000,South,CENS-R3,15-19 years,15-19,Male,M,724
+2000,South,CENS-R3,20-24 years,20-24,Female,F,1088
+2000,South,CENS-R3,20-24 years,20-24,Male,M,967
+2000,South,CENS-R3,25-29 years,25-29,Female,F,2111
+2000,South,CENS-R3,25-29 years,25-29,Male,M,1479
+2000,South,CENS-R3,30-34 years,30-34,Female,F,3618
+2000,South,CENS-R3,30-34 years,30-34,Male,M,2139
+2000,South,CENS-R3,35-39 years,35-39,Female,F,6892
+2000,South,CENS-R3,35-39 years,35-39,Male,M,3597
+2000,South,CENS-R3,40-44 years,40-44,Female,F,11526
+2000,South,CENS-R3,40-44 years,40-44,Male,M,6008
+2000,South,CENS-R3,45-49 years,45-49,Female,F,15583
+2000,South,CENS-R3,45-49 years,45-49,Male,M,9921
+2000,South,CENS-R3,50-54 years,50-54,Female,F,19812
+2000,South,CENS-R3,50-54 years,50-54,Male,M,17029
+2000,South,CENS-R3,55-59 years,55-59,Female,F,21119
+2000,South,CENS-R3,55-59 years,55-59,Male,M,23145
+2000,South,CENS-R3,60-64 years ,60-64,Female,F,22744
+2000,South,CENS-R3,60-64 years ,60-64,Male,M,28974
+2000,South,CENS-R3,65-69 years,65-69,Female,F,25731
+2000,South,CENS-R3,65-69 years,65-69,Male,M,36625
+2000,South,CENS-R3,70-74 years,70-74,Female,F,28820
+2000,South,CENS-R3,70-74 years,70-74,Male,M,38967
+2000,South,CENS-R3,75-79 years,75-79,Female,F,27192
+2000,South,CENS-R3,75-79 years,75-79,Male,M,32458
+2000,South,CENS-R3,80-84 years,80-84,Female,F,19589
+2000,South,CENS-R3,80-84 years,80-84,Male,M,19487
+2000,South,CENS-R3,85+ years,85+,Female,F,17420
+2000,South,CENS-R3,85+ years,85+,Male,M,12446
+2000,West,CENS-R4,< 1 year,1,Female,F,98
+2000,West,CENS-R4,< 1 year,1,Male,M,92
+2000,West,CENS-R4,1-4 years,4-Jan,Female,F,325
+2000,West,CENS-R4,1-4 years,4-Jan,Male,M,393
+2000,West,CENS-R4,5-9 years,9-May,Female,F,235
+2000,West,CENS-R4,5-9 years,9-May,Male,M,335
+2000,West,CENS-R4,10-14 years,14-Oct,Female,F,268
+2000,West,CENS-R4,10-14 years,14-Oct,Male,M,292
+2000,West,CENS-R4,15-19 years,15-19,Female,F,450
+2000,West,CENS-R4,15-19 years,15-19,Male,M,538
+2000,West,CENS-R4,20-24 years,20-24,Female,F,706
+2000,West,CENS-R4,20-24 years,20-24,Male,M,740
+2000,West,CENS-R4,25-29 years,25-29,Female,F,1268
+2000,West,CENS-R4,25-29 years,25-29,Male,M,1027
+2000,West,CENS-R4,30-34 years,30-34,Female,F,2267
+2000,West,CENS-R4,30-34 years,30-34,Male,M,1565
+2000,West,CENS-R4,35-39 years,35-39,Female,F,4131
+2000,West,CENS-R4,35-39 years,35-39,Male,M,2314
+2000,West,CENS-R4,40-44 years,40-44,Female,F,7240
+2000,West,CENS-R4,40-44 years,40-44,Male,M,3546
+2000,West,CENS-R4,45-49 years,45-49,Female,F,10162
+2000,West,CENS-R4,45-49 years,45-49,Male,M,5709
+2000,West,CENS-R4,50-54 years,50-54,Female,F,12326
+2000,West,CENS-R4,50-54 years,50-54,Male,M,9287
+2000,West,CENS-R4,55-59 years,55-59,Female,F,12867
+2000,West,CENS-R4,55-59 years,55-59,Male,M,12863
+2000,West,CENS-R4,60-64 years ,60-64,Female,F,13399
+2000,West,CENS-R4,60-64 years ,60-64,Male,M,15880
+2000,West,CENS-R4,65-69 years,65-69,Female,F,15044
+2000,West,CENS-R4,65-69 years,65-69,Male,M,19645
+2000,West,CENS-R4,70-74 years,70-74,Female,F,16395
+2000,West,CENS-R4,70-74 years,70-74,Male,M,21650
+2000,West,CENS-R4,75-79 years,75-79,Female,F,16727
+2000,West,CENS-R4,75-79 years,75-79,Male,M,19500
+2000,West,CENS-R4,80-84 years,80-84,Female,F,12185
+2000,West,CENS-R4,80-84 years,80-84,Male,M,12587
+2000,West,CENS-R4,85+ years,85+,Female,F,10943
+2000,West,CENS-R4,85+ years,85+,Male,M,8606
+2001,Northeast,CENS-R1,< 1 year,1,Female,F,84
+2001,Northeast,CENS-R1,< 1 year,1,Male,M,106
+2001,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,293
+2001,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,320
+2001,Northeast,CENS-R1,5-9 years,9-May,Female,F,201
+2001,Northeast,CENS-R1,5-9 years,9-May,Male,M,246
+2001,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,289
+2001,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,291
+2001,Northeast,CENS-R1,15-19 years,15-19,Female,F,368
+2001,Northeast,CENS-R1,15-19 years,15-19,Male,M,448
+2001,Northeast,CENS-R1,20-24 years,20-24,Female,F,673
+2001,Northeast,CENS-R1,20-24 years,20-24,Male,M,627
+2001,Northeast,CENS-R1,25-29 years,25-29,Female,F,1134
+2001,Northeast,CENS-R1,25-29 years,25-29,Male,M,884
+2001,Northeast,CENS-R1,30-34 years,30-34,Female,F,2339
+2001,Northeast,CENS-R1,30-34 years,30-34,Male,M,1345
+2001,Northeast,CENS-R1,35-39 years,35-39,Female,F,4349
+2001,Northeast,CENS-R1,35-39 years,35-39,Male,M,2235
+2001,Northeast,CENS-R1,40-44 years,40-44,Female,F,7761
+2001,Northeast,CENS-R1,40-44 years,40-44,Male,M,3603
+2001,Northeast,CENS-R1,45-49 years,45-49,Female,F,10796
+2001,Northeast,CENS-R1,45-49 years,45-49,Male,M,5960
+2001,Northeast,CENS-R1,50-54 years,50-54,Female,F,13575
+2001,Northeast,CENS-R1,50-54 years,50-54,Male,M,10642
+2001,Northeast,CENS-R1,55-59 years,55-59,Female,F,14641
+2001,Northeast,CENS-R1,55-59 years,55-59,Male,M,14604
+2001,Northeast,CENS-R1,60-64 years ,60-64,Female,F,14765
+2001,Northeast,CENS-R1,60-64 years ,60-64,Male,M,17630
+2001,Northeast,CENS-R1,65-69 years,65-69,Female,F,16246
+2001,Northeast,CENS-R1,65-69 years,65-69,Male,M,21704
+2001,Northeast,CENS-R1,70-74 years,70-74,Female,F,19392
+2001,Northeast,CENS-R1,70-74 years,70-74,Male,M,25371
+2001,Northeast,CENS-R1,75-79 years,75-79,Female,F,20174
+2001,Northeast,CENS-R1,75-79 years,75-79,Male,M,22544
+2001,Northeast,CENS-R1,80-84 years,80-84,Female,F,15834
+2001,Northeast,CENS-R1,80-84 years,80-84,Male,M,14603
+2001,Northeast,CENS-R1,85+ years,85+,Female,F,14819
+2001,Northeast,CENS-R1,85+ years,85+,Male,M,9477
+2001,Midwest,CENS-R2,< 1 year,1,Female,F,121
+2001,Midwest,CENS-R2,< 1 year,1,Male,M,113
+2001,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,350
+2001,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,396
+2001,Midwest,CENS-R2,5-9 years,9-May,Female,F,232
+2001,Midwest,CENS-R2,5-9 years,9-May,Male,M,278
+2001,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,273
+2001,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,321
+2001,Midwest,CENS-R2,15-19 years,15-19,Female,F,500
+2001,Midwest,CENS-R2,15-19 years,15-19,Male,M,540
+2001,Midwest,CENS-R2,20-24 years,20-24,Female,F,786
+2001,Midwest,CENS-R2,20-24 years,20-24,Male,M,791
+2001,Midwest,CENS-R2,25-29 years,25-29,Female,F,1359
+2001,Midwest,CENS-R2,25-29 years,25-29,Male,M,1001
+2001,Midwest,CENS-R2,30-34 years,30-34,Female,F,2465
+2001,Midwest,CENS-R2,30-34 years,30-34,Male,M,1435
+2001,Midwest,CENS-R2,35-39 years,35-39,Female,F,4470
+2001,Midwest,CENS-R2,35-39 years,35-39,Male,M,2251
+2001,Midwest,CENS-R2,40-44 years,40-44,Female,F,8032
+2001,Midwest,CENS-R2,40-44 years,40-44,Male,M,3942
+2001,Midwest,CENS-R2,45-49 years,45-49,Female,F,11330
+2001,Midwest,CENS-R2,45-49 years,45-49,Male,M,6719
+2001,Midwest,CENS-R2,50-54 years,50-54,Female,F,14460
+2001,Midwest,CENS-R2,50-54 years,50-54,Male,M,11569
+2001,Midwest,CENS-R2,55-59 years,55-59,Female,F,15459
+2001,Midwest,CENS-R2,55-59 years,55-59,Male,M,15376
+2001,Midwest,CENS-R2,60-64 years ,60-64,Female,F,16233
+2001,Midwest,CENS-R2,60-64 years ,60-64,Male,M,19797
+2001,Midwest,CENS-R2,65-69 years,65-69,Female,F,18293
+2001,Midwest,CENS-R2,65-69 years,65-69,Male,M,24316
+2001,Midwest,CENS-R2,70-74 years,70-74,Female,F,20581
+2001,Midwest,CENS-R2,70-74 years,70-74,Male,M,28027
+2001,Midwest,CENS-R2,75-79 years,75-79,Female,F,20768
+2001,Midwest,CENS-R2,75-79 years,75-79,Male,M,24772
+2001,Midwest,CENS-R2,80-84 years,80-84,Female,F,16450
+2001,Midwest,CENS-R2,80-84 years,80-84,Male,M,15430
+2001,Midwest,CENS-R2,85+ years,85+,Female,F,15706
+2001,Midwest,CENS-R2,85+ years,85+,Male,M,10454
+2001,South,CENS-R3,< 1 year,1,Female,F,147
+2001,South,CENS-R3,< 1 year,1,Male,M,178
+2001,South,CENS-R3,1-4 years,4-Jan,Female,F,528
+2001,South,CENS-R3,1-4 years,4-Jan,Male,M,616
+2001,South,CENS-R3,5-9 years,9-May,Female,F,370
+2001,South,CENS-R3,5-9 years,9-May,Male,M,403
+2001,South,CENS-R3,10-14 years,14-Oct,Female,F,434
+2001,South,CENS-R3,10-14 years,14-Oct,Male,M,480
+2001,South,CENS-R3,15-19 years,15-19,Female,F,630
+2001,South,CENS-R3,15-19 years,15-19,Male,M,808
+2001,South,CENS-R3,20-24 years,20-24,Female,F,1137
+2001,South,CENS-R3,20-24 years,20-24,Male,M,1077
+2001,South,CENS-R3,25-29 years,25-29,Female,F,2044
+2001,South,CENS-R3,25-29 years,25-29,Male,M,1443
+2001,South,CENS-R3,30-34 years,30-34,Female,F,3907
+2001,South,CENS-R3,30-34 years,30-34,Male,M,2147
+2001,South,CENS-R3,35-39 years,35-39,Female,F,6878
+2001,South,CENS-R3,35-39 years,35-39,Male,M,3610
+2001,South,CENS-R3,40-44 years,40-44,Female,F,12187
+2001,South,CENS-R3,40-44 years,40-44,Male,M,6307
+2001,South,CENS-R3,45-49 years,45-49,Female,F,16364
+2001,South,CENS-R3,45-49 years,45-49,Male,M,10364
+2001,South,CENS-R3,50-54 years,50-54,Female,F,21305
+2001,South,CENS-R3,50-54 years,50-54,Male,M,18455
+2001,South,CENS-R3,55-59 years,55-59,Female,F,22664
+2001,South,CENS-R3,55-59 years,55-59,Male,M,24798
+2001,South,CENS-R3,60-64 years ,60-64,Female,F,23998
+2001,South,CENS-R3,60-64 years ,60-64,Male,M,31099
+2001,South,CENS-R3,65-69 years,65-69,Female,F,27290
+2001,South,CENS-R3,65-69 years,65-69,Male,M,38410
+2001,South,CENS-R3,70-74 years,70-74,Female,F,29524
+2001,South,CENS-R3,70-74 years,70-74,Male,M,40553
+2001,South,CENS-R3,75-79 years,75-79,Female,F,28651
+2001,South,CENS-R3,75-79 years,75-79,Male,M,34473
+2001,South,CENS-R3,80-84 years,80-84,Female,F,20737
+2001,South,CENS-R3,80-84 years,80-84,Male,M,20619
+2001,South,CENS-R3,85+ years,85+,Female,F,18259
+2001,South,CENS-R3,85+ years,85+,Male,M,13414
+2001,West,CENS-R4,< 1 year,1,Female,F,128
+2001,West,CENS-R4,< 1 year,1,Male,M,108
+2001,West,CENS-R4,1-4 years,4-Jan,Female,F,359
+2001,West,CENS-R4,1-4 years,4-Jan,Male,M,426
+2001,West,CENS-R4,5-9 years,9-May,Female,F,262
+2001,West,CENS-R4,5-9 years,9-May,Male,M,315
+2001,West,CENS-R4,10-14 years,14-Oct,Female,F,300
+2001,West,CENS-R4,10-14 years,14-Oct,Male,M,360
+2001,West,CENS-R4,15-19 years,15-19,Female,F,461
+2001,West,CENS-R4,15-19 years,15-19,Male,M,549
+2001,West,CENS-R4,20-24 years,20-24,Female,F,765
+2001,West,CENS-R4,20-24 years,20-24,Male,M,746
+2001,West,CENS-R4,25-29 years,25-29,Female,F,1308
+2001,West,CENS-R4,25-29 years,25-29,Male,M,1085
+2001,West,CENS-R4,30-34 years,30-34,Female,F,2492
+2001,West,CENS-R4,30-34 years,30-34,Male,M,1503
+2001,West,CENS-R4,35-39 years,35-39,Female,F,4147
+2001,West,CENS-R4,35-39 years,35-39,Male,M,2215
+2001,West,CENS-R4,40-44 years,40-44,Female,F,7448
+2001,West,CENS-R4,40-44 years,40-44,Male,M,3764
+2001,West,CENS-R4,45-49 years,45-49,Female,F,10353
+2001,West,CENS-R4,45-49 years,45-49,Male,M,5835
+2001,West,CENS-R4,50-54 years,50-54,Female,F,13148
+2001,West,CENS-R4,50-54 years,50-54,Male,M,10103
+2001,West,CENS-R4,55-59 years,55-59,Female,F,13734
+2001,West,CENS-R4,55-59 years,55-59,Male,M,13444
+2001,West,CENS-R4,60-64 years ,60-64,Female,F,14004
+2001,West,CENS-R4,60-64 years ,60-64,Male,M,16873
+2001,West,CENS-R4,65-69 years,65-69,Female,F,15250
+2001,West,CENS-R4,65-69 years,65-69,Male,M,20578
+2001,West,CENS-R4,70-74 years,70-74,Female,F,16612
+2001,West,CENS-R4,70-74 years,70-74,Male,M,22335
+2001,West,CENS-R4,75-79 years,75-79,Female,F,17075
+2001,West,CENS-R4,75-79 years,75-79,Male,M,20194
+2001,West,CENS-R4,80-84 years,80-84,Female,F,12962
+2001,West,CENS-R4,80-84 years,80-84,Male,M,13211
+2001,West,CENS-R4,85+ years,85+,Female,F,11348
+2001,West,CENS-R4,85+ years,85+,Male,M,8977
+2002,Northeast,CENS-R1,< 1 year,1,Female,F,82
+2002,Northeast,CENS-R1,< 1 year,1,Male,M,96
+2002,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,260
+2002,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,328
+2002,Northeast,CENS-R1,5-9 years,9-May,Female,F,215
+2002,Northeast,CENS-R1,5-9 years,9-May,Male,M,222
+2002,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,249
+2002,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,303
+2002,Northeast,CENS-R1,15-19 years,15-19,Female,F,418
+2002,Northeast,CENS-R1,15-19 years,15-19,Male,M,425
+2002,Northeast,CENS-R1,20-24 years,20-24,Female,F,716
+2002,Northeast,CENS-R1,20-24 years,20-24,Male,M,686
+2002,Northeast,CENS-R1,25-29 years,25-29,Female,F,1116
+2002,Northeast,CENS-R1,25-29 years,25-29,Male,M,883
+2002,Northeast,CENS-R1,30-34 years,30-34,Female,F,2270
+2002,Northeast,CENS-R1,30-34 years,30-34,Male,M,1368
+2002,Northeast,CENS-R1,35-39 years,35-39,Female,F,4274
+2002,Northeast,CENS-R1,35-39 years,35-39,Male,M,2087
+2002,Northeast,CENS-R1,40-44 years,40-44,Female,F,7753
+2002,Northeast,CENS-R1,40-44 years,40-44,Male,M,3661
+2002,Northeast,CENS-R1,45-49 years,45-49,Female,F,10849
+2002,Northeast,CENS-R1,45-49 years,45-49,Male,M,6100
+2002,Northeast,CENS-R1,50-54 years,50-54,Female,F,13487
+2002,Northeast,CENS-R1,50-54 years,50-54,Male,M,10754
+2002,Northeast,CENS-R1,55-59 years,55-59,Female,F,15072
+2002,Northeast,CENS-R1,55-59 years,55-59,Male,M,15578
+2002,Northeast,CENS-R1,60-64 years ,60-64,Female,F,15035
+2002,Northeast,CENS-R1,60-64 years ,60-64,Male,M,18707
+2002,Northeast,CENS-R1,65-69 years,65-69,Female,F,15818
+2002,Northeast,CENS-R1,65-69 years,65-69,Male,M,21655
+2002,Northeast,CENS-R1,70-74 years,70-74,Female,F,19010
+2002,Northeast,CENS-R1,70-74 years,70-74,Male,M,24577
+2002,Northeast,CENS-R1,75-79 years,75-79,Female,F,19914
+2002,Northeast,CENS-R1,75-79 years,75-79,Male,M,22451
+2002,Northeast,CENS-R1,80-84 years,80-84,Female,F,16059
+2002,Northeast,CENS-R1,80-84 years,80-84,Male,M,14862
+2002,Northeast,CENS-R1,85+ years,85+,Female,F,14596
+2002,Northeast,CENS-R1,85+ years,85+,Male,M,9994
+2002,Midwest,CENS-R2,< 1 year,1,Female,F,97
+2002,Midwest,CENS-R2,< 1 year,1,Male,M,113
+2002,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,334
+2002,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,461
+2002,Midwest,CENS-R2,5-9 years,9-May,Female,F,248
+2002,Midwest,CENS-R2,5-9 years,9-May,Male,M,320
+2002,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,291
+2002,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,288
+2002,Midwest,CENS-R2,15-19 years,15-19,Female,F,451
+2002,Midwest,CENS-R2,15-19 years,15-19,Male,M,557
+2002,Midwest,CENS-R2,20-24 years,20-24,Female,F,828
+2002,Midwest,CENS-R2,20-24 years,20-24,Male,M,753
+2002,Midwest,CENS-R2,25-29 years,25-29,Female,F,1399
+2002,Midwest,CENS-R2,25-29 years,25-29,Male,M,996
+2002,Midwest,CENS-R2,30-34 years,30-34,Female,F,2492
+2002,Midwest,CENS-R2,30-34 years,30-34,Male,M,1437
+2002,Midwest,CENS-R2,35-39 years,35-39,Female,F,4362
+2002,Midwest,CENS-R2,35-39 years,35-39,Male,M,2222
+2002,Midwest,CENS-R2,40-44 years,40-44,Female,F,8172
+2002,Midwest,CENS-R2,40-44 years,40-44,Male,M,3985
+2002,Midwest,CENS-R2,45-49 years,45-49,Female,F,11567
+2002,Midwest,CENS-R2,45-49 years,45-49,Male,M,7112
+2002,Midwest,CENS-R2,50-54 years,50-54,Female,F,14529
+2002,Midwest,CENS-R2,50-54 years,50-54,Male,M,11842
+2002,Midwest,CENS-R2,55-59 years,55-59,Female,F,15781
+2002,Midwest,CENS-R2,55-59 years,55-59,Male,M,16622
+2002,Midwest,CENS-R2,60-64 years ,60-64,Female,F,16727
+2002,Midwest,CENS-R2,60-64 years ,60-64,Male,M,20496
+2002,Midwest,CENS-R2,65-69 years,65-69,Female,F,18118
+2002,Midwest,CENS-R2,65-69 years,65-69,Male,M,24247
+2002,Midwest,CENS-R2,70-74 years,70-74,Female,F,20564
+2002,Midwest,CENS-R2,70-74 years,70-74,Male,M,26966
+2002,Midwest,CENS-R2,75-79 years,75-79,Female,F,20792
+2002,Midwest,CENS-R2,75-79 years,75-79,Male,M,24638
+2002,Midwest,CENS-R2,80-84 years,80-84,Female,F,16647
+2002,Midwest,CENS-R2,80-84 years,80-84,Male,M,16099
+2002,Midwest,CENS-R2,85+ years,85+,Female,F,15873
+2002,Midwest,CENS-R2,85+ years,85+,Male,M,10750
+2002,South,CENS-R3,< 1 year,1,Female,F,163
+2002,South,CENS-R3,< 1 year,1,Male,M,184
+2002,South,CENS-R3,1-4 years,4-Jan,Female,F,484
+2002,South,CENS-R3,1-4 years,4-Jan,Male,M,613
+2002,South,CENS-R3,5-9 years,9-May,Female,F,350
+2002,South,CENS-R3,5-9 years,9-May,Male,M,449
+2002,South,CENS-R3,10-14 years,14-Oct,Female,F,412
+2002,South,CENS-R3,10-14 years,14-Oct,Male,M,475
+2002,South,CENS-R3,15-19 years,15-19,Female,F,669
+2002,South,CENS-R3,15-19 years,15-19,Male,M,784
+2002,South,CENS-R3,20-24 years,20-24,Female,F,1165
+2002,South,CENS-R3,20-24 years,20-24,Male,M,1075
+2002,South,CENS-R3,25-29 years,25-29,Female,F,2073
+2002,South,CENS-R3,25-29 years,25-29,Male,M,1551
+2002,South,CENS-R3,30-34 years,30-34,Female,F,3960
+2002,South,CENS-R3,30-34 years,30-34,Male,M,2234
+2002,South,CENS-R3,35-39 years,35-39,Female,F,6707
+2002,South,CENS-R3,35-39 years,35-39,Male,M,3502
+2002,South,CENS-R3,40-44 years,40-44,Female,F,12240
+2002,South,CENS-R3,40-44 years,40-44,Male,M,6291
+2002,South,CENS-R3,45-49 years,45-49,Female,F,16884
+2002,South,CENS-R3,45-49 years,45-49,Male,M,10930
+2002,South,CENS-R3,50-54 years,50-54,Female,F,21197
+2002,South,CENS-R3,50-54 years,50-54,Male,M,18794
+2002,South,CENS-R3,55-59 years,55-59,Female,F,24348
+2002,South,CENS-R3,55-59 years,55-59,Male,M,26740
+2002,South,CENS-R3,60-64 years ,60-64,Female,F,24879
+2002,South,CENS-R3,60-64 years ,60-64,Male,M,32031
+2002,South,CENS-R3,65-69 years,65-69,Female,F,27207
+2002,South,CENS-R3,65-69 years,65-69,Male,M,38339
+2002,South,CENS-R3,70-74 years,70-74,Female,F,28729
+2002,South,CENS-R3,70-74 years,70-74,Male,M,39883
+2002,South,CENS-R3,75-79 years,75-79,Female,F,28410
+2002,South,CENS-R3,75-79 years,75-79,Male,M,33903
+2002,South,CENS-R3,80-84 years,80-84,Female,F,21468
+2002,South,CENS-R3,80-84 years,80-84,Male,M,21514
+2002,South,CENS-R3,85+ years,85+,Female,F,18074
+2002,South,CENS-R3,85+ years,85+,Male,M,13328
+2002,West,CENS-R4,< 1 year,1,Female,F,98
+2002,West,CENS-R4,< 1 year,1,Male,M,127
+2002,West,CENS-R4,1-4 years,4-Jan,Female,F,337
+2002,West,CENS-R4,1-4 years,4-Jan,Male,M,447
+2002,West,CENS-R4,5-9 years,9-May,Female,F,266
+2002,West,CENS-R4,5-9 years,9-May,Male,M,304
+2002,West,CENS-R4,10-14 years,14-Oct,Female,F,291
+2002,West,CENS-R4,10-14 years,14-Oct,Male,M,364
+2002,West,CENS-R4,15-19 years,15-19,Female,F,480
+2002,West,CENS-R4,15-19 years,15-19,Male,M,623
+2002,West,CENS-R4,20-24 years,20-24,Female,F,790
+2002,West,CENS-R4,20-24 years,20-24,Male,M,815
+2002,West,CENS-R4,25-29 years,25-29,Female,F,1349
+2002,West,CENS-R4,25-29 years,25-29,Male,M,1024
+2002,West,CENS-R4,30-34 years,30-34,Female,F,2476
+2002,West,CENS-R4,30-34 years,30-34,Male,M,1530
+2002,West,CENS-R4,35-39 years,35-39,Female,F,3980
+2002,West,CENS-R4,35-39 years,35-39,Male,M,2196
+2002,West,CENS-R4,40-44 years,40-44,Female,F,7363
+2002,West,CENS-R4,40-44 years,40-44,Male,M,3690
+2002,West,CENS-R4,45-49 years,45-49,Female,F,10615
+2002,West,CENS-R4,45-49 years,45-49,Male,M,6052
+2002,West,CENS-R4,50-54 years,50-54,Female,F,13140
+2002,West,CENS-R4,50-54 years,50-54,Male,M,10155
+2002,West,CENS-R4,55-59 years,55-59,Female,F,14605
+2002,West,CENS-R4,55-59 years,55-59,Male,M,14752
+2002,West,CENS-R4,60-64 years ,60-64,Female,F,14539
+2002,West,CENS-R4,60-64 years ,60-64,Male,M,17293
+2002,West,CENS-R4,65-69 years,65-69,Female,F,15301
+2002,West,CENS-R4,65-69 years,65-69,Male,M,20422
+2002,West,CENS-R4,70-74 years,70-74,Female,F,16401
+2002,West,CENS-R4,70-74 years,70-74,Male,M,21838
+2002,West,CENS-R4,75-79 years,75-79,Female,F,16973
+2002,West,CENS-R4,75-79 years,75-79,Male,M,20051
+2002,West,CENS-R4,80-84 years,80-84,Female,F,13408
+2002,West,CENS-R4,80-84 years,80-84,Male,M,13866
+2002,West,CENS-R4,85+ years,85+,Female,F,11281
+2002,West,CENS-R4,85+ years,85+,Male,M,9128
+2003,Northeast,CENS-R1,< 1 year,1,Female,F,82
+2003,Northeast,CENS-R1,< 1 year,1,Male,M,92
+2003,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,305
+2003,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,310
+2003,Northeast,CENS-R1,5-9 years,9-May,Female,F,194
+2003,Northeast,CENS-R1,5-9 years,9-May,Male,M,223
+2003,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,275
+2003,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,270
+2003,Northeast,CENS-R1,15-19 years,15-19,Female,F,420
+2003,Northeast,CENS-R1,15-19 years,15-19,Male,M,453
+2003,Northeast,CENS-R1,20-24 years,20-24,Female,F,677
+2003,Northeast,CENS-R1,20-24 years,20-24,Male,M,706
+2003,Northeast,CENS-R1,25-29 years,25-29,Female,F,1175
+2003,Northeast,CENS-R1,25-29 years,25-29,Male,M,799
+2003,Northeast,CENS-R1,30-34 years,30-34,Female,F,2235
+2003,Northeast,CENS-R1,30-34 years,30-34,Male,M,1294
+2003,Northeast,CENS-R1,35-39 years,35-39,Female,F,4309
+2003,Northeast,CENS-R1,35-39 years,35-39,Male,M,2075
+2003,Northeast,CENS-R1,40-44 years,40-44,Female,F,8017
+2003,Northeast,CENS-R1,40-44 years,40-44,Male,M,3607
+2003,Northeast,CENS-R1,45-49 years,45-49,Female,F,11499
+2003,Northeast,CENS-R1,45-49 years,45-49,Male,M,6235
+2003,Northeast,CENS-R1,50-54 years,50-54,Female,F,13337
+2003,Northeast,CENS-R1,50-54 years,50-54,Male,M,10533
+2003,Northeast,CENS-R1,55-59 years,55-59,Female,F,15256
+2003,Northeast,CENS-R1,55-59 years,55-59,Male,M,15510
+2003,Northeast,CENS-R1,60-64 years ,60-64,Female,F,15318
+2003,Northeast,CENS-R1,60-64 years ,60-64,Male,M,18362
+2003,Northeast,CENS-R1,65-69 years,65-69,Female,F,15802
+2003,Northeast,CENS-R1,65-69 years,65-69,Male,M,20908
+2003,Northeast,CENS-R1,70-74 years,70-74,Female,F,18200
+2003,Northeast,CENS-R1,70-74 years,70-74,Male,M,22866
+2003,Northeast,CENS-R1,75-79 years,75-79,Female,F,19600
+2003,Northeast,CENS-R1,75-79 years,75-79,Male,M,22117
+2003,Northeast,CENS-R1,80-84 years,80-84,Female,F,16118
+2003,Northeast,CENS-R1,80-84 years,80-84,Male,M,14908
+2003,Northeast,CENS-R1,85+ years,85+,Female,F,14807
+2003,Northeast,CENS-R1,85+ years,85+,Male,M,9889
+2003,Midwest,CENS-R2,< 1 year,1,Female,F,112
+2003,Midwest,CENS-R2,< 1 year,1,Male,M,115
+2003,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,327
+2003,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,400
+2003,Midwest,CENS-R2,5-9 years,9-May,Female,F,207
+2003,Midwest,CENS-R2,5-9 years,9-May,Male,M,272
+2003,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,287
+2003,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,311
+2003,Midwest,CENS-R2,15-19 years,15-19,Female,F,524
+2003,Midwest,CENS-R2,15-19 years,15-19,Male,M,573
+2003,Midwest,CENS-R2,20-24 years,20-24,Female,F,849
+2003,Midwest,CENS-R2,20-24 years,20-24,Male,M,758
+2003,Midwest,CENS-R2,25-29 years,25-29,Female,F,1330
+2003,Midwest,CENS-R2,25-29 years,25-29,Male,M,993
+2003,Midwest,CENS-R2,30-34 years,30-34,Female,F,2512
+2003,Midwest,CENS-R2,30-34 years,30-34,Male,M,1461
+2003,Midwest,CENS-R2,35-39 years,35-39,Female,F,4135
+2003,Midwest,CENS-R2,35-39 years,35-39,Male,M,2118
+2003,Midwest,CENS-R2,40-44 years,40-44,Female,F,8128
+2003,Midwest,CENS-R2,40-44 years,40-44,Male,M,3984
+2003,Midwest,CENS-R2,45-49 years,45-49,Female,F,12023
+2003,Midwest,CENS-R2,45-49 years,45-49,Male,M,6933
+2003,Midwest,CENS-R2,50-54 years,50-54,Female,F,14384
+2003,Midwest,CENS-R2,50-54 years,50-54,Male,M,12166
+2003,Midwest,CENS-R2,55-59 years,55-59,Female,F,16111
+2003,Midwest,CENS-R2,55-59 years,55-59,Male,M,16708
+2003,Midwest,CENS-R2,60-64 years ,60-64,Female,F,16860
+2003,Midwest,CENS-R2,60-64 years ,60-64,Male,M,20623
+2003,Midwest,CENS-R2,65-69 years,65-69,Female,F,17947
+2003,Midwest,CENS-R2,65-69 years,65-69,Male,M,23946
+2003,Midwest,CENS-R2,70-74 years,70-74,Female,F,19461
+2003,Midwest,CENS-R2,70-74 years,70-74,Male,M,25552
+2003,Midwest,CENS-R2,75-79 years,75-79,Female,F,20588
+2003,Midwest,CENS-R2,75-79 years,75-79,Male,M,24370
+2003,Midwest,CENS-R2,80-84 years,80-84,Female,F,16600
+2003,Midwest,CENS-R2,80-84 years,80-84,Male,M,16506
+2003,Midwest,CENS-R2,85+ years,85+,Female,F,15771
+2003,Midwest,CENS-R2,85+ years,85+,Male,M,11046
+2003,South,CENS-R3,< 1 year,1,Female,F,194
+2003,South,CENS-R3,< 1 year,1,Male,M,200
+2003,South,CENS-R3,1-4 years,4-Jan,Female,F,547
+2003,South,CENS-R3,1-4 years,4-Jan,Male,M,619
+2003,South,CENS-R3,5-9 years,9-May,Female,F,379
+2003,South,CENS-R3,5-9 years,9-May,Male,M,445
+2003,South,CENS-R3,10-14 years,14-Oct,Female,F,440
+2003,South,CENS-R3,10-14 years,14-Oct,Male,M,515
+2003,South,CENS-R3,15-19 years,15-19,Female,F,725
+2003,South,CENS-R3,15-19 years,15-19,Male,M,759
+2003,South,CENS-R3,20-24 years,20-24,Female,F,1264
+2003,South,CENS-R3,20-24 years,20-24,Male,M,1064
+2003,South,CENS-R3,25-29 years,25-29,Female,F,2138
+2003,South,CENS-R3,25-29 years,25-29,Male,M,1555
+2003,South,CENS-R3,30-34 years,30-34,Female,F,4035
+2003,South,CENS-R3,30-34 years,30-34,Male,M,2418
+2003,South,CENS-R3,35-39 years,35-39,Female,F,7138
+2003,South,CENS-R3,35-39 years,35-39,Male,M,3514
+2003,South,CENS-R3,40-44 years,40-44,Female,F,12768
+2003,South,CENS-R3,40-44 years,40-44,Male,M,6589
+2003,South,CENS-R3,45-49 years,45-49,Female,F,18128
+2003,South,CENS-R3,45-49 years,45-49,Male,M,11738
+2003,South,CENS-R3,50-54 years,50-54,Female,F,22260
+2003,South,CENS-R3,50-54 years,50-54,Male,M,19497
+2003,South,CENS-R3,55-59 years,55-59,Female,F,25345
+2003,South,CENS-R3,55-59 years,55-59,Male,M,28201
+2003,South,CENS-R3,60-64 years ,60-64,Female,F,26505
+2003,South,CENS-R3,60-64 years ,60-64,Male,M,34328
+2003,South,CENS-R3,65-69 years,65-69,Female,F,28493
+2003,South,CENS-R3,65-69 years,65-69,Male,M,39550
+2003,South,CENS-R3,70-74 years,70-74,Female,F,29443
+2003,South,CENS-R3,70-74 years,70-74,Male,M,40039
+2003,South,CENS-R3,75-79 years,75-79,Female,F,29362
+2003,South,CENS-R3,75-79 years,75-79,Male,M,35249
+2003,South,CENS-R3,80-84 years,80-84,Female,F,22618
+2003,South,CENS-R3,80-84 years,80-84,Male,M,23061
+2003,South,CENS-R3,85+ years,85+,Female,F,19430
+2003,South,CENS-R3,85+ years,85+,Male,M,14462
+2003,West,CENS-R4,< 1 year,1,Female,F,99
+2003,West,CENS-R4,< 1 year,1,Male,M,116
+2003,West,CENS-R4,1-4 years,4-Jan,Female,F,338
+2003,West,CENS-R4,1-4 years,4-Jan,Male,M,402
+2003,West,CENS-R4,5-9 years,9-May,Female,F,234
+2003,West,CENS-R4,5-9 years,9-May,Male,M,293
+2003,West,CENS-R4,10-14 years,14-Oct,Female,F,307
+2003,West,CENS-R4,10-14 years,14-Oct,Male,M,329
+2003,West,CENS-R4,15-19 years,15-19,Female,F,446
+2003,West,CENS-R4,15-19 years,15-19,Male,M,530
+2003,West,CENS-R4,20-24 years,20-24,Female,F,819
+2003,West,CENS-R4,20-24 years,20-24,Male,M,810
+2003,West,CENS-R4,25-29 years,25-29,Female,F,1351
+2003,West,CENS-R4,25-29 years,25-29,Male,M,1081
+2003,West,CENS-R4,30-34 years,30-34,Female,F,2446
+2003,West,CENS-R4,30-34 years,30-34,Male,M,1497
+2003,West,CENS-R4,35-39 years,35-39,Female,F,3848
+2003,West,CENS-R4,35-39 years,35-39,Male,M,2173
+2003,West,CENS-R4,40-44 years,40-44,Female,F,7581
+2003,West,CENS-R4,40-44 years,40-44,Male,M,3503
+2003,West,CENS-R4,45-49 years,45-49,Female,F,10668
+2003,West,CENS-R4,45-49 years,45-49,Male,M,6159
+2003,West,CENS-R4,50-54 years,50-54,Female,F,13081
+2003,West,CENS-R4,50-54 years,50-54,Male,M,10266
+2003,West,CENS-R4,55-59 years,55-59,Female,F,14754
+2003,West,CENS-R4,55-59 years,55-59,Male,M,14927
+2003,West,CENS-R4,60-64 years ,60-64,Female,F,14454
+2003,West,CENS-R4,60-64 years ,60-64,Male,M,17855
+2003,West,CENS-R4,65-69 years,65-69,Female,F,15038
+2003,West,CENS-R4,65-69 years,65-69,Male,M,20476
+2003,West,CENS-R4,70-74 years,70-74,Female,F,15903
+2003,West,CENS-R4,70-74 years,70-74,Male,M,21261
+2003,West,CENS-R4,75-79 years,75-79,Female,F,16541
+2003,West,CENS-R4,75-79 years,75-79,Male,M,19571
+2003,West,CENS-R4,80-84 years,80-84,Female,F,13257
+2003,West,CENS-R4,80-84 years,80-84,Male,M,14120
+2003,West,CENS-R4,85+ years,85+,Female,F,11741
+2003,West,CENS-R4,85+ years,85+,Male,M,9412
+2004,Northeast,CENS-R1,< 1 year,1,Female,F,93
+2004,Northeast,CENS-R1,< 1 year,1,Male,M,106
+2004,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,275
+2004,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,316
+2004,Northeast,CENS-R1,5-9 years,9-May,Female,F,198
+2004,Northeast,CENS-R1,5-9 years,9-May,Male,M,243
+2004,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,249
+2004,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,309
+2004,Northeast,CENS-R1,15-19 years,15-19,Female,F,415
+2004,Northeast,CENS-R1,15-19 years,15-19,Male,M,516
+2004,Northeast,CENS-R1,20-24 years,20-24,Female,F,706
+2004,Northeast,CENS-R1,20-24 years,20-24,Male,M,636
+2004,Northeast,CENS-R1,25-29 years,25-29,Female,F,1194
+2004,Northeast,CENS-R1,25-29 years,25-29,Male,M,923
+2004,Northeast,CENS-R1,30-34 years,30-34,Female,F,2335
+2004,Northeast,CENS-R1,30-34 years,30-34,Male,M,1296
+2004,Northeast,CENS-R1,35-39 years,35-39,Female,F,4104
+2004,Northeast,CENS-R1,35-39 years,35-39,Male,M,2063
+2004,Northeast,CENS-R1,40-44 years,40-44,Female,F,8027
+2004,Northeast,CENS-R1,40-44 years,40-44,Male,M,3610
+2004,Northeast,CENS-R1,45-49 years,45-49,Female,F,11919
+2004,Northeast,CENS-R1,45-49 years,45-49,Male,M,6413
+2004,Northeast,CENS-R1,50-54 years,50-54,Female,F,13668
+2004,Northeast,CENS-R1,50-54 years,50-54,Male,M,10953
+2004,Northeast,CENS-R1,55-59 years,55-59,Female,F,15752
+2004,Northeast,CENS-R1,55-59 years,55-59,Male,M,15794
+2004,Northeast,CENS-R1,60-64 years ,60-64,Female,F,16062
+2004,Northeast,CENS-R1,60-64 years ,60-64,Male,M,18771
+2004,Northeast,CENS-R1,65-69 years,65-69,Female,F,16150
+2004,Northeast,CENS-R1,65-69 years,65-69,Male,M,20675
+2004,Northeast,CENS-R1,70-74 years,70-74,Female,F,17631
+2004,Northeast,CENS-R1,70-74 years,70-74,Male,M,21917
+2004,Northeast,CENS-R1,75-79 years,75-79,Female,F,19562
+2004,Northeast,CENS-R1,75-79 years,75-79,Male,M,21350
+2004,Northeast,CENS-R1,80-84 years,80-84,Female,F,16786
+2004,Northeast,CENS-R1,80-84 years,80-84,Male,M,15256
+2004,Northeast,CENS-R1,85+ years,85+,Female,F,15113
+2004,Northeast,CENS-R1,85+ years,85+,Male,M,10010
+2004,Midwest,CENS-R2,< 1 year,1,Female,F,106
+2004,Midwest,CENS-R2,< 1 year,1,Male,M,108
+2004,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,363
+2004,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,400
+2004,Midwest,CENS-R2,5-9 years,9-May,Female,F,215
+2004,Midwest,CENS-R2,5-9 years,9-May,Male,M,288
+2004,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,299
+2004,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,351
+2004,Midwest,CENS-R2,15-19 years,15-19,Female,F,494
+2004,Midwest,CENS-R2,15-19 years,15-19,Male,M,547
+2004,Midwest,CENS-R2,20-24 years,20-24,Female,F,857
+2004,Midwest,CENS-R2,20-24 years,20-24,Male,M,833
+2004,Midwest,CENS-R2,25-29 years,25-29,Female,F,1344
+2004,Midwest,CENS-R2,25-29 years,25-29,Male,M,1025
+2004,Midwest,CENS-R2,30-34 years,30-34,Female,F,2563
+2004,Midwest,CENS-R2,30-34 years,30-34,Male,M,1509
+2004,Midwest,CENS-R2,35-39 years,35-39,Female,F,4227
+2004,Midwest,CENS-R2,35-39 years,35-39,Male,M,2053
+2004,Midwest,CENS-R2,40-44 years,40-44,Female,F,8302
+2004,Midwest,CENS-R2,40-44 years,40-44,Male,M,3974
+2004,Midwest,CENS-R2,45-49 years,45-49,Female,F,12289
+2004,Midwest,CENS-R2,45-49 years,45-49,Male,M,7232
+2004,Midwest,CENS-R2,50-54 years,50-54,Female,F,14441
+2004,Midwest,CENS-R2,50-54 years,50-54,Male,M,12594
+2004,Midwest,CENS-R2,55-59 years,55-59,Female,F,16436
+2004,Midwest,CENS-R2,55-59 years,55-59,Male,M,17540
+2004,Midwest,CENS-R2,60-64 years ,60-64,Female,F,17160
+2004,Midwest,CENS-R2,60-64 years ,60-64,Male,M,21160
+2004,Midwest,CENS-R2,65-69 years,65-69,Female,F,18267
+2004,Midwest,CENS-R2,65-69 years,65-69,Male,M,24093
+2004,Midwest,CENS-R2,70-74 years,70-74,Female,F,19293
+2004,Midwest,CENS-R2,70-74 years,70-74,Male,M,25219
+2004,Midwest,CENS-R2,75-79 years,75-79,Female,F,20235
+2004,Midwest,CENS-R2,75-79 years,75-79,Male,M,24183
+2004,Midwest,CENS-R2,80-84 years,80-84,Female,F,16946
+2004,Midwest,CENS-R2,80-84 years,80-84,Male,M,16793
+2004,Midwest,CENS-R2,85+ years,85+,Female,F,15530
+2004,Midwest,CENS-R2,85+ years,85+,Male,M,11037
+2004,South,CENS-R3,< 1 year,1,Female,F,172
+2004,South,CENS-R3,< 1 year,1,Male,M,188
+2004,South,CENS-R3,1-4 years,4-Jan,Female,F,575
+2004,South,CENS-R3,1-4 years,4-Jan,Male,M,710
+2004,South,CENS-R3,5-9 years,9-May,Female,F,374
+2004,South,CENS-R3,5-9 years,9-May,Male,M,454
+2004,South,CENS-R3,10-14 years,14-Oct,Female,F,484
+2004,South,CENS-R3,10-14 years,14-Oct,Male,M,526
+2004,South,CENS-R3,15-19 years,15-19,Female,F,719
+2004,South,CENS-R3,15-19 years,15-19,Male,M,788
+2004,South,CENS-R3,20-24 years,20-24,Female,F,1296
+2004,South,CENS-R3,20-24 years,20-24,Male,M,1160
+2004,South,CENS-R3,25-29 years,25-29,Female,F,2201
+2004,South,CENS-R3,25-29 years,25-29,Male,M,1556
+2004,South,CENS-R3,30-34 years,30-34,Female,F,4234
+2004,South,CENS-R3,30-34 years,30-34,Male,M,2369
+2004,South,CENS-R3,35-39 years,35-39,Female,F,7001
+2004,South,CENS-R3,35-39 years,35-39,Male,M,3458
+2004,South,CENS-R3,40-44 years,40-44,Female,F,13083
+2004,South,CENS-R3,40-44 years,40-44,Male,M,6651
+2004,South,CENS-R3,45-49 years,45-49,Female,F,18651
+2004,South,CENS-R3,45-49 years,45-49,Male,M,12005
+2004,South,CENS-R3,50-54 years,50-54,Female,F,22733
+2004,South,CENS-R3,50-54 years,50-54,Male,M,20365
+2004,South,CENS-R3,55-59 years,55-59,Female,F,26382
+2004,South,CENS-R3,55-59 years,55-59,Male,M,29288
+2004,South,CENS-R3,60-64 years ,60-64,Female,F,27518
+2004,South,CENS-R3,60-64 years ,60-64,Male,M,35315
+2004,South,CENS-R3,65-69 years,65-69,Female,F,28963
+2004,South,CENS-R3,65-69 years,65-69,Male,M,40644
+2004,South,CENS-R3,70-74 years,70-74,Female,F,29224
+2004,South,CENS-R3,70-74 years,70-74,Male,M,39267
+2004,South,CENS-R3,75-79 years,75-79,Female,F,29199
+2004,South,CENS-R3,75-79 years,75-79,Male,M,35073
+2004,South,CENS-R3,80-84 years,80-84,Female,F,23417
+2004,South,CENS-R3,80-84 years,80-84,Male,M,23389
+2004,South,CENS-R3,85+ years,85+,Female,F,19532
+2004,South,CENS-R3,85+ years,85+,Male,M,14825
+2004,West,CENS-R4,< 1 year,1,Female,F,119
+2004,West,CENS-R4,< 1 year,1,Male,M,143
+2004,West,CENS-R4,1-4 years,4-Jan,Female,F,376
+2004,West,CENS-R4,1-4 years,4-Jan,Male,M,503
+2004,West,CENS-R4,5-9 years,9-May,Female,F,249
+2004,West,CENS-R4,5-9 years,9-May,Male,M,302
+2004,West,CENS-R4,10-14 years,14-Oct,Female,F,324
+2004,West,CENS-R4,10-14 years,14-Oct,Male,M,323
+2004,West,CENS-R4,15-19 years,15-19,Female,F,510
+2004,West,CENS-R4,15-19 years,15-19,Male,M,580
+2004,West,CENS-R4,20-24 years,20-24,Female,F,882
+2004,West,CENS-R4,20-24 years,20-24,Male,M,852
+2004,West,CENS-R4,25-29 years,25-29,Female,F,1384
+2004,West,CENS-R4,25-29 years,25-29,Male,M,1070
+2004,West,CENS-R4,30-34 years,30-34,Female,F,2480
+2004,West,CENS-R4,30-34 years,30-34,Male,M,1544
+2004,West,CENS-R4,35-39 years,35-39,Female,F,4081
+2004,West,CENS-R4,35-39 years,35-39,Male,M,2083
+2004,West,CENS-R4,40-44 years,40-44,Female,F,7389
+2004,West,CENS-R4,40-44 years,40-44,Male,M,3628
+2004,West,CENS-R4,45-49 years,45-49,Female,F,11313
+2004,West,CENS-R4,45-49 years,45-49,Male,M,6305
+2004,West,CENS-R4,50-54 years,50-54,Female,F,13559
+2004,West,CENS-R4,50-54 years,50-54,Male,M,10797
+2004,West,CENS-R4,55-59 years,55-59,Female,F,15174
+2004,West,CENS-R4,55-59 years,55-59,Male,M,15791
+2004,West,CENS-R4,60-64 years ,60-64,Female,F,15201
+2004,West,CENS-R4,60-64 years ,60-64,Male,M,18935
+2004,West,CENS-R4,65-69 years,65-69,Female,F,15492
+2004,West,CENS-R4,65-69 years,65-69,Male,M,21597
+2004,West,CENS-R4,70-74 years,70-74,Female,F,15753
+2004,West,CENS-R4,70-74 years,70-74,Male,M,21357
+2004,West,CENS-R4,75-79 years,75-79,Female,F,16338
+2004,West,CENS-R4,75-79 years,75-79,Male,M,19671
+2004,West,CENS-R4,80-84 years,80-84,Female,F,14062
+2004,West,CENS-R4,80-84 years,80-84,Male,M,14424
+2004,West,CENS-R4,85+ years,85+,Female,F,11916
+2004,West,CENS-R4,85+ years,85+,Male,M,9930
+2005,Northeast,CENS-R1,< 1 year,1,Female,F,81
+2005,Northeast,CENS-R1,< 1 year,1,Male,M,92
+2005,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,278
+2005,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,318
+2005,Northeast,CENS-R1,5-9 years,9-May,Female,F,166
+2005,Northeast,CENS-R1,5-9 years,9-May,Male,M,227
+2005,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,245
+2005,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,286
+2005,Northeast,CENS-R1,15-19 years,15-19,Female,F,443
+2005,Northeast,CENS-R1,15-19 years,15-19,Male,M,509
+2005,Northeast,CENS-R1,20-24 years,20-24,Female,F,756
+2005,Northeast,CENS-R1,20-24 years,20-24,Male,M,639
+2005,Northeast,CENS-R1,25-29 years,25-29,Female,F,1258
+2005,Northeast,CENS-R1,25-29 years,25-29,Male,M,919
+2005,Northeast,CENS-R1,30-34 years,30-34,Female,F,2229
+2005,Northeast,CENS-R1,30-34 years,30-34,Male,M,1265
+2005,Northeast,CENS-R1,35-39 years,35-39,Female,F,4139
+2005,Northeast,CENS-R1,35-39 years,35-39,Male,M,2042
+2005,Northeast,CENS-R1,40-44 years,40-44,Female,F,8066
+2005,Northeast,CENS-R1,40-44 years,40-44,Male,M,3665
+2005,Northeast,CENS-R1,45-49 years,45-49,Female,F,11976
+2005,Northeast,CENS-R1,45-49 years,45-49,Male,M,6498
+2005,Northeast,CENS-R1,50-54 years,50-54,Female,F,13922
+2005,Northeast,CENS-R1,50-54 years,50-54,Male,M,11169
+2005,Northeast,CENS-R1,55-59 years,55-59,Female,F,16262
+2005,Northeast,CENS-R1,55-59 years,55-59,Male,M,16339
+2005,Northeast,CENS-R1,60-64 years ,60-64,Female,F,16309
+2005,Northeast,CENS-R1,60-64 years ,60-64,Male,M,19317
+2005,Northeast,CENS-R1,65-69 years,65-69,Female,F,16686
+2005,Northeast,CENS-R1,65-69 years,65-69,Male,M,20936
+2005,Northeast,CENS-R1,70-74 years,70-74,Female,F,17565
+2005,Northeast,CENS-R1,70-74 years,70-74,Male,M,21746
+2005,Northeast,CENS-R1,75-79 years,75-79,Female,F,19294
+2005,Northeast,CENS-R1,75-79 years,75-79,Male,M,21302
+2005,Northeast,CENS-R1,80-84 years,80-84,Female,F,16752
+2005,Northeast,CENS-R1,80-84 years,80-84,Male,M,15374
+2005,Northeast,CENS-R1,85+ years,85+,Female,F,15571
+2005,Northeast,CENS-R1,85+ years,85+,Male,M,10474
+2005,Midwest,CENS-R2,< 1 year,1,Female,F,112
+2005,Midwest,CENS-R2,< 1 year,1,Male,M,131
+2005,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,344
+2005,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,438
+2005,Midwest,CENS-R2,5-9 years,9-May,Female,F,240
+2005,Midwest,CENS-R2,5-9 years,9-May,Male,M,288
+2005,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,307
+2005,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,305
+2005,Midwest,CENS-R2,15-19 years,15-19,Female,F,483
+2005,Midwest,CENS-R2,15-19 years,15-19,Male,M,576
+2005,Midwest,CENS-R2,20-24 years,20-24,Female,F,920
+2005,Midwest,CENS-R2,20-24 years,20-24,Male,M,810
+2005,Midwest,CENS-R2,25-29 years,25-29,Female,F,1521
+2005,Midwest,CENS-R2,25-29 years,25-29,Male,M,1101
+2005,Midwest,CENS-R2,30-34 years,30-34,Female,F,2487
+2005,Midwest,CENS-R2,30-34 years,30-34,Male,M,1438
+2005,Midwest,CENS-R2,35-39 years,35-39,Female,F,4240
+2005,Midwest,CENS-R2,35-39 years,35-39,Male,M,2059
+2005,Midwest,CENS-R2,40-44 years,40-44,Female,F,8152
+2005,Midwest,CENS-R2,40-44 years,40-44,Male,M,3990
+2005,Midwest,CENS-R2,45-49 years,45-49,Female,F,12557
+2005,Midwest,CENS-R2,45-49 years,45-49,Male,M,7176
+2005,Midwest,CENS-R2,50-54 years,50-54,Female,F,15508
+2005,Midwest,CENS-R2,50-54 years,50-54,Male,M,12714
+2005,Midwest,CENS-R2,55-59 years,55-59,Female,F,17151
+2005,Midwest,CENS-R2,55-59 years,55-59,Male,M,18525
+2005,Midwest,CENS-R2,60-64 years ,60-64,Female,F,17702
+2005,Midwest,CENS-R2,60-64 years ,60-64,Male,M,21498
+2005,Midwest,CENS-R2,65-69 years,65-69,Female,F,18597
+2005,Midwest,CENS-R2,65-69 years,65-69,Male,M,24560
+2005,Midwest,CENS-R2,70-74 years,70-74,Female,F,19115
+2005,Midwest,CENS-R2,70-74 years,70-74,Male,M,24471
+2005,Midwest,CENS-R2,75-79 years,75-79,Female,F,20436
+2005,Midwest,CENS-R2,75-79 years,75-79,Male,M,23856
+2005,Midwest,CENS-R2,80-84 years,80-84,Female,F,17466
+2005,Midwest,CENS-R2,80-84 years,80-84,Male,M,16968
+2005,Midwest,CENS-R2,85+ years,85+,Female,F,16143
+2005,Midwest,CENS-R2,85+ years,85+,Male,M,11155
+2005,South,CENS-R3,< 1 year,1,Female,F,155
+2005,South,CENS-R3,< 1 year,1,Male,M,184
+2005,South,CENS-R3,1-4 years,4-Jan,Female,F,523
+2005,South,CENS-R3,1-4 years,4-Jan,Male,M,639
+2005,South,CENS-R3,5-9 years,9-May,Female,F,367
+2005,South,CENS-R3,5-9 years,9-May,Male,M,467
+2005,South,CENS-R3,10-14 years,14-Oct,Female,F,456
+2005,South,CENS-R3,10-14 years,14-Oct,Male,M,458
+2005,South,CENS-R3,15-19 years,15-19,Female,F,804
+2005,South,CENS-R3,15-19 years,15-19,Male,M,851
+2005,South,CENS-R3,20-24 years,20-24,Female,F,1364
+2005,South,CENS-R3,20-24 years,20-24,Male,M,1202
+2005,South,CENS-R3,25-29 years,25-29,Female,F,2333
+2005,South,CENS-R3,25-29 years,25-29,Male,M,1755
+2005,South,CENS-R3,30-34 years,30-34,Female,F,4261
+2005,South,CENS-R3,30-34 years,30-34,Male,M,2350
+2005,South,CENS-R3,35-39 years,35-39,Female,F,7100
+2005,South,CENS-R3,35-39 years,35-39,Male,M,3490
+2005,South,CENS-R3,40-44 years,40-44,Female,F,12948
+2005,South,CENS-R3,40-44 years,40-44,Male,M,6758
+2005,South,CENS-R3,45-49 years,45-49,Female,F,19516
+2005,South,CENS-R3,45-49 years,45-49,Male,M,12333
+2005,South,CENS-R3,50-54 years,50-54,Female,F,23229
+2005,South,CENS-R3,50-54 years,50-54,Male,M,20866
+2005,South,CENS-R3,55-59 years,55-59,Female,F,27934
+2005,South,CENS-R3,55-59 years,55-59,Male,M,30959
+2005,South,CENS-R3,60-64 years ,60-64,Female,F,28652
+2005,South,CENS-R3,60-64 years ,60-64,Male,M,36760
+2005,South,CENS-R3,65-69 years,65-69,Female,F,29589
+2005,South,CENS-R3,65-69 years,65-69,Male,M,41796
+2005,South,CENS-R3,70-74 years,70-74,Female,F,29210
+2005,South,CENS-R3,70-74 years,70-74,Male,M,40169
+2005,South,CENS-R3,75-79 years,75-79,Female,F,29205
+2005,South,CENS-R3,75-79 years,75-79,Male,M,35499
+2005,South,CENS-R3,80-84 years,80-84,Female,F,23457
+2005,South,CENS-R3,80-84 years,80-84,Male,M,24149
+2005,South,CENS-R3,85+ years,85+,Female,F,20468
+2005,South,CENS-R3,85+ years,85+,Male,M,15525
+2005,West,CENS-R4,< 1 year,1,Female,F,114
+2005,West,CENS-R4,< 1 year,1,Male,M,129
+2005,West,CENS-R4,1-4 years,4-Jan,Female,F,396
+2005,West,CENS-R4,1-4 years,4-Jan,Male,M,486
+2005,West,CENS-R4,5-9 years,9-May,Female,F,231
+2005,West,CENS-R4,5-9 years,9-May,Male,M,314
+2005,West,CENS-R4,10-14 years,14-Oct,Female,F,334
+2005,West,CENS-R4,10-14 years,14-Oct,Male,M,361
+2005,West,CENS-R4,15-19 years,15-19,Female,F,512
+2005,West,CENS-R4,15-19 years,15-19,Male,M,584
+2005,West,CENS-R4,20-24 years,20-24,Female,F,862
+2005,West,CENS-R4,20-24 years,20-24,Male,M,868
+2005,West,CENS-R4,25-29 years,25-29,Female,F,1406
+2005,West,CENS-R4,25-29 years,25-29,Male,M,1138
+2005,West,CENS-R4,30-34 years,30-34,Female,F,2474
+2005,West,CENS-R4,30-34 years,30-34,Male,M,1468
+2005,West,CENS-R4,35-39 years,35-39,Female,F,4127
+2005,West,CENS-R4,35-39 years,35-39,Male,M,2145
+2005,West,CENS-R4,40-44 years,40-44,Female,F,7551
+2005,West,CENS-R4,40-44 years,40-44,Male,M,3564
+2005,West,CENS-R4,45-49 years,45-49,Female,F,11392
+2005,West,CENS-R4,45-49 years,45-49,Male,M,6443
+2005,West,CENS-R4,50-54 years,50-54,Female,F,13910
+2005,West,CENS-R4,50-54 years,50-54,Male,M,11057
+2005,West,CENS-R4,55-59 years,55-59,Female,F,16133
+2005,West,CENS-R4,55-59 years,55-59,Male,M,16481
+2005,West,CENS-R4,60-64 years ,60-64,Female,F,15812
+2005,West,CENS-R4,60-64 years ,60-64,Male,M,19146
+2005,West,CENS-R4,65-69 years,65-69,Female,F,15768
+2005,West,CENS-R4,65-69 years,65-69,Male,M,21242
+2005,West,CENS-R4,70-74 years,70-74,Female,F,15988
+2005,West,CENS-R4,70-74 years,70-74,Male,M,21049
+2005,West,CENS-R4,75-79 years,75-79,Female,F,16266
+2005,West,CENS-R4,75-79 years,75-79,Male,M,19679
+2005,West,CENS-R4,80-84 years,80-84,Female,F,14263
+2005,West,CENS-R4,80-84 years,80-84,Male,M,14883
+2005,West,CENS-R4,85+ years,85+,Female,F,12671
+2005,West,CENS-R4,85+ years,85+,Male,M,10085
+2006,Northeast,CENS-R1,< 1 year,1,Female,F,98
+2006,Northeast,CENS-R1,< 1 year,1,Male,M,108
+2006,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,269
+2006,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,334
+2006,Northeast,CENS-R1,5-9 years,9-May,Female,F,182
+2006,Northeast,CENS-R1,5-9 years,9-May,Male,M,247
+2006,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,265
+2006,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,287
+2006,Northeast,CENS-R1,15-19 years,15-19,Female,F,457
+2006,Northeast,CENS-R1,15-19 years,15-19,Male,M,500
+2006,Northeast,CENS-R1,20-24 years,20-24,Female,F,771
+2006,Northeast,CENS-R1,20-24 years,20-24,Male,M,677
+2006,Northeast,CENS-R1,25-29 years,25-29,Female,F,1319
+2006,Northeast,CENS-R1,25-29 years,25-29,Male,M,946
+2006,Northeast,CENS-R1,30-34 years,30-34,Female,F,2198
+2006,Northeast,CENS-R1,30-34 years,30-34,Male,M,1316
+2006,Northeast,CENS-R1,35-39 years,35-39,Female,F,4193
+2006,Northeast,CENS-R1,35-39 years,35-39,Male,M,1926
+2006,Northeast,CENS-R1,40-44 years,40-44,Female,F,8057
+2006,Northeast,CENS-R1,40-44 years,40-44,Male,M,3605
+2006,Northeast,CENS-R1,45-49 years,45-49,Female,F,12663
+2006,Northeast,CENS-R1,45-49 years,45-49,Male,M,6604
+2006,Northeast,CENS-R1,50-54 years,50-54,Female,F,14682
+2006,Northeast,CENS-R1,50-54 years,50-54,Male,M,11662
+2006,Northeast,CENS-R1,55-59 years,55-59,Female,F,16773
+2006,Northeast,CENS-R1,55-59 years,55-59,Male,M,17989
+2006,Northeast,CENS-R1,60-64 years ,60-64,Female,F,17220
+2006,Northeast,CENS-R1,60-64 years ,60-64,Male,M,20545
+2006,Northeast,CENS-R1,65-69 years,65-69,Female,F,16961
+2006,Northeast,CENS-R1,65-69 years,65-69,Male,M,21994
+2006,Northeast,CENS-R1,70-74 years,70-74,Female,F,17328
+2006,Northeast,CENS-R1,70-74 years,70-74,Male,M,22087
+2006,Northeast,CENS-R1,75-79 years,75-79,Female,F,19130
+2006,Northeast,CENS-R1,75-79 years,75-79,Male,M,21799
+2006,Northeast,CENS-R1,80-84 years,80-84,Female,F,16869
+2006,Northeast,CENS-R1,80-84 years,80-84,Male,M,15962
+2006,Northeast,CENS-R1,85+ years,85+,Female,F,16090
+2006,Northeast,CENS-R1,85+ years,85+,Male,M,11136
+2006,Midwest,CENS-R2,< 1 year,1,Female,F,98
+2006,Midwest,CENS-R2,< 1 year,1,Male,M,128
+2006,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,332
+2006,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,384
+2006,Midwest,CENS-R2,5-9 years,9-May,Female,F,215
+2006,Midwest,CENS-R2,5-9 years,9-May,Male,M,289
+2006,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,267
+2006,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,326
+2006,Midwest,CENS-R2,15-19 years,15-19,Female,F,509
+2006,Midwest,CENS-R2,15-19 years,15-19,Male,M,542
+2006,Midwest,CENS-R2,20-24 years,20-24,Female,F,872
+2006,Midwest,CENS-R2,20-24 years,20-24,Male,M,783
+2006,Midwest,CENS-R2,25-29 years,25-29,Female,F,1531
+2006,Midwest,CENS-R2,25-29 years,25-29,Male,M,1125
+2006,Midwest,CENS-R2,30-34 years,30-34,Female,F,2348
+2006,Midwest,CENS-R2,30-34 years,30-34,Male,M,1326
+2006,Midwest,CENS-R2,35-39 years,35-39,Female,F,4287
+2006,Midwest,CENS-R2,35-39 years,35-39,Male,M,2167
+2006,Midwest,CENS-R2,40-44 years,40-44,Female,F,8132
+2006,Midwest,CENS-R2,40-44 years,40-44,Male,M,3828
+2006,Midwest,CENS-R2,45-49 years,45-49,Female,F,13075
+2006,Midwest,CENS-R2,45-49 years,45-49,Male,M,7362
+2006,Midwest,CENS-R2,50-54 years,50-54,Female,F,15816
+2006,Midwest,CENS-R2,50-54 years,50-54,Male,M,13258
+2006,Midwest,CENS-R2,55-59 years,55-59,Female,F,18281
+2006,Midwest,CENS-R2,55-59 years,55-59,Male,M,19732
+2006,Midwest,CENS-R2,60-64 years ,60-64,Female,F,17983
+2006,Midwest,CENS-R2,60-64 years ,60-64,Male,M,22619
+2006,Midwest,CENS-R2,65-69 years,65-69,Female,F,19104
+2006,Midwest,CENS-R2,65-69 years,65-69,Male,M,25432
+2006,Midwest,CENS-R2,70-74 years,70-74,Female,F,19342
+2006,Midwest,CENS-R2,70-74 years,70-74,Male,M,25042
+2006,Midwest,CENS-R2,75-79 years,75-79,Female,F,19967
+2006,Midwest,CENS-R2,75-79 years,75-79,Male,M,24010
+2006,Midwest,CENS-R2,80-84 years,80-84,Female,F,17487
+2006,Midwest,CENS-R2,80-84 years,80-84,Male,M,17073
+2006,Midwest,CENS-R2,85+ years,85+,Female,F,16253
+2006,Midwest,CENS-R2,85+ years,85+,Male,M,11688
+2006,South,CENS-R3,< 1 year,1,Female,F,181
+2006,South,CENS-R3,< 1 year,1,Male,M,207
+2006,South,CENS-R3,1-4 years,4-Jan,Female,F,587
+2006,South,CENS-R3,1-4 years,4-Jan,Male,M,673
+2006,South,CENS-R3,5-9 years,9-May,Female,F,368
+2006,South,CENS-R3,5-9 years,9-May,Male,M,505
+2006,South,CENS-R3,10-14 years,14-Oct,Female,F,455
+2006,South,CENS-R3,10-14 years,14-Oct,Male,M,557
+2006,South,CENS-R3,15-19 years,15-19,Female,F,744
+2006,South,CENS-R3,15-19 years,15-19,Male,M,861
+2006,South,CENS-R3,20-24 years,20-24,Female,F,1390
+2006,South,CENS-R3,20-24 years,20-24,Male,M,1219
+2006,South,CENS-R3,25-29 years,25-29,Female,F,2347
+2006,South,CENS-R3,25-29 years,25-29,Male,M,1736
+2006,South,CENS-R3,30-34 years,30-34,Female,F,4202
+2006,South,CENS-R3,30-34 years,30-34,Male,M,2376
+2006,South,CENS-R3,35-39 years,35-39,Female,F,7222
+2006,South,CENS-R3,35-39 years,35-39,Male,M,3577
+2006,South,CENS-R3,40-44 years,40-44,Female,F,13264
+2006,South,CENS-R3,40-44 years,40-44,Male,M,6810
+2006,South,CENS-R3,45-49 years,45-49,Female,F,19554
+2006,South,CENS-R3,45-49 years,45-49,Male,M,12391
+2006,South,CENS-R3,50-54 years,50-54,Female,F,23991
+2006,South,CENS-R3,50-54 years,50-54,Male,M,21708
+2006,South,CENS-R3,55-59 years,55-59,Female,F,29121
+2006,South,CENS-R3,55-59 years,55-59,Male,M,32879
+2006,South,CENS-R3,60-64 years ,60-64,Female,F,29339
+2006,South,CENS-R3,60-64 years ,60-64,Male,M,38307
+2006,South,CENS-R3,65-69 years,65-69,Female,F,30999
+2006,South,CENS-R3,65-69 years,65-69,Male,M,43606
+2006,South,CENS-R3,70-74 years,70-74,Female,F,29744
+2006,South,CENS-R3,70-74 years,70-74,Male,M,41015
+2006,South,CENS-R3,75-79 years,75-79,Female,F,28965
+2006,South,CENS-R3,75-79 years,75-79,Male,M,35819
+2006,South,CENS-R3,80-84 years,80-84,Female,F,23614
+2006,South,CENS-R3,80-84 years,80-84,Male,M,24187
+2006,South,CENS-R3,85+ years,85+,Female,F,20805
+2006,South,CENS-R3,85+ years,85+,Male,M,15834
+2006,West,CENS-R4,< 1 year,1,Female,F,106
+2006,West,CENS-R4,< 1 year,1,Male,M,140
+2006,West,CENS-R4,1-4 years,4-Jan,Female,F,366
+2006,West,CENS-R4,1-4 years,4-Jan,Male,M,434
+2006,West,CENS-R4,5-9 years,9-May,Female,F,270
+2006,West,CENS-R4,5-9 years,9-May,Male,M,291
+2006,West,CENS-R4,10-14 years,14-Oct,Female,F,304
+2006,West,CENS-R4,10-14 years,14-Oct,Male,M,364
+2006,West,CENS-R4,15-19 years,15-19,Female,F,469
+2006,West,CENS-R4,15-19 years,15-19,Male,M,599
+2006,West,CENS-R4,20-24 years,20-24,Female,F,871
+2006,West,CENS-R4,20-24 years,20-24,Male,M,881
+2006,West,CENS-R4,25-29 years,25-29,Female,F,1507
+2006,West,CENS-R4,25-29 years,25-29,Male,M,1176
+2006,West,CENS-R4,30-34 years,30-34,Female,F,2371
+2006,West,CENS-R4,30-34 years,30-34,Male,M,1379
+2006,West,CENS-R4,35-39 years,35-39,Female,F,4220
+2006,West,CENS-R4,35-39 years,35-39,Male,M,2132
+2006,West,CENS-R4,40-44 years,40-44,Female,F,7446
+2006,West,CENS-R4,40-44 years,40-44,Male,M,3591
+2006,West,CENS-R4,45-49 years,45-49,Female,F,11848
+2006,West,CENS-R4,45-49 years,45-49,Male,M,6484
+2006,West,CENS-R4,50-54 years,50-54,Female,F,14305
+2006,West,CENS-R4,50-54 years,50-54,Male,M,11319
+2006,West,CENS-R4,55-59 years,55-59,Female,F,16762
+2006,West,CENS-R4,55-59 years,55-59,Male,M,17365
+2006,West,CENS-R4,60-64 years ,60-64,Female,F,16142
+2006,West,CENS-R4,60-64 years ,60-64,Male,M,20078
+2006,West,CENS-R4,65-69 years,65-69,Female,F,16491
+2006,West,CENS-R4,65-69 years,65-69,Male,M,22309
+2006,West,CENS-R4,70-74 years,70-74,Female,F,16009
+2006,West,CENS-R4,70-74 years,70-74,Male,M,21509
+2006,West,CENS-R4,75-79 years,75-79,Female,F,15987
+2006,West,CENS-R4,75-79 years,75-79,Male,M,19559
+2006,West,CENS-R4,80-84 years,80-84,Female,F,14104
+2006,West,CENS-R4,80-84 years,80-84,Male,M,14682
+2006,West,CENS-R4,85+ years,85+,Female,F,12757
+2006,West,CENS-R4,85+ years,85+,Male,M,10724
+2007,Northeast,CENS-R1,< 1 year,1,Female,F,85
+2007,Northeast,CENS-R1,< 1 year,1,Male,M,101
+2007,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,278
+2007,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,336
+2007,Northeast,CENS-R1,5-9 years,9-May,Female,F,217
+2007,Northeast,CENS-R1,5-9 years,9-May,Male,M,235
+2007,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,228
+2007,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,269
+2007,Northeast,CENS-R1,15-19 years,15-19,Female,F,439
+2007,Northeast,CENS-R1,15-19 years,15-19,Male,M,484
+2007,Northeast,CENS-R1,20-24 years,20-24,Female,F,780
+2007,Northeast,CENS-R1,20-24 years,20-24,Male,M,728
+2007,Northeast,CENS-R1,25-29 years,25-29,Female,F,1339
+2007,Northeast,CENS-R1,25-29 years,25-29,Male,M,984
+2007,Northeast,CENS-R1,30-34 years,30-34,Female,F,2172
+2007,Northeast,CENS-R1,30-34 years,30-34,Male,M,1225
+2007,Northeast,CENS-R1,35-39 years,35-39,Female,F,4133
+2007,Northeast,CENS-R1,35-39 years,35-39,Male,M,1987
+2007,Northeast,CENS-R1,40-44 years,40-44,Female,F,7930
+2007,Northeast,CENS-R1,40-44 years,40-44,Male,M,3471
+2007,Northeast,CENS-R1,45-49 years,45-49,Female,F,12593
+2007,Northeast,CENS-R1,45-49 years,45-49,Male,M,6775
+2007,Northeast,CENS-R1,50-54 years,50-54,Female,F,15207
+2007,Northeast,CENS-R1,50-54 years,50-54,Male,M,12167
+2007,Northeast,CENS-R1,55-59 years,55-59,Female,F,16723
+2007,Northeast,CENS-R1,55-59 years,55-59,Male,M,18043
+2007,Northeast,CENS-R1,60-64 years ,60-64,Female,F,18363
+2007,Northeast,CENS-R1,60-64 years ,60-64,Male,M,22351
+2007,Northeast,CENS-R1,65-69 years,65-69,Female,F,17569
+2007,Northeast,CENS-R1,65-69 years,65-69,Male,M,22727
+2007,Northeast,CENS-R1,70-74 years,70-74,Female,F,17463
+2007,Northeast,CENS-R1,70-74 years,70-74,Male,M,22182
+2007,Northeast,CENS-R1,75-79 years,75-79,Female,F,18650
+2007,Northeast,CENS-R1,75-79 years,75-79,Male,M,21221
+2007,Northeast,CENS-R1,80-84 years,80-84,Female,F,16876
+2007,Northeast,CENS-R1,80-84 years,80-84,Male,M,15943
+2007,Northeast,CENS-R1,85+ years,85+,Female,F,16017
+2007,Northeast,CENS-R1,85+ years,85+,Male,M,11619
+2007,Midwest,CENS-R2,< 1 year,1,Female,F,117
+2007,Midwest,CENS-R2,< 1 year,1,Male,M,112
+2007,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,378
+2007,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,417
+2007,Midwest,CENS-R2,5-9 years,9-May,Female,F,217
+2007,Midwest,CENS-R2,5-9 years,9-May,Male,M,280
+2007,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,258
+2007,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,322
+2007,Midwest,CENS-R2,15-19 years,15-19,Female,F,494
+2007,Midwest,CENS-R2,15-19 years,15-19,Male,M,595
+2007,Midwest,CENS-R2,20-24 years,20-24,Female,F,912
+2007,Midwest,CENS-R2,20-24 years,20-24,Male,M,811
+2007,Midwest,CENS-R2,25-29 years,25-29,Female,F,1589
+2007,Midwest,CENS-R2,25-29 years,25-29,Male,M,1141
+2007,Midwest,CENS-R2,30-34 years,30-34,Female,F,2455
+2007,Midwest,CENS-R2,30-34 years,30-34,Male,M,1354
+2007,Midwest,CENS-R2,35-39 years,35-39,Female,F,4492
+2007,Midwest,CENS-R2,35-39 years,35-39,Male,M,2121
+2007,Midwest,CENS-R2,40-44 years,40-44,Female,F,8014
+2007,Midwest,CENS-R2,40-44 years,40-44,Male,M,3711
+2007,Midwest,CENS-R2,45-49 years,45-49,Female,F,13172
+2007,Midwest,CENS-R2,45-49 years,45-49,Male,M,7591
+2007,Midwest,CENS-R2,50-54 years,50-54,Female,F,15927
+2007,Midwest,CENS-R2,50-54 years,50-54,Male,M,13973
+2007,Midwest,CENS-R2,55-59 years,55-59,Female,F,18451
+2007,Midwest,CENS-R2,55-59 years,55-59,Male,M,20475
+2007,Midwest,CENS-R2,60-64 years ,60-64,Female,F,19412
+2007,Midwest,CENS-R2,60-64 years ,60-64,Male,M,24055
+2007,Midwest,CENS-R2,65-69 years,65-69,Female,F,19911
+2007,Midwest,CENS-R2,65-69 years,65-69,Male,M,26997
+2007,Midwest,CENS-R2,70-74 years,70-74,Female,F,19514
+2007,Midwest,CENS-R2,70-74 years,70-74,Male,M,25341
+2007,Midwest,CENS-R2,75-79 years,75-79,Female,F,19651
+2007,Midwest,CENS-R2,75-79 years,75-79,Male,M,23753
+2007,Midwest,CENS-R2,80-84 years,80-84,Female,F,17355
+2007,Midwest,CENS-R2,80-84 years,80-84,Male,M,17648
+2007,Midwest,CENS-R2,85+ years,85+,Female,F,16749
+2007,Midwest,CENS-R2,85+ years,85+,Male,M,12286
+2007,South,CENS-R3,< 1 year,1,Female,F,200
+2007,South,CENS-R3,< 1 year,1,Male,M,234
+2007,South,CENS-R3,1-4 years,4-Jan,Female,F,600
+2007,South,CENS-R3,1-4 years,4-Jan,Male,M,713
+2007,South,CENS-R3,5-9 years,9-May,Female,F,412
+2007,South,CENS-R3,5-9 years,9-May,Male,M,457
+2007,South,CENS-R3,10-14 years,14-Oct,Female,F,488
+2007,South,CENS-R3,10-14 years,14-Oct,Male,M,527
+2007,South,CENS-R3,15-19 years,15-19,Female,F,797
+2007,South,CENS-R3,15-19 years,15-19,Male,M,929
+2007,South,CENS-R3,20-24 years,20-24,Female,F,1330
+2007,South,CENS-R3,20-24 years,20-24,Male,M,1324
+2007,South,CENS-R3,25-29 years,25-29,Female,F,2564
+2007,South,CENS-R3,25-29 years,25-29,Male,M,1833
+2007,South,CENS-R3,30-34 years,30-34,Female,F,4122
+2007,South,CENS-R3,30-34 years,30-34,Male,M,2302
+2007,South,CENS-R3,35-39 years,35-39,Female,F,7402
+2007,South,CENS-R3,35-39 years,35-39,Male,M,3637
+2007,South,CENS-R3,40-44 years,40-44,Female,F,13307
+2007,South,CENS-R3,40-44 years,40-44,Male,M,6579
+2007,South,CENS-R3,45-49 years,45-49,Female,F,20328
+2007,South,CENS-R3,45-49 years,45-49,Male,M,12952
+2007,South,CENS-R3,50-54 years,50-54,Female,F,25487
+2007,South,CENS-R3,50-54 years,50-54,Male,M,23162
+2007,South,CENS-R3,55-59 years,55-59,Female,F,29544
+2007,South,CENS-R3,55-59 years,55-59,Male,M,34336
+2007,South,CENS-R3,60-64 years ,60-64,Female,F,32244
+2007,South,CENS-R3,60-64 years ,60-64,Male,M,42269
+2007,South,CENS-R3,65-69 years,65-69,Female,F,32998
+2007,South,CENS-R3,65-69 years,65-69,Male,M,46565
+2007,South,CENS-R3,70-74 years,70-74,Female,F,30470
+2007,South,CENS-R3,70-74 years,70-74,Male,M,41839
+2007,South,CENS-R3,75-79 years,75-79,Female,F,29293
+2007,South,CENS-R3,75-79 years,75-79,Male,M,36472
+2007,South,CENS-R3,80-84 years,80-84,Female,F,24082
+2007,South,CENS-R3,80-84 years,80-84,Male,M,24941
+2007,South,CENS-R3,85+ years,85+,Female,F,21497
+2007,South,CENS-R3,85+ years,85+,Male,M,16705
+2007,West,CENS-R4,< 1 year,1,Female,F,132
+2007,West,CENS-R4,< 1 year,1,Male,M,115
+2007,West,CENS-R4,1-4 years,4-Jan,Female,F,398
+2007,West,CENS-R4,1-4 years,4-Jan,Male,M,482
+2007,West,CENS-R4,5-9 years,9-May,Female,F,285
+2007,West,CENS-R4,5-9 years,9-May,Male,M,341
+2007,West,CENS-R4,10-14 years,14-Oct,Female,F,301
+2007,West,CENS-R4,10-14 years,14-Oct,Male,M,362
+2007,West,CENS-R4,15-19 years,15-19,Female,F,531
+2007,West,CENS-R4,15-19 years,15-19,Male,M,594
+2007,West,CENS-R4,20-24 years,20-24,Female,F,866
+2007,West,CENS-R4,20-24 years,20-24,Male,M,886
+2007,West,CENS-R4,25-29 years,25-29,Female,F,1506
+2007,West,CENS-R4,25-29 years,25-29,Male,M,1319
+2007,West,CENS-R4,30-34 years,30-34,Female,F,2422
+2007,West,CENS-R4,30-34 years,30-34,Male,M,1462
+2007,West,CENS-R4,35-39 years,35-39,Female,F,4206
+2007,West,CENS-R4,35-39 years,35-39,Male,M,2072
+2007,West,CENS-R4,40-44 years,40-44,Female,F,7422
+2007,West,CENS-R4,40-44 years,40-44,Male,M,3484
+2007,West,CENS-R4,45-49 years,45-49,Female,F,11825
+2007,West,CENS-R4,45-49 years,45-49,Male,M,6565
+2007,West,CENS-R4,50-54 years,50-54,Female,F,14925
+2007,West,CENS-R4,50-54 years,50-54,Male,M,12073
+2007,West,CENS-R4,55-59 years,55-59,Female,F,16674
+2007,West,CENS-R4,55-59 years,55-59,Male,M,17566
+2007,West,CENS-R4,60-64 years ,60-64,Female,F,17948
+2007,West,CENS-R4,60-64 years ,60-64,Male,M,22108
+2007,West,CENS-R4,65-69 years,65-69,Female,F,17551
+2007,West,CENS-R4,65-69 years,65-69,Male,M,23821
+2007,West,CENS-R4,70-74 years,70-74,Female,F,16208
+2007,West,CENS-R4,70-74 years,70-74,Male,M,21993
+2007,West,CENS-R4,75-79 years,75-79,Female,F,15926
+2007,West,CENS-R4,75-79 years,75-79,Male,M,20109
+2007,West,CENS-R4,80-84 years,80-84,Female,F,14169
+2007,West,CENS-R4,80-84 years,80-84,Male,M,14703
+2007,West,CENS-R4,85+ years,85+,Female,F,13153
+2007,West,CENS-R4,85+ years,85+,Male,M,11111
+2008,Northeast,CENS-R1,< 1 year,1,Female,F,87
+2008,Northeast,CENS-R1,< 1 year,1,Male,M,97
+2008,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,290
+2008,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,327
+2008,Northeast,CENS-R1,5-9 years,9-May,Female,F,204
+2008,Northeast,CENS-R1,5-9 years,9-May,Male,M,235
+2008,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,229
+2008,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,243
+2008,Northeast,CENS-R1,15-19 years,15-19,Female,F,443
+2008,Northeast,CENS-R1,15-19 years,15-19,Male,M,468
+2008,Northeast,CENS-R1,20-24 years,20-24,Female,F,794
+2008,Northeast,CENS-R1,20-24 years,20-24,Male,M,724
+2008,Northeast,CENS-R1,25-29 years,25-29,Female,F,1335
+2008,Northeast,CENS-R1,25-29 years,25-29,Male,M,998
+2008,Northeast,CENS-R1,30-34 years,30-34,Female,F,2198
+2008,Northeast,CENS-R1,30-34 years,30-34,Male,M,1262
+2008,Northeast,CENS-R1,35-39 years,35-39,Female,F,4193
+2008,Northeast,CENS-R1,35-39 years,35-39,Male,M,1899
+2008,Northeast,CENS-R1,40-44 years,40-44,Female,F,7976
+2008,Northeast,CENS-R1,40-44 years,40-44,Male,M,3440
+2008,Northeast,CENS-R1,45-49 years,45-49,Female,F,13079
+2008,Northeast,CENS-R1,45-49 years,45-49,Male,M,6785
+2008,Northeast,CENS-R1,50-54 years,50-54,Female,F,15866
+2008,Northeast,CENS-R1,50-54 years,50-54,Male,M,12634
+2008,Northeast,CENS-R1,55-59 years,55-59,Female,F,17034
+2008,Northeast,CENS-R1,55-59 years,55-59,Male,M,17774
+2008,Northeast,CENS-R1,60-64 years ,60-64,Female,F,19104
+2008,Northeast,CENS-R1,60-64 years ,60-64,Male,M,22285
+2008,Northeast,CENS-R1,65-69 years,65-69,Female,F,18777
+2008,Northeast,CENS-R1,65-69 years,65-69,Male,M,23256
+2008,Northeast,CENS-R1,70-74 years,70-74,Female,F,17691
+2008,Northeast,CENS-R1,70-74 years,70-74,Male,M,21647
+2008,Northeast,CENS-R1,75-79 years,75-79,Female,F,18331
+2008,Northeast,CENS-R1,75-79 years,75-79,Male,M,20159
+2008,Northeast,CENS-R1,80-84 years,80-84,Female,F,16889
+2008,Northeast,CENS-R1,80-84 years,80-84,Male,M,15696
+2008,Northeast,CENS-R1,85+ years,85+,Female,F,16805
+2008,Northeast,CENS-R1,85+ years,85+,Male,M,11903
+2008,Midwest,CENS-R2,< 1 year,1,Female,F,112
+2008,Midwest,CENS-R2,< 1 year,1,Male,M,160
+2008,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,360
+2008,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,441
+2008,Midwest,CENS-R2,5-9 years,9-May,Female,F,279
+2008,Midwest,CENS-R2,5-9 years,9-May,Male,M,288
+2008,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,289
+2008,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,306
+2008,Midwest,CENS-R2,15-19 years,15-19,Female,F,518
+2008,Midwest,CENS-R2,15-19 years,15-19,Male,M,558
+2008,Midwest,CENS-R2,20-24 years,20-24,Female,F,889
+2008,Midwest,CENS-R2,20-24 years,20-24,Male,M,795
+2008,Midwest,CENS-R2,25-29 years,25-29,Female,F,1597
+2008,Midwest,CENS-R2,25-29 years,25-29,Male,M,1154
+2008,Midwest,CENS-R2,30-34 years,30-34,Female,F,2493
+2008,Midwest,CENS-R2,30-34 years,30-34,Male,M,1383
+2008,Midwest,CENS-R2,35-39 years,35-39,Female,F,4410
+2008,Midwest,CENS-R2,35-39 years,35-39,Male,M,2111
+2008,Midwest,CENS-R2,40-44 years,40-44,Female,F,7662
+2008,Midwest,CENS-R2,40-44 years,40-44,Male,M,3596
+2008,Midwest,CENS-R2,45-49 years,45-49,Female,F,13160
+2008,Midwest,CENS-R2,45-49 years,45-49,Male,M,7588
+2008,Midwest,CENS-R2,50-54 years,50-54,Female,F,16815
+2008,Midwest,CENS-R2,50-54 years,50-54,Male,M,14315
+2008,Midwest,CENS-R2,55-59 years,55-59,Female,F,18411
+2008,Midwest,CENS-R2,55-59 years,55-59,Male,M,20437
+2008,Midwest,CENS-R2,60-64 years ,60-64,Female,F,19990
+2008,Midwest,CENS-R2,60-64 years ,60-64,Male,M,24528
+2008,Midwest,CENS-R2,65-69 years,65-69,Female,F,20858
+2008,Midwest,CENS-R2,65-69 years,65-69,Male,M,27496
+2008,Midwest,CENS-R2,70-74 years,70-74,Female,F,19678
+2008,Midwest,CENS-R2,70-74 years,70-74,Male,M,24769
+2008,Midwest,CENS-R2,75-79 years,75-79,Female,F,19406
+2008,Midwest,CENS-R2,75-79 years,75-79,Male,M,22351
+2008,Midwest,CENS-R2,80-84 years,80-84,Female,F,17428
+2008,Midwest,CENS-R2,80-84 years,80-84,Male,M,17357
+2008,Midwest,CENS-R2,85+ years,85+,Female,F,17490
+2008,Midwest,CENS-R2,85+ years,85+,Male,M,12902
+2008,South,CENS-R3,< 1 year,1,Female,F,193
+2008,South,CENS-R3,< 1 year,1,Male,M,228
+2008,South,CENS-R3,1-4 years,4-Jan,Female,F,676
+2008,South,CENS-R3,1-4 years,4-Jan,Male,M,727
+2008,South,CENS-R3,5-9 years,9-May,Female,F,421
+2008,South,CENS-R3,5-9 years,9-May,Male,M,528
+2008,South,CENS-R3,10-14 years,14-Oct,Female,F,463
+2008,South,CENS-R3,10-14 years,14-Oct,Male,M,550
+2008,South,CENS-R3,15-19 years,15-19,Female,F,791
+2008,South,CENS-R3,15-19 years,15-19,Male,M,945
+2008,South,CENS-R3,20-24 years,20-24,Female,F,1362
+2008,South,CENS-R3,20-24 years,20-24,Male,M,1293
+2008,South,CENS-R3,25-29 years,25-29,Female,F,2522
+2008,South,CENS-R3,25-29 years,25-29,Male,M,1775
+2008,South,CENS-R3,30-34 years,30-34,Female,F,4191
+2008,South,CENS-R3,30-34 years,30-34,Male,M,2430
+2008,South,CENS-R3,35-39 years,35-39,Female,F,7654
+2008,South,CENS-R3,35-39 years,35-39,Male,M,3764
+2008,South,CENS-R3,40-44 years,40-44,Female,F,12908
+2008,South,CENS-R3,40-44 years,40-44,Male,M,6546
+2008,South,CENS-R3,45-49 years,45-49,Female,F,20540
+2008,South,CENS-R3,45-49 years,45-49,Male,M,13249
+2008,South,CENS-R3,50-54 years,50-54,Female,F,26260
+2008,South,CENS-R3,50-54 years,50-54,Male,M,23412
+2008,South,CENS-R3,55-59 years,55-59,Female,F,29838
+2008,South,CENS-R3,55-59 years,55-59,Male,M,34114
+2008,South,CENS-R3,60-64 years ,60-64,Female,F,33639
+2008,South,CENS-R3,60-64 years ,60-64,Male,M,43186
+2008,South,CENS-R3,65-69 years,65-69,Female,F,34516
+2008,South,CENS-R3,65-69 years,65-69,Male,M,47579
+2008,South,CENS-R3,70-74 years,70-74,Female,F,31064
+2008,South,CENS-R3,70-74 years,70-74,Male,M,41963
+2008,South,CENS-R3,75-79 years,75-79,Female,F,29170
+2008,South,CENS-R3,75-79 years,75-79,Male,M,35743
+2008,South,CENS-R3,80-84 years,80-84,Female,F,24470
+2008,South,CENS-R3,80-84 years,80-84,Male,M,24922
+2008,South,CENS-R3,85+ years,85+,Female,F,22247
+2008,South,CENS-R3,85+ years,85+,Male,M,17323
+2008,West,CENS-R4,< 1 year,1,Female,F,112
+2008,West,CENS-R4,< 1 year,1,Male,M,131
+2008,West,CENS-R4,1-4 years,4-Jan,Female,F,390
+2008,West,CENS-R4,1-4 years,4-Jan,Male,M,446
+2008,West,CENS-R4,5-9 years,9-May,Female,F,275
+2008,West,CENS-R4,5-9 years,9-May,Male,M,321
+2008,West,CENS-R4,10-14 years,14-Oct,Female,F,302
+2008,West,CENS-R4,10-14 years,14-Oct,Male,M,382
+2008,West,CENS-R4,15-19 years,15-19,Female,F,523
+2008,West,CENS-R4,15-19 years,15-19,Male,M,652
+2008,West,CENS-R4,20-24 years,20-24,Female,F,941
+2008,West,CENS-R4,20-24 years,20-24,Male,M,913
+2008,West,CENS-R4,25-29 years,25-29,Female,F,1697
+2008,West,CENS-R4,25-29 years,25-29,Male,M,1305
+2008,West,CENS-R4,30-34 years,30-34,Female,F,2678
+2008,West,CENS-R4,30-34 years,30-34,Male,M,1592
+2008,West,CENS-R4,35-39 years,35-39,Female,F,4527
+2008,West,CENS-R4,35-39 years,35-39,Male,M,2171
+2008,West,CENS-R4,40-44 years,40-44,Female,F,7488
+2008,West,CENS-R4,40-44 years,40-44,Male,M,3490
+2008,West,CENS-R4,45-49 years,45-49,Female,F,12056
+2008,West,CENS-R4,45-49 years,45-49,Male,M,6562
+2008,West,CENS-R4,50-54 years,50-54,Female,F,15766
+2008,West,CENS-R4,50-54 years,50-54,Male,M,11724
+2008,West,CENS-R4,55-59 years,55-59,Female,F,17580
+2008,West,CENS-R4,55-59 years,55-59,Male,M,18100
+2008,West,CENS-R4,60-64 years ,60-64,Female,F,18884
+2008,West,CENS-R4,60-64 years ,60-64,Male,M,22480
+2008,West,CENS-R4,65-69 years,65-69,Female,F,18707
+2008,West,CENS-R4,65-69 years,65-69,Male,M,24284
+2008,West,CENS-R4,70-74 years,70-74,Female,F,17139
+2008,West,CENS-R4,70-74 years,70-74,Male,M,21909
+2008,West,CENS-R4,75-79 years,75-79,Female,F,16241
+2008,West,CENS-R4,75-79 years,75-79,Male,M,19604
+2008,West,CENS-R4,80-84 years,80-84,Female,F,14355
+2008,West,CENS-R4,80-84 years,80-84,Male,M,14579
+2008,West,CENS-R4,85+ years,85+,Female,F,13988
+2008,West,CENS-R4,85+ years,85+,Male,M,11705
+2009,Northeast,CENS-R1,< 1 year,1,Female,F,87
+2009,Northeast,CENS-R1,< 1 year,1,Male,M,99
+2009,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,283
+2009,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,328
+2009,Northeast,CENS-R1,5-9 years,9-May,Female,F,186
+2009,Northeast,CENS-R1,5-9 years,9-May,Male,M,234
+2009,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,251
+2009,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,269
+2009,Northeast,CENS-R1,15-19 years,15-19,Female,F,467
+2009,Northeast,CENS-R1,15-19 years,15-19,Male,M,550
+2009,Northeast,CENS-R1,20-24 years,20-24,Female,F,854
+2009,Northeast,CENS-R1,20-24 years,20-24,Male,M,706
+2009,Northeast,CENS-R1,25-29 years,25-29,Female,F,1411
+2009,Northeast,CENS-R1,25-29 years,25-29,Male,M,1050
+2009,Northeast,CENS-R1,30-34 years,30-34,Female,F,2341
+2009,Northeast,CENS-R1,30-34 years,30-34,Male,M,1255
+2009,Northeast,CENS-R1,35-39 years,35-39,Female,F,4039
+2009,Northeast,CENS-R1,35-39 years,35-39,Male,M,1826
+2009,Northeast,CENS-R1,40-44 years,40-44,Female,F,7914
+2009,Northeast,CENS-R1,40-44 years,40-44,Male,M,3397
+2009,Northeast,CENS-R1,45-49 years,45-49,Female,F,13168
+2009,Northeast,CENS-R1,45-49 years,45-49,Male,M,6799
+2009,Northeast,CENS-R1,50-54 years,50-54,Female,F,16312
+2009,Northeast,CENS-R1,50-54 years,50-54,Male,M,12731
+2009,Northeast,CENS-R1,55-59 years,55-59,Female,F,17278
+2009,Northeast,CENS-R1,55-59 years,55-59,Male,M,18003
+2009,Northeast,CENS-R1,60-64 years ,60-64,Female,F,19701
+2009,Northeast,CENS-R1,60-64 years ,60-64,Male,M,23058
+2009,Northeast,CENS-R1,65-69 years,65-69,Female,F,19458
+2009,Northeast,CENS-R1,65-69 years,65-69,Male,M,24158
+2009,Northeast,CENS-R1,70-74 years,70-74,Female,F,17897
+2009,Northeast,CENS-R1,70-74 years,70-74,Male,M,21300
+2009,Northeast,CENS-R1,75-79 years,75-79,Female,F,17826
+2009,Northeast,CENS-R1,75-79 years,75-79,Male,M,19313
+2009,Northeast,CENS-R1,80-84 years,80-84,Female,F,16518
+2009,Northeast,CENS-R1,80-84 years,80-84,Male,M,15152
+2009,Northeast,CENS-R1,85+ years,85+,Female,F,17007
+2009,Northeast,CENS-R1,85+ years,85+,Male,M,11813
+2009,Midwest,CENS-R2,< 1 year,1,Female,F,97
+2009,Midwest,CENS-R2,< 1 year,1,Male,M,104
+2009,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,351
+2009,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,418
+2009,Midwest,CENS-R2,5-9 years,9-May,Female,F,247
+2009,Midwest,CENS-R2,5-9 years,9-May,Male,M,300
+2009,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,271
+2009,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,289
+2009,Midwest,CENS-R2,15-19 years,15-19,Female,F,526
+2009,Midwest,CENS-R2,15-19 years,15-19,Male,M,555
+2009,Midwest,CENS-R2,20-24 years,20-24,Female,F,946
+2009,Midwest,CENS-R2,20-24 years,20-24,Male,M,818
+2009,Midwest,CENS-R2,25-29 years,25-29,Female,F,1652
+2009,Midwest,CENS-R2,25-29 years,25-29,Male,M,1133
+2009,Midwest,CENS-R2,30-34 years,30-34,Female,F,2735
+2009,Midwest,CENS-R2,30-34 years,30-34,Male,M,1487
+2009,Midwest,CENS-R2,35-39 years,35-39,Female,F,4408
+2009,Midwest,CENS-R2,35-39 years,35-39,Male,M,2045
+2009,Midwest,CENS-R2,40-44 years,40-44,Female,F,7787
+2009,Midwest,CENS-R2,40-44 years,40-44,Male,M,3504
+2009,Midwest,CENS-R2,45-49 years,45-49,Female,F,12960
+2009,Midwest,CENS-R2,45-49 years,45-49,Male,M,7595
+2009,Midwest,CENS-R2,50-54 years,50-54,Female,F,17165
+2009,Midwest,CENS-R2,50-54 years,50-54,Male,M,14434
+2009,Midwest,CENS-R2,55-59 years,55-59,Female,F,19242
+2009,Midwest,CENS-R2,55-59 years,55-59,Male,M,20662
+2009,Midwest,CENS-R2,60-64 years ,60-64,Female,F,21022
+2009,Midwest,CENS-R2,60-64 years ,60-64,Male,M,25631
+2009,Midwest,CENS-R2,65-69 years,65-69,Female,F,21867
+2009,Midwest,CENS-R2,65-69 years,65-69,Male,M,27554
+2009,Midwest,CENS-R2,70-74 years,70-74,Female,F,20024
+2009,Midwest,CENS-R2,70-74 years,70-74,Male,M,24494
+2009,Midwest,CENS-R2,75-79 years,75-79,Female,F,19091
+2009,Midwest,CENS-R2,75-79 years,75-79,Male,M,21331
+2009,Midwest,CENS-R2,80-84 years,80-84,Female,F,17209
+2009,Midwest,CENS-R2,80-84 years,80-84,Male,M,16924
+2009,Midwest,CENS-R2,85+ years,85+,Female,F,17112
+2009,Midwest,CENS-R2,85+ years,85+,Male,M,12699
+2009,South,CENS-R3,< 1 year,1,Female,F,194
+2009,South,CENS-R3,< 1 year,1,Male,M,245
+2009,South,CENS-R3,1-4 years,4-Jan,Female,F,596
+2009,South,CENS-R3,1-4 years,4-Jan,Male,M,715
+2009,South,CENS-R3,5-9 years,9-May,Female,F,438
+2009,South,CENS-R3,5-9 years,9-May,Male,M,522
+2009,South,CENS-R3,10-14 years,14-Oct,Female,F,529
+2009,South,CENS-R3,10-14 years,14-Oct,Male,M,553
+2009,South,CENS-R3,15-19 years,15-19,Female,F,823
+2009,South,CENS-R3,15-19 years,15-19,Male,M,822
+2009,South,CENS-R3,20-24 years,20-24,Female,F,1401
+2009,South,CENS-R3,20-24 years,20-24,Male,M,1261
+2009,South,CENS-R3,25-29 years,25-29,Female,F,2728
+2009,South,CENS-R3,25-29 years,25-29,Male,M,1825
+2009,South,CENS-R3,30-34 years,30-34,Female,F,4399
+2009,South,CENS-R3,30-34 years,30-34,Male,M,2440
+2009,South,CENS-R3,35-39 years,35-39,Female,F,7729
+2009,South,CENS-R3,35-39 years,35-39,Male,M,3665
+2009,South,CENS-R3,40-44 years,40-44,Female,F,12982
+2009,South,CENS-R3,40-44 years,40-44,Male,M,6158
+2009,South,CENS-R3,45-49 years,45-49,Female,F,21229
+2009,South,CENS-R3,45-49 years,45-49,Male,M,13051
+2009,South,CENS-R3,50-54 years,50-54,Female,F,27245
+2009,South,CENS-R3,50-54 years,50-54,Male,M,24251
+2009,South,CENS-R3,55-59 years,55-59,Female,F,30557
+2009,South,CENS-R3,55-59 years,55-59,Male,M,33954
+2009,South,CENS-R3,60-64 years ,60-64,Female,F,35164
+2009,South,CENS-R3,60-64 years ,60-64,Male,M,44052
+2009,South,CENS-R3,65-69 years,65-69,Female,F,36245
+2009,South,CENS-R3,65-69 years,65-69,Male,M,48686
+2009,South,CENS-R3,70-74 years,70-74,Female,F,32201
+2009,South,CENS-R3,70-74 years,70-74,Male,M,42384
+2009,South,CENS-R3,75-79 years,75-79,Female,F,28986
+2009,South,CENS-R3,75-79 years,75-79,Male,M,34381
+2009,South,CENS-R3,80-84 years,80-84,Female,F,24017
+2009,South,CENS-R3,80-84 years,80-84,Male,M,24199
+2009,South,CENS-R3,85+ years,85+,Female,F,22660
+2009,South,CENS-R3,85+ years,85+,Male,M,17615
+2009,West,CENS-R4,< 1 year,1,Female,F,111
+2009,West,CENS-R4,< 1 year,1,Male,M,128
+2009,West,CENS-R4,1-4 years,4-Jan,Female,F,416
+2009,West,CENS-R4,1-4 years,4-Jan,Male,M,484
+2009,West,CENS-R4,5-9 years,9-May,Female,F,259
+2009,West,CENS-R4,5-9 years,9-May,Male,M,343
+2009,West,CENS-R4,10-14 years,14-Oct,Female,F,294
+2009,West,CENS-R4,10-14 years,14-Oct,Male,M,354
+2009,West,CENS-R4,15-19 years,15-19,Female,F,557
+2009,West,CENS-R4,15-19 years,15-19,Male,M,618
+2009,West,CENS-R4,20-24 years,20-24,Female,F,920
+2009,West,CENS-R4,20-24 years,20-24,Male,M,923
+2009,West,CENS-R4,25-29 years,25-29,Female,F,1700
+2009,West,CENS-R4,25-29 years,25-29,Male,M,1317
+2009,West,CENS-R4,30-34 years,30-34,Female,F,2541
+2009,West,CENS-R4,30-34 years,30-34,Male,M,1567
+2009,West,CENS-R4,35-39 years,35-39,Female,F,4498
+2009,West,CENS-R4,35-39 years,35-39,Male,M,2098
+2009,West,CENS-R4,40-44 years,40-44,Female,F,7563
+2009,West,CENS-R4,40-44 years,40-44,Male,M,3421
+2009,West,CENS-R4,45-49 years,45-49,Female,F,12250
+2009,West,CENS-R4,45-49 years,45-49,Male,M,6586
+2009,West,CENS-R4,50-54 years,50-54,Female,F,15926
+2009,West,CENS-R4,50-54 years,50-54,Male,M,12442
+2009,West,CENS-R4,55-59 years,55-59,Female,F,18153
+2009,West,CENS-R4,55-59 years,55-59,Male,M,18202
+2009,West,CENS-R4,60-64 years ,60-64,Female,F,19950
+2009,West,CENS-R4,60-64 years ,60-64,Male,M,23339
+2009,West,CENS-R4,65-69 years,65-69,Female,F,19700
+2009,West,CENS-R4,65-69 years,65-69,Male,M,24835
+2009,West,CENS-R4,70-74 years,70-74,Female,F,17662
+2009,West,CENS-R4,70-74 years,70-74,Male,M,22381
+2009,West,CENS-R4,75-79 years,75-79,Female,F,16337
+2009,West,CENS-R4,75-79 years,75-79,Male,M,19240
+2009,West,CENS-R4,80-84 years,80-84,Female,F,14181
+2009,West,CENS-R4,80-84 years,80-84,Male,M,14543
+2009,West,CENS-R4,85+ years,85+,Female,F,14329
+2009,West,CENS-R4,85+ years,85+,Male,M,12098
+2010,Northeast,CENS-R1,< 1 year,1,Female,F,93
+2010,Northeast,CENS-R1,< 1 year,1,Male,M,98
+2010,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,275
+2010,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,364
+2010,Northeast,CENS-R1,5-9 years,9-May,Female,F,200
+2010,Northeast,CENS-R1,5-9 years,9-May,Male,M,259
+2010,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,256
+2010,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,308
+2010,Northeast,CENS-R1,15-19 years,15-19,Female,F,440
+2010,Northeast,CENS-R1,15-19 years,15-19,Male,M,483
+2010,Northeast,CENS-R1,20-24 years,20-24,Female,F,787
+2010,Northeast,CENS-R1,20-24 years,20-24,Male,M,728
+2010,Northeast,CENS-R1,25-29 years,25-29,Female,F,1405
+2010,Northeast,CENS-R1,25-29 years,25-29,Male,M,991
+2010,Northeast,CENS-R1,30-34 years,30-34,Female,F,2366
+2010,Northeast,CENS-R1,30-34 years,30-34,Male,M,1275
+2010,Northeast,CENS-R1,35-39 years,35-39,Female,F,3870
+2010,Northeast,CENS-R1,35-39 years,35-39,Male,M,1839
+2010,Northeast,CENS-R1,40-44 years,40-44,Female,F,7517
+2010,Northeast,CENS-R1,40-44 years,40-44,Male,M,3259
+2010,Northeast,CENS-R1,45-49 years,45-49,Female,F,12228
+2010,Northeast,CENS-R1,45-49 years,45-49,Male,M,6471
+2010,Northeast,CENS-R1,50-54 years,50-54,Female,F,16035
+2010,Northeast,CENS-R1,50-54 years,50-54,Male,M,12219
+2010,Northeast,CENS-R1,55-59 years,55-59,Female,F,17356
+2010,Northeast,CENS-R1,55-59 years,55-59,Male,M,18105
+2010,Northeast,CENS-R1,60-64 years ,60-64,Female,F,19911
+2010,Northeast,CENS-R1,60-64 years ,60-64,Male,M,23046
+2010,Northeast,CENS-R1,65-69 years,65-69,Female,F,19772
+2010,Northeast,CENS-R1,65-69 years,65-69,Male,M,23681
+2010,Northeast,CENS-R1,70-74 years,70-74,Female,F,17929
+2010,Northeast,CENS-R1,70-74 years,70-74,Male,M,20948
+2010,Northeast,CENS-R1,75-79 years,75-79,Female,F,17220
+2010,Northeast,CENS-R1,75-79 years,75-79,Male,M,18392
+2010,Northeast,CENS-R1,80-84 years,80-84,Female,F,15886
+2010,Northeast,CENS-R1,80-84 years,80-84,Male,M,14956
+2010,Northeast,CENS-R1,85+ years,85+,Female,F,16718
+2010,Northeast,CENS-R1,85+ years,85+,Male,M,12053
+2010,Midwest,CENS-R2,< 1 year,1,Female,F,109
+2010,Midwest,CENS-R2,< 1 year,1,Male,M,106
+2010,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,357
+2010,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,463
+2010,Midwest,CENS-R2,5-9 years,9-May,Female,F,254
+2010,Midwest,CENS-R2,5-9 years,9-May,Male,M,349
+2010,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,316
+2010,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,328
+2010,Midwest,CENS-R2,15-19 years,15-19,Female,F,464
+2010,Midwest,CENS-R2,15-19 years,15-19,Male,M,527
+2010,Midwest,CENS-R2,20-24 years,20-24,Female,F,923
+2010,Midwest,CENS-R2,20-24 years,20-24,Male,M,822
+2010,Midwest,CENS-R2,25-29 years,25-29,Female,F,1630
+2010,Midwest,CENS-R2,25-29 years,25-29,Male,M,1121
+2010,Midwest,CENS-R2,30-34 years,30-34,Female,F,2534
+2010,Midwest,CENS-R2,30-34 years,30-34,Male,M,1469
+2010,Midwest,CENS-R2,35-39 years,35-39,Female,F,4136
+2010,Midwest,CENS-R2,35-39 years,35-39,Male,M,2049
+2010,Midwest,CENS-R2,40-44 years,40-44,Female,F,7346
+2010,Midwest,CENS-R2,40-44 years,40-44,Male,M,3490
+2010,Midwest,CENS-R2,45-49 years,45-49,Female,F,12509
+2010,Midwest,CENS-R2,45-49 years,45-49,Male,M,7054
+2010,Midwest,CENS-R2,50-54 years,50-54,Female,F,16952
+2010,Midwest,CENS-R2,50-54 years,50-54,Male,M,14210
+2010,Midwest,CENS-R2,55-59 years,55-59,Female,F,19543
+2010,Midwest,CENS-R2,55-59 years,55-59,Male,M,20877
+2010,Midwest,CENS-R2,60-64 years ,60-64,Female,F,21662
+2010,Midwest,CENS-R2,60-64 years ,60-64,Male,M,26139
+2010,Midwest,CENS-R2,65-69 years,65-69,Female,F,21580
+2010,Midwest,CENS-R2,65-69 years,65-69,Male,M,27408
+2010,Midwest,CENS-R2,70-74 years,70-74,Female,F,20132
+2010,Midwest,CENS-R2,70-74 years,70-74,Male,M,24950
+2010,Midwest,CENS-R2,75-79 years,75-79,Female,F,18834
+2010,Midwest,CENS-R2,75-79 years,75-79,Male,M,21240
+2010,Midwest,CENS-R2,80-84 years,80-84,Female,F,16676
+2010,Midwest,CENS-R2,80-84 years,80-84,Male,M,16598
+2010,Midwest,CENS-R2,85+ years,85+,Female,F,17208
+2010,Midwest,CENS-R2,85+ years,85+,Male,M,12572
+2010,South,CENS-R3,< 1 year,1,Female,F,189
+2010,South,CENS-R3,< 1 year,1,Male,M,200
+2010,South,CENS-R3,1-4 years,4-Jan,Female,F,654
+2010,South,CENS-R3,1-4 years,4-Jan,Male,M,728
+2010,South,CENS-R3,5-9 years,9-May,Female,F,425
+2010,South,CENS-R3,5-9 years,9-May,Male,M,554
+2010,South,CENS-R3,10-14 years,14-Oct,Female,F,481
+2010,South,CENS-R3,10-14 years,14-Oct,Male,M,542
+2010,South,CENS-R3,15-19 years,15-19,Female,F,799
+2010,South,CENS-R3,15-19 years,15-19,Male,M,924
+2010,South,CENS-R3,20-24 years,20-24,Female,F,1373
+2010,South,CENS-R3,20-24 years,20-24,Male,M,1306
+2010,South,CENS-R3,25-29 years,25-29,Female,F,2661
+2010,South,CENS-R3,25-29 years,25-29,Male,M,1883
+2010,South,CENS-R3,30-34 years,30-34,Female,F,4461
+2010,South,CENS-R3,30-34 years,30-34,Male,M,2388
+2010,South,CENS-R3,35-39 years,35-39,Female,F,7366
+2010,South,CENS-R3,35-39 years,35-39,Male,M,3507
+2010,South,CENS-R3,40-44 years,40-44,Female,F,12640
+2010,South,CENS-R3,40-44 years,40-44,Male,M,5982
+2010,South,CENS-R3,45-49 years,45-49,Female,F,20538
+2010,South,CENS-R3,45-49 years,45-49,Male,M,12530
+2010,South,CENS-R3,50-54 years,50-54,Female,F,27096
+2010,South,CENS-R3,50-54 years,50-54,Male,M,23614
+2010,South,CENS-R3,55-59 years,55-59,Female,F,30647
+2010,South,CENS-R3,55-59 years,55-59,Male,M,34080
+2010,South,CENS-R3,60-64 years ,60-64,Female,F,36077
+2010,South,CENS-R3,60-64 years ,60-64,Male,M,43920
+2010,South,CENS-R3,65-69 years,65-69,Female,F,36606
+2010,South,CENS-R3,65-69 years,65-69,Male,M,48547
+2010,South,CENS-R3,70-74 years,70-74,Female,F,32373
+2010,South,CENS-R3,70-74 years,70-74,Male,M,42111
+2010,South,CENS-R3,75-79 years,75-79,Female,F,28577
+2010,South,CENS-R3,75-79 years,75-79,Male,M,33810
+2010,South,CENS-R3,80-84 years,80-84,Female,F,24011
+2010,South,CENS-R3,80-84 years,80-84,Male,M,23969
+2010,South,CENS-R3,85+ years,85+,Female,F,22904
+2010,South,CENS-R3,85+ years,85+,Male,M,17887
+2010,West,CENS-R4,< 1 year,1,Female,F,111
+2010,West,CENS-R4,< 1 year,1,Male,M,152
+2010,West,CENS-R4,1-4 years,4-Jan,Female,F,414
+2010,West,CENS-R4,1-4 years,4-Jan,Male,M,537
+2010,West,CENS-R4,5-9 years,9-May,Female,F,297
+2010,West,CENS-R4,5-9 years,9-May,Male,M,341
+2010,West,CENS-R4,10-14 years,14-Oct,Female,F,333
+2010,West,CENS-R4,10-14 years,14-Oct,Male,M,359
+2010,West,CENS-R4,15-19 years,15-19,Female,F,503
+2010,West,CENS-R4,15-19 years,15-19,Male,M,600
+2010,West,CENS-R4,20-24 years,20-24,Female,F,929
+2010,West,CENS-R4,20-24 years,20-24,Male,M,958
+2010,West,CENS-R4,25-29 years,25-29,Female,F,1705
+2010,West,CENS-R4,25-29 years,25-29,Male,M,1310
+2010,West,CENS-R4,30-34 years,30-34,Female,F,2647
+2010,West,CENS-R4,30-34 years,30-34,Male,M,1648
+2010,West,CENS-R4,35-39 years,35-39,Female,F,4270
+2010,West,CENS-R4,35-39 years,35-39,Male,M,2099
+2010,West,CENS-R4,40-44 years,40-44,Female,F,7477
+2010,West,CENS-R4,40-44 years,40-44,Male,M,3284
+2010,West,CENS-R4,45-49 years,45-49,Female,F,11705
+2010,West,CENS-R4,45-49 years,45-49,Male,M,6354
+2010,West,CENS-R4,50-54 years,50-54,Female,F,16065
+2010,West,CENS-R4,50-54 years,50-54,Male,M,12131
+2010,West,CENS-R4,55-59 years,55-59,Female,F,17961
+2010,West,CENS-R4,55-59 years,55-59,Male,M,17979
+2010,West,CENS-R4,60-64 years ,60-64,Female,F,20299
+2010,West,CENS-R4,60-64 years ,60-64,Male,M,23933
+2010,West,CENS-R4,65-69 years,65-69,Female,F,20261
+2010,West,CENS-R4,65-69 years,65-69,Male,M,25816
+2010,West,CENS-R4,70-74 years,70-74,Female,F,17548
+2010,West,CENS-R4,70-74 years,70-74,Male,M,22209
+2010,West,CENS-R4,75-79 years,75-79,Female,F,15978
+2010,West,CENS-R4,75-79 years,75-79,Male,M,19043
+2010,West,CENS-R4,80-84 years,80-84,Female,F,13949
+2010,West,CENS-R4,80-84 years,80-84,Male,M,14235
+2010,West,CENS-R4,85+ years,85+,Female,F,14538
+2010,West,CENS-R4,85+ years,85+,Male,M,12255
+2011,Northeast,CENS-R1,< 1 year,1,Female,F,102
+2011,Northeast,CENS-R1,< 1 year,1,Male,M,72
+2011,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,290
+2011,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,308
+2011,Northeast,CENS-R1,5-9 years,9-May,Female,F,190
+2011,Northeast,CENS-R1,5-9 years,9-May,Male,M,264
+2011,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,278
+2011,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,276
+2011,Northeast,CENS-R1,15-19 years,15-19,Female,F,474
+2011,Northeast,CENS-R1,15-19 years,15-19,Male,M,489
+2011,Northeast,CENS-R1,20-24 years,20-24,Female,F,857
+2011,Northeast,CENS-R1,20-24 years,20-24,Male,M,788
+2011,Northeast,CENS-R1,25-29 years,25-29,Female,F,1381
+2011,Northeast,CENS-R1,25-29 years,25-29,Male,M,1059
+2011,Northeast,CENS-R1,30-34 years,30-34,Female,F,2461
+2011,Northeast,CENS-R1,30-34 years,30-34,Male,M,1309
+2011,Northeast,CENS-R1,35-39 years,35-39,Female,F,3775
+2011,Northeast,CENS-R1,35-39 years,35-39,Male,M,1819
+2011,Northeast,CENS-R1,40-44 years,40-44,Female,F,7531
+2011,Northeast,CENS-R1,40-44 years,40-44,Male,M,3234
+2011,Northeast,CENS-R1,45-49 years,45-49,Female,F,12385
+2011,Northeast,CENS-R1,45-49 years,45-49,Male,M,6317
+2011,Northeast,CENS-R1,50-54 years,50-54,Female,F,16286
+2011,Northeast,CENS-R1,50-54 years,50-54,Male,M,12669
+2011,Northeast,CENS-R1,55-59 years,55-59,Female,F,18010
+2011,Northeast,CENS-R1,55-59 years,55-59,Male,M,18591
+2011,Northeast,CENS-R1,60-64 years ,60-64,Female,F,20856
+2011,Northeast,CENS-R1,60-64 years ,60-64,Male,M,24209
+2011,Northeast,CENS-R1,65-69 years,65-69,Female,F,20364
+2011,Northeast,CENS-R1,65-69 years,65-69,Male,M,24927
+2011,Northeast,CENS-R1,70-74 years,70-74,Female,F,18353
+2011,Northeast,CENS-R1,70-74 years,70-74,Male,M,21680
+2011,Northeast,CENS-R1,75-79 years,75-79,Female,F,17158
+2011,Northeast,CENS-R1,75-79 years,75-79,Male,M,18668
+2011,Northeast,CENS-R1,80-84 years,80-84,Female,F,15869
+2011,Northeast,CENS-R1,80-84 years,80-84,Male,M,14902
+2011,Northeast,CENS-R1,85+ years,85+,Female,F,17038
+2011,Northeast,CENS-R1,85+ years,85+,Male,M,12414
+2011,Midwest,CENS-R2,< 1 year,1,Female,F,97
+2011,Midwest,CENS-R2,< 1 year,1,Male,M,102
+2011,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,370
+2011,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,444
+2011,Midwest,CENS-R2,5-9 years,9-May,Female,F,274
+2011,Midwest,CENS-R2,5-9 years,9-May,Male,M,298
+2011,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,271
+2011,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,322
+2011,Midwest,CENS-R2,15-19 years,15-19,Female,F,509
+2011,Midwest,CENS-R2,15-19 years,15-19,Male,M,550
+2011,Midwest,CENS-R2,20-24 years,20-24,Female,F,908
+2011,Midwest,CENS-R2,20-24 years,20-24,Male,M,770
+2011,Midwest,CENS-R2,25-29 years,25-29,Female,F,1640
+2011,Midwest,CENS-R2,25-29 years,25-29,Male,M,1106
+2011,Midwest,CENS-R2,30-34 years,30-34,Female,F,2628
+2011,Midwest,CENS-R2,30-34 years,30-34,Male,M,1455
+2011,Midwest,CENS-R2,35-39 years,35-39,Female,F,3987
+2011,Midwest,CENS-R2,35-39 years,35-39,Male,M,1962
+2011,Midwest,CENS-R2,40-44 years,40-44,Female,F,7519
+2011,Midwest,CENS-R2,40-44 years,40-44,Male,M,3508
+2011,Midwest,CENS-R2,45-49 years,45-49,Female,F,12342
+2011,Midwest,CENS-R2,45-49 years,45-49,Male,M,6950
+2011,Midwest,CENS-R2,50-54 years,50-54,Female,F,17360
+2011,Midwest,CENS-R2,50-54 years,50-54,Male,M,14257
+2011,Midwest,CENS-R2,55-59 years,55-59,Female,F,20095
+2011,Midwest,CENS-R2,55-59 years,55-59,Male,M,21490
+2011,Midwest,CENS-R2,60-64 years ,60-64,Female,F,22817
+2011,Midwest,CENS-R2,60-64 years ,60-64,Male,M,27751
+2011,Midwest,CENS-R2,65-69 years,65-69,Female,F,22670
+2011,Midwest,CENS-R2,65-69 years,65-69,Male,M,28591
+2011,Midwest,CENS-R2,70-74 years,70-74,Female,F,20606
+2011,Midwest,CENS-R2,70-74 years,70-74,Male,M,25285
+2011,Midwest,CENS-R2,75-79 years,75-79,Female,F,18897
+2011,Midwest,CENS-R2,75-79 years,75-79,Male,M,21080
+2011,Midwest,CENS-R2,80-84 years,80-84,Female,F,16873
+2011,Midwest,CENS-R2,80-84 years,80-84,Male,M,16287
+2011,Midwest,CENS-R2,85+ years,85+,Female,F,17131
+2011,Midwest,CENS-R2,85+ years,85+,Male,M,13166
+2011,South,CENS-R3,< 1 year,1,Female,F,195
+2011,South,CENS-R3,< 1 year,1,Male,M,218
+2011,South,CENS-R3,1-4 years,4-Jan,Female,F,678
+2011,South,CENS-R3,1-4 years,4-Jan,Male,M,740
+2011,South,CENS-R3,5-9 years,9-May,Female,F,443
+2011,South,CENS-R3,5-9 years,9-May,Male,M,590
+2011,South,CENS-R3,10-14 years,14-Oct,Female,F,528
+2011,South,CENS-R3,10-14 years,14-Oct,Male,M,589
+2011,South,CENS-R3,15-19 years,15-19,Female,F,795
+2011,South,CENS-R3,15-19 years,15-19,Male,M,871
+2011,South,CENS-R3,20-24 years,20-24,Female,F,1431
+2011,South,CENS-R3,20-24 years,20-24,Male,M,1300
+2011,South,CENS-R3,25-29 years,25-29,Female,F,2674
+2011,South,CENS-R3,25-29 years,25-29,Male,M,1849
+2011,South,CENS-R3,30-34 years,30-34,Female,F,4424
+2011,South,CENS-R3,30-34 years,30-34,Male,M,2442
+2011,South,CENS-R3,35-39 years,35-39,Female,F,7232
+2011,South,CENS-R3,35-39 years,35-39,Male,M,3349
+2011,South,CENS-R3,40-44 years,40-44,Female,F,12703
+2011,South,CENS-R3,40-44 years,40-44,Male,M,5983
+2011,South,CENS-R3,45-49 years,45-49,Female,F,19890
+2011,South,CENS-R3,45-49 years,45-49,Male,M,12025
+2011,South,CENS-R3,50-54 years,50-54,Female,F,27238
+2011,South,CENS-R3,50-54 years,50-54,Male,M,23930
+2011,South,CENS-R3,55-59 years,55-59,Female,F,31915
+2011,South,CENS-R3,55-59 years,55-59,Male,M,34882
+2011,South,CENS-R3,60-64 years ,60-64,Female,F,37451
+2011,South,CENS-R3,60-64 years ,60-64,Male,M,45499
+2011,South,CENS-R3,65-69 years,65-69,Female,F,38032
+2011,South,CENS-R3,65-69 years,65-69,Male,M,49701
+2011,South,CENS-R3,70-74 years,70-74,Female,F,33076
+2011,South,CENS-R3,70-74 years,70-74,Male,M,43052
+2011,South,CENS-R3,75-79 years,75-79,Female,F,28728
+2011,South,CENS-R3,75-79 years,75-79,Male,M,33966
+2011,South,CENS-R3,80-84 years,80-84,Female,F,23675
+2011,South,CENS-R3,80-84 years,80-84,Male,M,24353
+2011,South,CENS-R3,85+ years,85+,Female,F,22972
+2011,South,CENS-R3,85+ years,85+,Male,M,18251
+2011,West,CENS-R4,< 1 year,1,Female,F,116
+2011,West,CENS-R4,< 1 year,1,Male,M,115
+2011,West,CENS-R4,1-4 years,4-Jan,Female,F,411
+2011,West,CENS-R4,1-4 years,4-Jan,Male,M,480
+2011,West,CENS-R4,5-9 years,9-May,Female,F,266
+2011,West,CENS-R4,5-9 years,9-May,Male,M,356
+2011,West,CENS-R4,10-14 years,14-Oct,Female,F,349
+2011,West,CENS-R4,10-14 years,14-Oct,Male,M,278
+2011,West,CENS-R4,15-19 years,15-19,Female,F,512
+2011,West,CENS-R4,15-19 years,15-19,Male,M,599
+2011,West,CENS-R4,20-24 years,20-24,Female,F,896
+2011,West,CENS-R4,20-24 years,20-24,Male,M,937
+2011,West,CENS-R4,25-29 years,25-29,Female,F,1637
+2011,West,CENS-R4,25-29 years,25-29,Male,M,1241
+2011,West,CENS-R4,30-34 years,30-34,Female,F,2611
+2011,West,CENS-R4,30-34 years,30-34,Male,M,1606
+2011,West,CENS-R4,35-39 years,35-39,Female,F,4064
+2011,West,CENS-R4,35-39 years,35-39,Male,M,2006
+2011,West,CENS-R4,40-44 years,40-44,Female,F,7371
+2011,West,CENS-R4,40-44 years,40-44,Male,M,3256
+2011,West,CENS-R4,45-49 years,45-49,Female,F,11322
+2011,West,CENS-R4,45-49 years,45-49,Male,M,5930
+2011,West,CENS-R4,50-54 years,50-54,Female,F,15393
+2011,West,CENS-R4,50-54 years,50-54,Male,M,11573
+2011,West,CENS-R4,55-59 years,55-59,Female,F,17559
+2011,West,CENS-R4,55-59 years,55-59,Male,M,17638
+2011,West,CENS-R4,60-64 years ,60-64,Female,F,20536
+2011,West,CENS-R4,60-64 years ,60-64,Male,M,23576
+2011,West,CENS-R4,65-69 years,65-69,Female,F,20062
+2011,West,CENS-R4,65-69 years,65-69,Male,M,25116
+2011,West,CENS-R4,70-74 years,70-74,Female,F,17394
+2011,West,CENS-R4,70-74 years,70-74,Male,M,21570
+2011,West,CENS-R4,75-79 years,75-79,Female,F,15581
+2011,West,CENS-R4,75-79 years,75-79,Male,M,17913
+2011,West,CENS-R4,80-84 years,80-84,Female,F,13121
+2011,West,CENS-R4,80-84 years,80-84,Male,M,13987
+2011,West,CENS-R4,85+ years,85+,Female,F,14094
+2011,West,CENS-R4,85+ years,85+,Male,M,12080
+2012,Northeast,CENS-R1,< 1 year,1,Female,F,88
+2012,Northeast,CENS-R1,< 1 year,1,Male,M,88
+2012,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,292
+2012,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,337
+2012,Northeast,CENS-R1,5-9 years,9-May,Female,F,179
+2012,Northeast,CENS-R1,5-9 years,9-May,Male,M,241
+2012,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,275
+2012,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,274
+2012,Northeast,CENS-R1,15-19 years,15-19,Female,F,508
+2012,Northeast,CENS-R1,15-19 years,15-19,Male,M,483
+2012,Northeast,CENS-R1,20-24 years,20-24,Female,F,920
+2012,Northeast,CENS-R1,20-24 years,20-24,Male,M,786
+2012,Northeast,CENS-R1,25-29 years,25-29,Female,F,1444
+2012,Northeast,CENS-R1,25-29 years,25-29,Male,M,1104
+2012,Northeast,CENS-R1,30-34 years,30-34,Female,F,2440
+2012,Northeast,CENS-R1,30-34 years,30-34,Male,M,1325
+2012,Northeast,CENS-R1,35-39 years,35-39,Female,F,3736
+2012,Northeast,CENS-R1,35-39 years,35-39,Male,M,1715
+2012,Northeast,CENS-R1,40-44 years,40-44,Female,F,7392
+2012,Northeast,CENS-R1,40-44 years,40-44,Male,M,3122
+2012,Northeast,CENS-R1,45-49 years,45-49,Female,F,12091
+2012,Northeast,CENS-R1,45-49 years,45-49,Male,M,6154
+2012,Northeast,CENS-R1,50-54 years,50-54,Female,F,16260
+2012,Northeast,CENS-R1,50-54 years,50-54,Male,M,11750
+2012,Northeast,CENS-R1,55-59 years,55-59,Female,F,18419
+2012,Northeast,CENS-R1,55-59 years,55-59,Male,M,17569
+2012,Northeast,CENS-R1,60-64 years ,60-64,Female,F,20623
+2012,Northeast,CENS-R1,60-64 years ,60-64,Male,M,22135
+2012,Northeast,CENS-R1,65-69 years,65-69,Female,F,21666
+2012,Northeast,CENS-R1,65-69 years,65-69,Male,M,24448
+2012,Northeast,CENS-R1,70-74 years,70-74,Female,F,18739
+2012,Northeast,CENS-R1,70-74 years,70-74,Male,M,21073
+2012,Northeast,CENS-R1,75-79 years,75-79,Female,F,17183
+2012,Northeast,CENS-R1,75-79 years,75-79,Male,M,17427
+2012,Northeast,CENS-R1,80-84 years,80-84,Female,F,15311
+2012,Northeast,CENS-R1,80-84 years,80-84,Male,M,14365
+2012,Northeast,CENS-R1,85+ years,85+,Female,F,16778
+2012,Northeast,CENS-R1,85+ years,85+,Male,M,12427
+2012,Midwest,CENS-R2,< 1 year,1,Female,F,100
+2012,Midwest,CENS-R2,< 1 year,1,Male,M,137
+2012,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,343
+2012,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,473
+2012,Midwest,CENS-R2,5-9 years,9-May,Female,F,266
+2012,Midwest,CENS-R2,5-9 years,9-May,Male,M,308
+2012,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,304
+2012,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,341
+2012,Midwest,CENS-R2,15-19 years,15-19,Female,F,492
+2012,Midwest,CENS-R2,15-19 years,15-19,Male,M,554
+2012,Midwest,CENS-R2,20-24 years,20-24,Female,F,939
+2012,Midwest,CENS-R2,20-24 years,20-24,Male,M,801
+2012,Midwest,CENS-R2,25-29 years,25-29,Female,F,1575
+2012,Midwest,CENS-R2,25-29 years,25-29,Male,M,1163
+2012,Midwest,CENS-R2,30-34 years,30-34,Female,F,2728
+2012,Midwest,CENS-R2,30-34 years,30-34,Male,M,1576
+2012,Midwest,CENS-R2,35-39 years,35-39,Female,F,3946
+2012,Midwest,CENS-R2,35-39 years,35-39,Male,M,1936
+2012,Midwest,CENS-R2,40-44 years,40-44,Female,F,7487
+2012,Midwest,CENS-R2,40-44 years,40-44,Male,M,3300
+2012,Midwest,CENS-R2,45-49 years,45-49,Female,F,11857
+2012,Midwest,CENS-R2,45-49 years,45-49,Male,M,6480
+2012,Midwest,CENS-R2,50-54 years,50-54,Female,F,17325
+2012,Midwest,CENS-R2,50-54 years,50-54,Male,M,13795
+2012,Midwest,CENS-R2,55-59 years,55-59,Female,F,20485
+2012,Midwest,CENS-R2,55-59 years,55-59,Male,M,20739
+2012,Midwest,CENS-R2,60-64 years ,60-64,Female,F,22835
+2012,Midwest,CENS-R2,60-64 years ,60-64,Male,M,26057
+2012,Midwest,CENS-R2,65-69 years,65-69,Female,F,23748
+2012,Midwest,CENS-R2,65-69 years,65-69,Male,M,28054
+2012,Midwest,CENS-R2,70-74 years,70-74,Female,F,21167
+2012,Midwest,CENS-R2,70-74 years,70-74,Male,M,24258
+2012,Midwest,CENS-R2,75-79 years,75-79,Female,F,18757
+2012,Midwest,CENS-R2,75-79 years,75-79,Male,M,19945
+2012,Midwest,CENS-R2,80-84 years,80-84,Female,F,16039
+2012,Midwest,CENS-R2,80-84 years,80-84,Male,M,15590
+2012,Midwest,CENS-R2,85+ years,85+,Female,F,16914
+2012,Midwest,CENS-R2,85+ years,85+,Male,M,13000
+2012,South,CENS-R3,< 1 year,1,Female,F,172
+2012,South,CENS-R3,< 1 year,1,Male,M,193
+2012,South,CENS-R3,1-4 years,4-Jan,Female,F,646
+2012,South,CENS-R3,1-4 years,4-Jan,Male,M,755
+2012,South,CENS-R3,5-9 years,9-May,Female,F,426
+2012,South,CENS-R3,5-9 years,9-May,Male,M,532
+2012,South,CENS-R3,10-14 years,14-Oct,Female,F,504
+2012,South,CENS-R3,10-14 years,14-Oct,Male,M,579
+2012,South,CENS-R3,15-19 years,15-19,Female,F,805
+2012,South,CENS-R3,15-19 years,15-19,Male,M,904
+2012,South,CENS-R3,20-24 years,20-24,Female,F,1407
+2012,South,CENS-R3,20-24 years,20-24,Male,M,1325
+2012,South,CENS-R3,25-29 years,25-29,Female,F,2683
+2012,South,CENS-R3,25-29 years,25-29,Male,M,1939
+2012,South,CENS-R3,30-34 years,30-34,Female,F,4741
+2012,South,CENS-R3,30-34 years,30-34,Male,M,2551
+2012,South,CENS-R3,35-39 years,35-39,Female,F,7286
+2012,South,CENS-R3,35-39 years,35-39,Male,M,3349
+2012,South,CENS-R3,40-44 years,40-44,Female,F,13201
+2012,South,CENS-R3,40-44 years,40-44,Male,M,5940
+2012,South,CENS-R3,45-49 years,45-49,Female,F,19889
+2012,South,CENS-R3,45-49 years,45-49,Male,M,11689
+2012,South,CENS-R3,50-54 years,50-54,Female,F,27887
+2012,South,CENS-R3,50-54 years,50-54,Male,M,22922
+2012,South,CENS-R3,55-59 years,55-59,Female,F,32892
+2012,South,CENS-R3,55-59 years,55-59,Male,M,34574
+2012,South,CENS-R3,60-64 years ,60-64,Female,F,37735
+2012,South,CENS-R3,60-64 years ,60-64,Male,M,43657
+2012,South,CENS-R3,65-69 years,65-69,Female,F,41123
+2012,South,CENS-R3,65-69 years,65-69,Male,M,49988
+2012,South,CENS-R3,70-74 years,70-74,Female,F,34918
+2012,South,CENS-R3,70-74 years,70-74,Male,M,42178
+2012,South,CENS-R3,75-79 years,75-79,Female,F,29355
+2012,South,CENS-R3,75-79 years,75-79,Male,M,33389
+2012,South,CENS-R3,80-84 years,80-84,Female,F,23172
+2012,South,CENS-R3,80-84 years,80-84,Male,M,23825
+2012,South,CENS-R3,85+ years,85+,Female,F,23636
+2012,South,CENS-R3,85+ years,85+,Male,M,18834
+2012,West,CENS-R4,< 1 year,1,Female,F,125
+2012,West,CENS-R4,< 1 year,1,Male,M,140
+2012,West,CENS-R4,1-4 years,4-Jan,Female,F,427
+2012,West,CENS-R4,1-4 years,4-Jan,Male,M,488
+2012,West,CENS-R4,5-9 years,9-May,Female,F,255
+2012,West,CENS-R4,5-9 years,9-May,Male,M,328
+2012,West,CENS-R4,10-14 years,14-Oct,Female,F,299
+2012,West,CENS-R4,10-14 years,14-Oct,Male,M,358
+2012,West,CENS-R4,15-19 years,15-19,Female,F,559
+2012,West,CENS-R4,15-19 years,15-19,Male,M,615
+2012,West,CENS-R4,20-24 years,20-24,Female,F,975
+2012,West,CENS-R4,20-24 years,20-24,Male,M,941
+2012,West,CENS-R4,25-29 years,25-29,Female,F,1802
+2012,West,CENS-R4,25-29 years,25-29,Male,M,1354
+2012,West,CENS-R4,30-34 years,30-34,Female,F,2990
+2012,West,CENS-R4,30-34 years,30-34,Male,M,1699
+2012,West,CENS-R4,35-39 years,35-39,Female,F,4392
+2012,West,CENS-R4,35-39 years,35-39,Male,M,2078
+2012,West,CENS-R4,40-44 years,40-44,Female,F,7661
+2012,West,CENS-R4,40-44 years,40-44,Male,M,3352
+2012,West,CENS-R4,45-49 years,45-49,Female,F,11208
+2012,West,CENS-R4,45-49 years,45-49,Male,M,5840
+2012,West,CENS-R4,50-54 years,50-54,Female,F,15860
+2012,West,CENS-R4,50-54 years,50-54,Male,M,11400
+2012,West,CENS-R4,55-59 years,55-59,Female,F,19002
+2012,West,CENS-R4,55-59 years,55-59,Male,M,17516
+2012,West,CENS-R4,60-64 years ,60-64,Female,F,21456
+2012,West,CENS-R4,60-64 years ,60-64,Male,M,22654
+2012,West,CENS-R4,65-69 years,65-69,Female,F,22832
+2012,West,CENS-R4,65-69 years,65-69,Male,M,26369
+2012,West,CENS-R4,70-74 years,70-74,Female,F,19219
+2012,West,CENS-R4,70-74 years,70-74,Male,M,22183
+2012,West,CENS-R4,75-79 years,75-79,Female,F,16335
+2012,West,CENS-R4,75-79 years,75-79,Male,M,18072
+2012,West,CENS-R4,80-84 years,80-84,Female,F,13460
+2012,West,CENS-R4,80-84 years,80-84,Male,M,13923
+2012,West,CENS-R4,85+ years,85+,Female,F,14404
+2012,West,CENS-R4,85+ years,85+,Male,M,12247
+2013,Northeast,CENS-R1,< 1 year,1,Female,F,102
+2013,Northeast,CENS-R1,< 1 year,1,Male,M,99
+2013,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,287
+2013,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,307
+2013,Northeast,CENS-R1,5-9 years,9-May,Female,F,233
+2013,Northeast,CENS-R1,5-9 years,9-May,Male,M,238
+2013,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,256
+2013,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,294
+2013,Northeast,CENS-R1,15-19 years,15-19,Female,F,501
+2013,Northeast,CENS-R1,15-19 years,15-19,Male,M,439
+2013,Northeast,CENS-R1,20-24 years,20-24,Female,F,959
+2013,Northeast,CENS-R1,20-24 years,20-24,Male,M,795
+2013,Northeast,CENS-R1,25-29 years,25-29,Female,F,1522
+2013,Northeast,CENS-R1,25-29 years,25-29,Male,M,1077
+2013,Northeast,CENS-R1,30-34 years,30-34,Female,F,2547
+2013,Northeast,CENS-R1,30-34 years,30-34,Male,M,1393
+2013,Northeast,CENS-R1,35-39 years,35-39,Female,F,3815
+2013,Northeast,CENS-R1,35-39 years,35-39,Male,M,1688
+2013,Northeast,CENS-R1,40-44 years,40-44,Female,F,7526
+2013,Northeast,CENS-R1,40-44 years,40-44,Male,M,3067
+2013,Northeast,CENS-R1,45-49 years,45-49,Female,F,11971
+2013,Northeast,CENS-R1,45-49 years,45-49,Male,M,5665
+2013,Northeast,CENS-R1,50-54 years,50-54,Female,F,16644
+2013,Northeast,CENS-R1,50-54 years,50-54,Male,M,11795
+2013,Northeast,CENS-R1,55-59 years,55-59,Female,F,19114
+2013,Northeast,CENS-R1,55-59 years,55-59,Male,M,17762
+2013,Northeast,CENS-R1,60-64 years ,60-64,Female,F,21015
+2013,Northeast,CENS-R1,60-64 years ,60-64,Male,M,22283
+2013,Northeast,CENS-R1,65-69 years,65-69,Female,F,22607
+2013,Northeast,CENS-R1,65-69 years,65-69,Male,M,24723
+2013,Northeast,CENS-R1,70-74 years,70-74,Female,F,20168
+2013,Northeast,CENS-R1,70-74 years,70-74,Male,M,21983
+2013,Northeast,CENS-R1,75-79 years,75-79,Female,F,17415
+2013,Northeast,CENS-R1,75-79 years,75-79,Male,M,17859
+2013,Northeast,CENS-R1,80-84 years,80-84,Female,F,15183
+2013,Northeast,CENS-R1,80-84 years,80-84,Male,M,13826
+2013,Northeast,CENS-R1,85+ years,85+,Female,F,16849
+2013,Northeast,CENS-R1,85+ years,85+,Male,M,12741
+2013,Midwest,CENS-R2,< 1 year,1,Female,F,119
+2013,Midwest,CENS-R2,< 1 year,1,Male,M,135
+2013,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,369
+2013,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,426
+2013,Midwest,CENS-R2,5-9 years,9-May,Female,F,248
+2013,Midwest,CENS-R2,5-9 years,9-May,Male,M,293
+2013,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,316
+2013,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,347
+2013,Midwest,CENS-R2,15-19 years,15-19,Female,F,499
+2013,Midwest,CENS-R2,15-19 years,15-19,Male,M,529
+2013,Midwest,CENS-R2,20-24 years,20-24,Female,F,895
+2013,Midwest,CENS-R2,20-24 years,20-24,Male,M,816
+2013,Midwest,CENS-R2,25-29 years,25-29,Female,F,1628
+2013,Midwest,CENS-R2,25-29 years,25-29,Male,M,1118
+2013,Midwest,CENS-R2,30-34 years,30-34,Female,F,2741
+2013,Midwest,CENS-R2,30-34 years,30-34,Male,M,1521
+2013,Midwest,CENS-R2,35-39 years,35-39,Female,F,4183
+2013,Midwest,CENS-R2,35-39 years,35-39,Male,M,2052
+2013,Midwest,CENS-R2,40-44 years,40-44,Female,F,7437
+2013,Midwest,CENS-R2,40-44 years,40-44,Male,M,3255
+2013,Midwest,CENS-R2,45-49 years,45-49,Female,F,11583
+2013,Midwest,CENS-R2,45-49 years,45-49,Male,M,6027
+2013,Midwest,CENS-R2,50-54 years,50-54,Female,F,17438
+2013,Midwest,CENS-R2,50-54 years,50-54,Male,M,13508
+2013,Midwest,CENS-R2,55-59 years,55-59,Female,F,21305
+2013,Midwest,CENS-R2,55-59 years,55-59,Male,M,20619
+2013,Midwest,CENS-R2,60-64 years ,60-64,Female,F,23165
+2013,Midwest,CENS-R2,60-64 years ,60-64,Male,M,25823
+2013,Midwest,CENS-R2,65-69 years,65-69,Female,F,24818
+2013,Midwest,CENS-R2,65-69 years,65-69,Male,M,28565
+2013,Midwest,CENS-R2,70-74 years,70-74,Female,F,21953
+2013,Midwest,CENS-R2,70-74 years,70-74,Male,M,25138
+2013,Midwest,CENS-R2,75-79 years,75-79,Female,F,18997
+2013,Midwest,CENS-R2,75-79 years,75-79,Male,M,20035
+2013,Midwest,CENS-R2,80-84 years,80-84,Female,F,15724
+2013,Midwest,CENS-R2,80-84 years,80-84,Male,M,15024
+2013,Midwest,CENS-R2,85+ years,85+,Female,F,16787
+2013,Midwest,CENS-R2,85+ years,85+,Male,M,13254
+2013,South,CENS-R3,< 1 year,1,Female,F,186
+2013,South,CENS-R3,< 1 year,1,Male,M,220
+2013,South,CENS-R3,1-4 years,4-Jan,Female,F,636
+2013,South,CENS-R3,1-4 years,4-Jan,Male,M,738
+2013,South,CENS-R3,5-9 years,9-May,Female,F,491
+2013,South,CENS-R3,5-9 years,9-May,Male,M,558
+2013,South,CENS-R3,10-14 years,14-Oct,Female,F,507
+2013,South,CENS-R3,10-14 years,14-Oct,Male,M,565
+2013,South,CENS-R3,15-19 years,15-19,Female,F,701
+2013,South,CENS-R3,15-19 years,15-19,Male,M,864
+2013,South,CENS-R3,20-24 years,20-24,Female,F,1453
+2013,South,CENS-R3,20-24 years,20-24,Male,M,1261
+2013,South,CENS-R3,25-29 years,25-29,Female,F,2633
+2013,South,CENS-R3,25-29 years,25-29,Male,M,1901
+2013,South,CENS-R3,30-34 years,30-34,Female,F,4839
+2013,South,CENS-R3,30-34 years,30-34,Male,M,2606
+2013,South,CENS-R3,35-39 years,35-39,Female,F,7365
+2013,South,CENS-R3,35-39 years,35-39,Male,M,3324
+2013,South,CENS-R3,40-44 years,40-44,Female,F,13173
+2013,South,CENS-R3,40-44 years,40-44,Male,M,5952
+2013,South,CENS-R3,45-49 years,45-49,Female,F,19317
+2013,South,CENS-R3,45-49 years,45-49,Male,M,11269
+2013,South,CENS-R3,50-54 years,50-54,Female,F,28283
+2013,South,CENS-R3,50-54 years,50-54,Male,M,22743
+2013,South,CENS-R3,55-59 years,55-59,Female,F,34017
+2013,South,CENS-R3,55-59 years,55-59,Male,M,35106
+2013,South,CENS-R3,60-64 years ,60-64,Female,F,37904
+2013,South,CENS-R3,60-64 years ,60-64,Male,M,43309
+2013,South,CENS-R3,65-69 years,65-69,Female,F,42796
+2013,South,CENS-R3,65-69 years,65-69,Male,M,51561
+2013,South,CENS-R3,70-74 years,70-74,Female,F,36929
+2013,South,CENS-R3,70-74 years,70-74,Male,M,44012
+2013,South,CENS-R3,75-79 years,75-79,Female,F,30149
+2013,South,CENS-R3,75-79 years,75-79,Male,M,33822
+2013,South,CENS-R3,80-84 years,80-84,Female,F,23163
+2013,South,CENS-R3,80-84 years,80-84,Male,M,23899
+2013,South,CENS-R3,85+ years,85+,Female,F,23157
+2013,South,CENS-R3,85+ years,85+,Male,M,19093
+2013,West,CENS-R4,< 1 year,1,Female,F,127
+2013,West,CENS-R4,< 1 year,1,Male,M,108
+2013,West,CENS-R4,1-4 years,4-Jan,Female,F,381
+2013,West,CENS-R4,1-4 years,4-Jan,Male,M,461
+2013,West,CENS-R4,5-9 years,9-May,Female,F,282
+2013,West,CENS-R4,5-9 years,9-May,Male,M,336
+2013,West,CENS-R4,10-14 years,14-Oct,Female,F,344
+2013,West,CENS-R4,10-14 years,14-Oct,Male,M,372
+2013,West,CENS-R4,15-19 years,15-19,Female,F,467
+2013,West,CENS-R4,15-19 years,15-19,Male,M,637
+2013,West,CENS-R4,20-24 years,20-24,Female,F,959
+2013,West,CENS-R4,20-24 years,20-24,Male,M,970
+2013,West,CENS-R4,25-29 years,25-29,Female,F,1707
+2013,West,CENS-R4,25-29 years,25-29,Male,M,1295
+2013,West,CENS-R4,30-34 years,30-34,Female,F,2873
+2013,West,CENS-R4,30-34 years,30-34,Male,M,1715
+2013,West,CENS-R4,35-39 years,35-39,Female,F,4259
+2013,West,CENS-R4,35-39 years,35-39,Male,M,2093
+2013,West,CENS-R4,40-44 years,40-44,Female,F,7678
+2013,West,CENS-R4,40-44 years,40-44,Male,M,3180
+2013,West,CENS-R4,45-49 years,45-49,Female,F,11149
+2013,West,CENS-R4,45-49 years,45-49,Male,M,5566
+2013,West,CENS-R4,50-54 years,50-54,Female,F,15795
+2013,West,CENS-R4,50-54 years,50-54,Male,M,11042
+2013,West,CENS-R4,55-59 years,55-59,Female,F,19115
+2013,West,CENS-R4,55-59 years,55-59,Male,M,17457
+2013,West,CENS-R4,60-64 years ,60-64,Female,F,21586
+2013,West,CENS-R4,60-64 years ,60-64,Male,M,22856
+2013,West,CENS-R4,65-69 years,65-69,Female,F,23430
+2013,West,CENS-R4,65-69 years,65-69,Male,M,27132
+2013,West,CENS-R4,70-74 years,70-74,Female,F,20060
+2013,West,CENS-R4,70-74 years,70-74,Male,M,23080
+2013,West,CENS-R4,75-79 years,75-79,Female,F,16621
+2013,West,CENS-R4,75-79 years,75-79,Male,M,18226
+2013,West,CENS-R4,80-84 years,80-84,Female,F,13349
+2013,West,CENS-R4,80-84 years,80-84,Male,M,14064
+2013,West,CENS-R4,85+ years,85+,Female,F,14464
+2013,West,CENS-R4,85+ years,85+,Male,M,12549
+2014,Northeast,CENS-R1,< 1 year,1,Female,F,95
+2014,Northeast,CENS-R1,< 1 year,1,Male,M,104
+2014,Northeast,CENS-R1,1-4 years,4-Jan,Female,F,267
+2014,Northeast,CENS-R1,1-4 years,4-Jan,Male,M,321
+2014,Northeast,CENS-R1,5-9 years,9-May,Female,F,211
+2014,Northeast,CENS-R1,5-9 years,9-May,Male,M,261
+2014,Northeast,CENS-R1,10-14 years,14-Oct,Female,F,237
+2014,Northeast,CENS-R1,10-14 years,14-Oct,Male,M,281
+2014,Northeast,CENS-R1,15-19 years,15-19,Female,F,446
+2014,Northeast,CENS-R1,15-19 years,15-19,Male,M,485
+2014,Northeast,CENS-R1,20-24 years,20-24,Female,F,912
+2014,Northeast,CENS-R1,20-24 years,20-24,Male,M,832
+2014,Northeast,CENS-R1,25-29 years,25-29,Female,F,1543
+2014,Northeast,CENS-R1,25-29 years,25-29,Male,M,1006
+2014,Northeast,CENS-R1,30-34 years,30-34,Female,F,2482
+2014,Northeast,CENS-R1,30-34 years,30-34,Male,M,1432
+2014,Northeast,CENS-R1,35-39 years,35-39,Female,F,3818
+2014,Northeast,CENS-R1,35-39 years,35-39,Male,M,1741
+2014,Northeast,CENS-R1,40-44 years,40-44,Female,F,7381
+2014,Northeast,CENS-R1,40-44 years,40-44,Male,M,2913
+2014,Northeast,CENS-R1,45-49 years,45-49,Female,F,11438
+2014,Northeast,CENS-R1,45-49 years,45-49,Male,M,5438
+2014,Northeast,CENS-R1,50-54 years,50-54,Female,F,16534
+2014,Northeast,CENS-R1,50-54 years,50-54,Male,M,11379
+2014,Northeast,CENS-R1,55-59 years,55-59,Female,F,19372
+2014,Northeast,CENS-R1,55-59 years,55-59,Male,M,17765
+2014,Northeast,CENS-R1,60-64 years ,60-64,Female,F,21204
+2014,Northeast,CENS-R1,60-64 years ,60-64,Male,M,21981
+2014,Northeast,CENS-R1,65-69 years,65-69,Female,F,23191
+2014,Northeast,CENS-R1,65-69 years,65-69,Male,M,24617
+2014,Northeast,CENS-R1,70-74 years,70-74,Female,F,20429
+2014,Northeast,CENS-R1,70-74 years,70-74,Male,M,21614
+2014,Northeast,CENS-R1,75-79 years,75-79,Female,F,17255
+2014,Northeast,CENS-R1,75-79 years,75-79,Male,M,17224
+2014,Northeast,CENS-R1,80-84 years,80-84,Female,F,14349
+2014,Northeast,CENS-R1,80-84 years,80-84,Male,M,13427
+2014,Northeast,CENS-R1,85+ years,85+,Female,F,16469
+2014,Northeast,CENS-R1,85+ years,85+,Male,M,12530
+2014,Midwest,CENS-R2,< 1 year,1,Female,F,127
+2014,Midwest,CENS-R2,< 1 year,1,Male,M,146
+2014,Midwest,CENS-R2,1-4 years,4-Jan,Female,F,333
+2014,Midwest,CENS-R2,1-4 years,4-Jan,Male,M,427
+2014,Midwest,CENS-R2,5-9 years,9-May,Female,F,250
+2014,Midwest,CENS-R2,5-9 years,9-May,Male,M,306
+2014,Midwest,CENS-R2,10-14 years,14-Oct,Female,F,290
+2014,Midwest,CENS-R2,10-14 years,14-Oct,Male,M,339
+2014,Midwest,CENS-R2,15-19 years,15-19,Female,F,488
+2014,Midwest,CENS-R2,15-19 years,15-19,Male,M,534
+2014,Midwest,CENS-R2,20-24 years,20-24,Female,F,921
+2014,Midwest,CENS-R2,20-24 years,20-24,Male,M,879
+2014,Midwest,CENS-R2,25-29 years,25-29,Female,F,1626
+2014,Midwest,CENS-R2,25-29 years,25-29,Male,M,1206
+2014,Midwest,CENS-R2,30-34 years,30-34,Female,F,2874
+2014,Midwest,CENS-R2,30-34 years,30-34,Male,M,1592
+2014,Midwest,CENS-R2,35-39 years,35-39,Female,F,4253
+2014,Midwest,CENS-R2,35-39 years,35-39,Male,M,1923
+2014,Midwest,CENS-R2,40-44 years,40-44,Female,F,7318
+2014,Midwest,CENS-R2,40-44 years,40-44,Male,M,3216
+2014,Midwest,CENS-R2,45-49 years,45-49,Female,F,11334
+2014,Midwest,CENS-R2,45-49 years,45-49,Male,M,5920
+2014,Midwest,CENS-R2,50-54 years,50-54,Female,F,17312
+2014,Midwest,CENS-R2,50-54 years,50-54,Male,M,13000
+2014,Midwest,CENS-R2,55-59 years,55-59,Female,F,21694
+2014,Midwest,CENS-R2,55-59 years,55-59,Male,M,20915
+2014,Midwest,CENS-R2,60-64 years ,60-64,Female,F,23888
+2014,Midwest,CENS-R2,60-64 years ,60-64,Male,M,26270
+2014,Midwest,CENS-R2,65-69 years,65-69,Female,F,25567
+2014,Midwest,CENS-R2,65-69 years,65-69,Male,M,28839
+2014,Midwest,CENS-R2,70-74 years,70-74,Female,F,22947
+2014,Midwest,CENS-R2,70-74 years,70-74,Male,M,24972
+2014,Midwest,CENS-R2,75-79 years,75-79,Female,F,19161
+2014,Midwest,CENS-R2,75-79 years,75-79,Male,M,20337
+2014,Midwest,CENS-R2,80-84 years,80-84,Female,F,14930
+2014,Midwest,CENS-R2,80-84 years,80-84,Male,M,14840
+2014,Midwest,CENS-R2,85+ years,85+,Female,F,16332
+2014,Midwest,CENS-R2,85+ years,85+,Male,M,13257
+2014,South,CENS-R3,< 1 year,1,Female,F,180
+2014,South,CENS-R3,< 1 year,1,Male,M,198
+2014,South,CENS-R3,1-4 years,4-Jan,Female,F,617
+2014,South,CENS-R3,1-4 years,4-Jan,Male,M,658
+2014,South,CENS-R3,5-9 years,9-May,Female,F,471
+2014,South,CENS-R3,5-9 years,9-May,Male,M,543
+2014,South,CENS-R3,10-14 years,14-Oct,Female,F,593
+2014,South,CENS-R3,10-14 years,14-Oct,Male,M,604
+2014,South,CENS-R3,15-19 years,15-19,Female,F,780
+2014,South,CENS-R3,15-19 years,15-19,Male,M,893
+2014,South,CENS-R3,20-24 years,20-24,Female,F,1471
+2014,South,CENS-R3,20-24 years,20-24,Male,M,1363
+2014,South,CENS-R3,25-29 years,25-29,Female,F,2830
+2014,South,CENS-R3,25-29 years,25-29,Male,M,1915
+2014,South,CENS-R3,30-34 years,30-34,Female,F,4834
+2014,South,CENS-R3,30-34 years,30-34,Male,M,2563
+2014,South,CENS-R3,35-39 years,35-39,Female,F,7507
+2014,South,CENS-R3,35-39 years,35-39,Male,M,3459
+2014,South,CENS-R3,40-44 years,40-44,Female,F,13048
+2014,South,CENS-R3,40-44 years,40-44,Male,M,5914
+2014,South,CENS-R3,45-49 years,45-49,Female,F,19169
+2014,South,CENS-R3,45-49 years,45-49,Male,M,10574
+2014,South,CENS-R3,50-54 years,50-54,Female,F,28240
+2014,South,CENS-R3,50-54 years,50-54,Male,M,22388
+2014,South,CENS-R3,55-59 years,55-59,Female,F,34911
+2014,South,CENS-R3,55-59 years,55-59,Male,M,34777
+2014,South,CENS-R3,60-64 years ,60-64,Female,F,38996
+2014,South,CENS-R3,60-64 years ,60-64,Male,M,43624
+2014,South,CENS-R3,65-69 years,65-69,Female,F,43633
+2014,South,CENS-R3,65-69 years,65-69,Male,M,51465
+2014,South,CENS-R3,70-74 years,70-74,Female,F,37646
+2014,South,CENS-R3,70-74 years,70-74,Male,M,44381
+2014,South,CENS-R3,75-79 years,75-79,Female,F,30122
+2014,South,CENS-R3,75-79 years,75-79,Male,M,33712
+2014,South,CENS-R3,80-84 years,80-84,Female,F,22429
+2014,South,CENS-R3,80-84 years,80-84,Male,M,22951
+2014,South,CENS-R3,85+ years,85+,Female,F,22660
+2014,South,CENS-R3,85+ years,85+,Male,M,18716
+2014,West,CENS-R4,< 1 year,1,Female,F,112
+2014,West,CENS-R4,< 1 year,1,Male,M,126
+2014,West,CENS-R4,1-4 years,4-Jan,Female,F,406
+2014,West,CENS-R4,1-4 years,4-Jan,Male,M,455
+2014,West,CENS-R4,5-9 years,9-May,Female,F,320
+2014,West,CENS-R4,5-9 years,9-May,Male,M,376
+2014,West,CENS-R4,10-14 years,14-Oct,Female,F,331
+2014,West,CENS-R4,10-14 years,14-Oct,Male,M,397
+2014,West,CENS-R4,15-19 years,15-19,Female,F,549
+2014,West,CENS-R4,15-19 years,15-19,Male,M,636
+2014,West,CENS-R4,20-24 years,20-24,Female,F,974
+2014,West,CENS-R4,20-24 years,20-24,Male,M,1023
+2014,West,CENS-R4,25-29 years,25-29,Female,F,1778
+2014,West,CENS-R4,25-29 years,25-29,Male,M,1391
+2014,West,CENS-R4,30-34 years,30-34,Female,F,2987
+2014,West,CENS-R4,30-34 years,30-34,Male,M,1862
+2014,West,CENS-R4,35-39 years,35-39,Female,F,4458
+2014,West,CENS-R4,35-39 years,35-39,Male,M,2152
+2014,West,CENS-R4,40-44 years,40-44,Female,F,7604
+2014,West,CENS-R4,40-44 years,40-44,Male,M,3045
+2014,West,CENS-R4,45-49 years,45-49,Female,F,10930
+2014,West,CENS-R4,45-49 years,45-49,Male,M,5333
+2014,West,CENS-R4,50-54 years,50-54,Female,F,16172
+2014,West,CENS-R4,50-54 years,50-54,Male,M,10816
+2014,West,CENS-R4,55-59 years,55-59,Female,F,19668
+2014,West,CENS-R4,55-59 years,55-59,Male,M,17304
+2014,West,CENS-R4,60-64 years ,60-64,Female,F,22255
+2014,West,CENS-R4,60-64 years ,60-64,Male,M,22796
+2014,West,CENS-R4,65-69 years,65-69,Female,F,24085
+2014,West,CENS-R4,65-69 years,65-69,Male,M,26839
+2014,West,CENS-R4,70-74 years,70-74,Female,F,20710
+2014,West,CENS-R4,70-74 years,70-74,Male,M,23012
+2014,West,CENS-R4,75-79 years,75-79,Female,F,16610
+2014,West,CENS-R4,75-79 years,75-79,Male,M,18142
+2014,West,CENS-R4,80-84 years,80-84,Female,F,12958
+2014,West,CENS-R4,80-84 years,80-84,Male,M,13545
+2014,West,CENS-R4,85+ years,85+,Female,F,14454
+2014,West,CENS-R4,85+ years,85+,Male,M,12805

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 4.5 - The Poisson Random Variable | STAT A253</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #1f3864;
+  --ink: #202124;
+  --muted: #53606f;
+  --line: #d6dce5;
+  --soft: #f4f6f9;
+  --green: #276749;
+  --green-soft: #edf8f1;
+  --blue: #2b5797;
+  --blue-soft: #eef4fb;
+  --gold: #8a5a00;
+  --gold-soft: #fff8e6;
+}
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1060px); margin: 0 auto; padding: 18px 22px 34px; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+h1 { margin: 0 0 0.45rem; color: var(--navy); font-size: 1.75rem; line-height: 1.18; letter-spacing: 0; }
+h2 { margin: 0 0 0.65rem; color: var(--navy); font-size: 1.3rem; line-height: 1.25; }
+h3 { margin: 0 0 0.35rem; color: var(--navy); font-size: 1.05rem; line-height: 1.3; }
+p { margin: 0 0 0.8rem; }
+ul, ol { margin: 0.45rem 0 0.85rem; padding-left: 1.35rem; }
+li { margin: 0.3rem 0; }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f2c94c; outline-offset: 3px; }
+.eyebrow { margin: 0 0 0.25rem; color: var(--blue); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+.lead { max-width: 76ch; color: #3f4854; font-size: 1.04rem; }
+.lesson-section { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid var(--line); }
+.condition-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0.8rem 0; padding: 0; list-style: none; }
+.condition-grid li { margin: 0; padding: 0.7rem 0.75rem; border-left: 5px solid var(--blue); background: var(--blue-soft); }
+.condition-grid strong { display: block; color: var(--navy); }
+.warning { padding: 0.7rem 0.85rem; border-left: 5px solid var(--gold); background: var(--gold-soft); }
+.formula { margin: 0.85rem 0; padding: 0.75rem 0.9rem; overflow-x: auto; border-left: 5px solid var(--navy); background: var(--soft); text-align: center; }
+.formula math { min-width: max-content; font-size: 1.15rem; }
+.explorer { margin-top: 0.9rem; padding: 0.9rem; border: 1px solid #aeb8c7; border-radius: 6px; background: #ffffff; }
+.tool-intro { color: var(--muted); }
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0.8rem 0; }
+.control { min-width: 0; }
+.control label { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--navy); font-weight: 700; }
+.control output { color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; min-height: 38px; accent-color: var(--navy); cursor: pointer; }
+fieldset { min-width: 0; margin: 0.8rem 0; padding: 0; border: 0; }
+legend { margin-bottom: 0.35rem; color: var(--navy); font-weight: 700; }
+.segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.segments label { position: relative; min-width: 0; }
+.segments input { position: absolute; opacity: 0; pointer-events: none; }
+.segments span { display: flex; min-height: 42px; align-items: center; justify-content: center; padding: 0.45rem 0.55rem; border: 1px solid #7b8798; border-radius: 5px; background: #ffffff; color: var(--ink); font-weight: 700; text-align: center; }
+.segments input:checked + span { border-color: var(--navy); background: var(--navy); color: #ffffff; }
+.segments input:focus-visible + span { outline: 3px solid #f2c94c; outline-offset: 3px; }
+.result { margin: 0.9rem 0; padding: 0.8rem 0.9rem; border-left: 5px solid var(--green); background: var(--green-soft); }
+.result-value { margin-bottom: 0.3rem; color: #153e2c; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.result p:last-child { margin-bottom: 0; }
+.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0.8rem 0; }
+.summary-grid div { padding: 0.55rem 0.65rem; border-top: 3px solid var(--navy); background: var(--soft); }
+.summary-grid span { display: block; color: var(--muted); font-size: 0.82rem; }
+.summary-grid strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.chart-shell { width: 100%; aspect-ratio: 760 / 300; min-height: 230px; overflow-x: auto; }
+.chart-shell svg { display: block; width: 100%; height: 100%; min-width: 650px; }
+.chart-note { margin-top: 0.25rem; color: var(--muted); font-size: 0.9rem; }
+.r-line { margin-top: 0.8rem; }
+pre { margin: 0.45rem 0 0; padding: 0.7rem 0.8rem; overflow-x: auto; border: 1px solid var(--line); background: #f8f9fb; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.worked-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0.8rem 0; }
+.worked-step { min-width: 0; padding: 0.65rem 0.75rem; border-top: 3px solid var(--navy); background: var(--soft); }
+.worked-step h3 { margin-bottom: 0.3rem; }
+.worked-step p { margin: 0.25rem 0 0; }
+.worked-step code { overflow-wrap: anywhere; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.compare-grid div { padding: 0.7rem 0; border-top: 3px solid var(--gold); }
+.compare-grid strong { display: block; color: var(--navy); }
+details { margin: 0.65rem 0; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 5px; background: #ffffff; }
+summary { cursor: pointer; color: var(--navy); font-weight: 700; }
+details p { margin: 0.65rem 0 0; }
+.takeaway { padding: 0.8rem 0.9rem; border-left: 5px solid var(--navy); background: var(--soft); }
+.takeaway p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  main { padding: 14px 16px 28px; }
+  .condition-grid, .summary-grid { grid-template-columns: 1fr 1fr; }
+  .worked-grid { grid-template-columns: 1fr; }
+  .segments { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 1.48rem; }
+  .condition-grid, .controls, .summary-grid, .compare-grid { grid-template-columns: 1fr; }
+  .explorer { padding: 0.75rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Section 4.5</p>
+    <h1>The Poisson Random Variable</h1>
+    <p class="lead">A Poisson random variable counts events in a fixed interval of time, distance, area, or volume. It starts with an average rate and describes how much the actual count can vary around that rate.</p>
+  </header>
+
+  <section class="lesson-section" aria-labelledby="conditions-heading">
+    <h2 id="conditions-heading">When a Poisson model fits</h2>
+    <ul class="condition-grid">
+      <li><strong>Fixed interval</strong>Name the span of time, distance, area, or volume being counted.</li>
+      <li><strong>Stable rate</strong>The average rate stays reasonably constant across that interval.</li>
+      <li><strong>Independent events</strong>One event does not make another event more or less likely.</li>
+      <li><strong>Separate events</strong>In a tiny interval, two events at once are effectively impossible.</li>
+    </ul>
+    <p class="warning"><strong>Clusters break the model.</strong> Aftershocks, people arriving on the same bus, and calls during a sharp rush period do not behave like independent events at one stable rate.</p>
+  </section>
+
+  <section class="lesson-section" aria-labelledby="formula-heading">
+    <h2 id="formula-heading">Rate becomes the whole distribution</h2>
+    <p>Let <em>X</em> be the number of events in the interval and let lambda be the average count for that same interval. The interval matters. An average of 3 per hour becomes 1.5 per half hour and 6 per two hours.</p>
+    <div class="formula" role="math" aria-label="The probability that X equals x is e to the negative lambda times lambda to the x, divided by x factorial.">
+      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+        <mi>P</mi><mo>(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+        <mfrac>
+          <mrow><msup><mi>e</mi><mrow><mo>-</mo><mi>&#x03BB;</mi></mrow></msup><msup><mi>&#x03BB;</mi><mi>x</mi></msup></mrow>
+          <mrow><mi>x</mi><mo>!</mo></mrow>
+        </mfrac>
+      </math>
+    </div>
+    <p>The mean and variance both equal <strong>lambda</strong>. The standard deviation is the square root of lambda. The average is the center, but it is not guaranteed to be the most likely single count.</p>
+  </section>
+
+  <section class="lesson-section" aria-labelledby="explorer-heading">
+    <h2 id="explorer-heading">Scale the rate, then calculate</h2>
+    <p class="tool-intro">The starting rate is per hour. Pick the interval in the question before choosing the event you want.</p>
+    <div class="explorer">
+      <div class="controls">
+        <div class="control">
+          <label for="rate">Average events per hour <output id="rate-value" for="rate">3.0</output></label>
+          <input id="rate" type="range" min="0.5" max="8" step="0.5" value="3">
+        </div>
+        <div class="control">
+          <label for="events">Target events, x <output id="events-value" for="events">3</output></label>
+          <input id="events" type="range" min="0" max="30" step="1" value="3">
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Interval in the question</legend>
+        <div class="segments">
+          <label><input type="radio" name="interval" value="0.5"><span>Half hour</span></label>
+          <label><input type="radio" name="interval" value="1" checked><span>One hour</span></label>
+          <label><input type="radio" name="interval" value="2"><span>Two hours</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Probability to calculate</legend>
+        <div class="segments">
+          <label><input type="radio" name="mode" value="exact" checked><span>Exactly x</span></label>
+          <label><input type="radio" name="mode" value="at-most"><span>At most x</span></label>
+          <label><input type="radio" name="mode" value="at-least"><span>At least x</span></label>
+        </div>
+      </fieldset>
+
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <p class="result-value" id="result-value">P(X = 3) = 0.2240 (22.40%)</p>
+        <p id="result-meaning">Across many one-hour intervals, about 22 in 100 would have exactly 3 events.</p>
+      </div>
+
+      <div class="summary-grid" aria-label="Distribution summary">
+        <div><span>Lambda for interval</span><strong id="lambda-value">3.00</strong></div>
+        <div><span>Mean</span><strong id="mean-value">3.00</strong></div>
+        <div><span>Variance</span><strong id="variance-value">3.00</strong></div>
+        <div><span>Standard deviation</span><strong id="sd-value">1.73</strong></div>
+      </div>
+
+      <div class="chart-shell">
+        <svg id="poisson-chart" viewBox="0 0 760 300" role="img" aria-labelledby="poisson-chart-title poisson-chart-desc">
+          <title id="poisson-chart-title">Poisson probability distribution</title>
+          <desc id="poisson-chart-desc">Bar chart of event-count probabilities when the average is 3. The bar for 3 events is included in the selected exact probability.</desc>
+          <g id="poisson-chart-plot"></g>
+        </svg>
+      </div>
+      <p class="chart-note"><strong>Green bars</strong> are included in the probability shown above. The chart stops after the remaining tail is small.</p>
+
+      <div class="r-line">
+        <h3>R command for the same probability</h3>
+        <pre><code id="r-code">dpois(3, lambda = 3)</code></pre>
+      </div>
+    </div>
+    <noscript><p>The explorer needs JavaScript. The model conditions, formula, and examples on this page remain available.</p></noscript>
+  </section>
+
+  <section class="lesson-section" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Binomial or Poisson?</h2>
+    <div class="compare-grid">
+      <div><strong>Binomial starts with trials</strong>Count successes among exactly 50 inspected parts. The number of opportunities is fixed, and each part is classified success or failure.</div>
+      <div><strong>Poisson starts with an interval</strong>Count defects along 50 meters of cable. There is no fixed number of trials. The interval and the average rate define the model.</div>
+    </div>
+    <p class="warning"><strong>Do not choose from a keyword alone.</strong> A problem can mention a rate and still be binomial, or mention a count and still fail the Poisson conditions. Identify what one observation is and what <em>X</em> counts.</p>
+  </section>
+
+  <section class="lesson-section" aria-labelledby="language-heading">
+    <h2 id="language-heading">Translate discrete cutoffs</h2>
+    <ul>
+      <li><strong>Exactly 2:</strong> <code>dpois(2, lambda)</code>.</li>
+      <li><strong>At most 2:</strong> <code>ppois(2, lambda)</code>, which includes 0, 1, and 2.</li>
+      <li><strong>At least 3:</strong> use the upper tail above 2, <code>ppois(2, lambda, lower.tail = FALSE)</code>.</li>
+    </ul>
+    <p>The shift from 3 to 2 is not an R trick. At least 3 is the complement of 2 or fewer.</p>
+  </section>
+
+  <section class="lesson-section" aria-labelledby="worked-heading">
+    <h2 id="worked-heading">Worked MyLab-style example</h2>
+    <p>Suppose <em>X</em> counts events in an interval with an average rate of 5.6 events per interval. The model is <em>X</em> ~ Poisson(5.6). Notice how the cutoff changes between at least 8 and more than 3.</p>
+    <div class="worked-grid">
+      <article class="worked-step"><h3>At most 8: P(X &le; 8)</h3><p><code>ppois(8, 5.6)</code></p><p><strong>Result:</strong> 0.8857</p></article>
+      <article class="worked-step"><h3>At least 8: P(X &ge; 8)</h3><p><code>ppois(7, 5.6, lower.tail = FALSE)</code></p><p><strong>Result:</strong> 0.2030</p></article>
+      <article class="worked-step"><h3>Exactly 8: P(X = 8)</h3><p><code>dpois(8, 5.6)</code></p><p><strong>Result:</strong> 0.0887</p></article>
+      <article class="worked-step"><h3>No events: P(X = 0)</h3><p><code>dpois(0, 5.6)</code></p><p><strong>Result:</strong> 0.0037</p></article>
+      <article class="worked-step"><h3>At least one: P(X &gt; 0)</h3><p><code>ppois(0, 5.6, lower.tail = FALSE)</code></p><p><strong>Result:</strong> 0.9963</p></article>
+      <article class="worked-step"><h3>More than 3: P(X &gt; 3)</h3><p><code>ppois(3, 5.6, lower.tail = FALSE)</code></p><p><strong>Result:</strong> 0.8094</p></article>
+    </div>
+    <p class="warning"><strong>Your Pearson rate may differ.</strong> Keep the event translation and replace 5.6 with the rate for the interval in your problem.</p>
+  </section>
+
+  <section class="lesson-section" aria-labelledby="check-heading">
+    <h2 id="check-heading">Predict, then check</h2>
+    <details>
+      <summary>A help desk averages 3 calls per hour. Is exactly 3 calls more likely than 50 percent?</summary>
+      <p>No. The probability is about 22.4 percent. The average marks the center of the distribution, but the probability is spread across many possible counts.</p>
+    </details>
+    <details>
+      <summary>The rate is 3 events per hour. What lambda belongs in a half-hour question?</summary>
+      <p>Lambda is 1.5. The interval is half as long, so the expected count is half as large. Scale the rate before calculating any probability.</p>
+    </details>
+    <details>
+      <summary>Customers arrive mostly during a ten-minute rush. Can one stable hourly Poisson rate describe that hour well?</summary>
+      <p>Probably not. The rate changes sharply within the interval, so the stable-rate condition fails. Shorter intervals or a different model may be needed.</p>
+    </details>
+  </section>
+
+  <section class="lesson-section takeaway" aria-labelledby="takeaway-heading">
+    <h2 id="takeaway-heading">What to carry forward</h2>
+    <p>Name the interval, scale the average rate to that interval, and check that the rate is stable and events are independent. Then translate exactly, at most, or at least before using <code>dpois</code> or <code>ppois</code>.</p>
+  </section>
+</main>
+
+<script type="module">
+import { poissonMoments, poissonProbability, poissonR, poissonSeries, scalePoissonRate } from './core.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const rate = document.querySelector('#rate');
+const events = document.querySelector('#events');
+const rateValue = document.querySelector('#rate-value');
+const eventsValue = document.querySelector('#events-value');
+const resultValue = document.querySelector('#result-value');
+const resultMeaning = document.querySelector('#result-meaning');
+const lambdaValue = document.querySelector('#lambda-value');
+const meanValue = document.querySelector('#mean-value');
+const varianceValue = document.querySelector('#variance-value');
+const sdValue = document.querySelector('#sd-value');
+const rCode = document.querySelector('#r-code');
+const plot = document.querySelector('#poisson-chart-plot');
+const chartDesc = document.querySelector('#poisson-chart-desc');
+
+function svg(name, attributes = {}, text = '') {
+  const node = document.createElementNS(NS, name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text) node.textContent = text;
+  return node;
+}
+
+function modeName(mode, x) {
+  if (mode === 'exact') return { words: `exactly ${x}`, symbol: `P(X = ${x})` };
+  if (mode === 'at-most') return { words: `${x} or fewer`, symbol: `P(X <= ${x})` };
+  return { words: `${x} or more`, symbol: `P(X >= ${x})` };
+}
+
+function intervalName(value) {
+  if (value === 0.5) return 'half-hour';
+  if (value === 2) return 'two-hour';
+  return 'one-hour';
+}
+
+function included(mode, value, target) {
+  if (mode === 'exact') return value === target;
+  if (mode === 'at-most') return value <= target;
+  return value >= target;
+}
+
+// A rare outcome is not an impossible one. Rounding 0.000018 to "0.0000 (0.00%)"
+// and to "about 0 in 100" teaches the opposite of what this section is for.
+function shownProbability(value) {
+  if (value > 0 && value < 0.00005) return 'less than 0.0001 (less than 0.01%)';
+  return `${value.toFixed(4)} (${(value * 100).toFixed(2)}%)`;
+}
+
+function frequencyPhrase(value) {
+  if (value > 0 && value < 0.005) return 'fewer than 1 in 100';
+  if (value < 1 && value > 0.995) return 'more than 99 in 100';
+  return `about ${Math.round(value * 100)} in 100`;
+}
+
+function setOutput(node, text) {
+  // Assigning .value re-announces a status region even when nothing changed.
+  if (node.value !== text) node.value = text;
+}
+
+function drawChart(data, mode, target) {
+  plot.replaceChildren();
+  const width = 760;
+  const height = 300;
+  const margin = { top: 22, right: 14, bottom: 46, left: 52 };
+  const chartWidth = width - margin.left - margin.right;
+  const chartHeight = height - margin.top - margin.bottom;
+  // Headroom above the tallest bar, but never an axis labelled past 100 percent.
+  const maxProbability = Math.min(1, Math.max(...data.map((row) => row.probability)) * 1.12) || 1;
+
+  for (let step = 0; step <= 4; step += 1) {
+    const value = maxProbability * step / 4;
+    const y = margin.top + chartHeight - chartHeight * step / 4;
+    plot.append(svg('line', { x1: margin.left, y1: y, x2: width - margin.right, y2: y, stroke: '#dfe3e8', 'stroke-width': 1 }));
+    plot.append(svg('text', { x: margin.left - 8, y: y + 4, 'text-anchor': 'end', fill: '#53606f', 'font-size': 12 }, `${(value * 100).toFixed(0)}%`));
+  }
+
+  const slot = chartWidth / data.length;
+  const barWidth = Math.max(4, slot * 0.68);
+  const labelEvery = data.length > 22 ? 5 : data.length > 14 ? 2 : 1;
+  for (const row of data) {
+    const x = margin.left + row.x * slot + (slot - barWidth) / 2;
+    const barHeight = row.probability / maxProbability * chartHeight;
+    const y = margin.top + chartHeight - barHeight;
+    const selected = included(mode, row.x, target);
+    const rect = svg('rect', { x: x.toFixed(2), y: y.toFixed(2), width: barWidth.toFixed(2), height: Math.max(0.5, barHeight).toFixed(2), fill: selected ? '#276749' : '#aeb8c7', rx: 2 });
+    rect.append(svg('title', {}, `${row.x} events: ${(row.probability * 100).toFixed(2)} percent${selected ? ', included' : ''}`));
+    plot.append(rect);
+    if (row.x % labelEvery === 0 || row.x === data.length - 1) {
+      plot.append(svg('text', { x: (x + barWidth / 2).toFixed(2), y: height - 20, 'text-anchor': 'middle', fill: '#202124', 'font-size': 12 }, String(row.x)));
+    }
+  }
+  plot.append(svg('text', { x: margin.left + chartWidth / 2, y: height - 3, 'text-anchor': 'middle', fill: '#202124', 'font-size': 12, 'font-weight': 700 }, 'Number of events'));
+}
+
+function update() {
+  const hourlyRate = Number(rate.value);
+  const interval = Number(document.querySelector('input[name="interval"]:checked').value);
+  const lambda = scalePoissonRate(hourlyRate, interval);
+  const x = Number(events.value);
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const answer = poissonProbability(lambda, x, mode);
+  const moments = poissonMoments(lambda);
+  const label = modeName(mode, x);
+  const intervalLabel = intervalName(interval);
+
+  setOutput(rateValue, hourlyRate.toFixed(1));
+  setOutput(eventsValue, String(x));
+  resultValue.textContent = `${label.symbol} = ${shownProbability(answer)}`;
+  resultMeaning.textContent = `Across many ${intervalLabel} intervals, ${frequencyPhrase(answer)} would have ${label.words} events.`;
+  lambdaValue.textContent = lambda.toFixed(2);
+  meanValue.textContent = moments.mean.toFixed(2);
+  varianceValue.textContent = moments.variance.toFixed(2);
+  sdValue.textContent = moments.sd.toFixed(2);
+  rCode.textContent = poissonR(lambda, x, mode);
+  chartDesc.textContent = `Bar chart of event-count probabilities when lambda is ${lambda.toFixed(2)}. Green bars show outcomes included in ${label.symbol}.`;
+  drawChart(poissonSeries(lambda, x + 5), mode, x);
+}
+
+for (const input of document.querySelectorAll('input')) input.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+[
+  {
+    "objectID": "interactives.html",
+    "href": "interactives.html",
+    "title": "Interactive labs",
+    "section": "",
+    "text": "Choose a topic to open its activity."
+  },
+  {
+    "objectID": "interactives.html#monty-hall-conditional-probability-lab",
+    "href": "interactives.html#monty-hall-conditional-probability-lab",
+    "title": "Interactive labs",
+    "section": "Monty Hall Conditional Probability Lab",
+    "text": "Monty Hall Conditional Probability Lab"
+  },
+  {
+    "objectID": "interactives.html#poker-break",
+    "href": "interactives.html#poker-break",
+    "title": "Interactive labs",
+    "section": "🃏 Poker Break",
+    "text": "🃏 Poker Break"
+  },
+  {
+    "objectID": "interactives.html#r-guide-for-chapter-3-probability",
+    "href": "interactives.html#r-guide-for-chapter-3-probability",
+    "title": "Interactive labs",
+    "section": "R Guide for Chapter 3: Probability",
+    "text": "R Guide for Chapter 3: Probability"
+  },
+  {
+    "objectID": "interactives.html#section-3.1-events-sample-spaces-and-probability",
+    "href": "interactives.html#section-3.1-events-sample-spaces-and-probability",
+    "title": "Interactive labs",
+    "section": "Section 3.1: Events, Sample Spaces, and Probability",
+    "text": "Section 3.1: Events, Sample Spaces, and Probability"
+  },
+  {
+    "objectID": "interactives.html#section-3.1-part-a-events-sample-spaces-and-probability",
+    "href": "interactives.html#section-3.1-part-a-events-sample-spaces-and-probability",
+    "title": "Interactive labs",
+    "section": "Section 3.1 Part A: Events, Sample Spaces, and Probability",
+    "text": "Section 3.1 Part A: Events, Sample Spaces, and Probability"
+  },
+  {
+    "objectID": "interactives.html#section-3.1-part-b-counting-rules-and-assigning-probabilities",
+    "href": "interactives.html#section-3.1-part-b-counting-rules-and-assigning-probabilities",
+    "title": "Interactive labs",
+    "section": "Section 3.1 Part B: Counting Rules and Assigning Probabilities",
+    "text": "Section 3.1 Part B: Counting Rules and Assigning Probabilities"
+  },
+  {
+    "objectID": "interactives.html#section-3.2-unions-and-intersections-of-events",
+    "href": "interactives.html#section-3.2-unions-and-intersections-of-events",
+    "title": "Interactive labs",
+    "section": "Section 3.2: Unions and Intersections of Events",
+    "text": "Section 3.2: Unions and Intersections of Events"
+  },
+  {
+    "objectID": "interactives.html#section-3.3-complementary-events",
+    "href": "interactives.html#section-3.3-complementary-events",
+    "title": "Interactive labs",
+    "section": "Section 3.3: Complementary Events",
+    "text": "Section 3.3: Complementary Events"
+  },
+  {
+    "objectID": "interactives.html#section-3.4-three-event-probability-explorer",
+    "href": "interactives.html#section-3.4-three-event-probability-explorer",
+    "title": "Interactive labs",
+    "section": "Section 3.4: Three-Event Probability Explorer",
+    "text": "Section 3.4: Three-Event Probability Explorer"
+  },
+  {
+    "objectID": "interactives.html#section-3.4-the-additive-rule-and-mutually-exclusive-events",
+    "href": "interactives.html#section-3.4-the-additive-rule-and-mutually-exclusive-events",
+    "title": "Interactive labs",
+    "section": "Section 3.4: The Additive Rule and Mutually Exclusive Events",
+    "text": "Section 3.4: The Additive Rule and Mutually Exclusive Events"
+  },
+  {
+    "objectID": "interactives.html#section-3.5-conditional-probability",
+    "href": "interactives.html#section-3.5-conditional-probability",
+    "title": "Interactive labs",
+    "section": "Section 3.5: Conditional Probability",
+    "text": "Section 3.5: Conditional Probability"
+  },
+  {
+    "objectID": "interactives.html#section-3.6-multiplicative-rule-and-independent-events",
+    "href": "interactives.html#section-3.6-multiplicative-rule-and-independent-events",
+    "title": "Interactive labs",
+    "section": "Section 3.6: Multiplicative Rule and Independent Events",
+    "text": "Section 3.6: Multiplicative Rule and Independent Events"
+  },
+  {
+    "objectID": "interactives.html#section-3.7-additional-counting-rules",
+    "href": "interactives.html#section-3.7-additional-counting-rules",
+    "title": "Interactive labs",
+    "section": "Section 3.7: Additional Counting Rules",
+    "text": "Section 3.7: Additional Counting Rules"
+  },
+  {
+    "objectID": "interactives.html#section-3.8-bayes-rule",
+    "href": "interactives.html#section-3.8-bayes-rule",
+    "title": "Interactive labs",
+    "section": "Section 3.8: Bayes’ Rule",
+    "text": "Section 3.8: Bayes’ Rule"
+  },
+  {
+    "objectID": "interactives.html#section-4.1---two-types-of-random-variables-stat-a253",
+    "href": "interactives.html#section-4.1---two-types-of-random-variables-stat-a253",
+    "title": "Interactive labs",
+    "section": "Section 4.1 - Two Types of Random Variables | STAT A253",
+    "text": "Section 4.1 - Two Types of Random Variables | STAT A253"
+  },
+  {
+    "objectID": "interactives.html#section-4.2---probability-distributions-for-discrete-random-variables-stat-a253",
+    "href": "interactives.html#section-4.2---probability-distributions-for-discrete-random-variables-stat-a253",
+    "title": "Interactive labs",
+    "section": "Section 4.2 - Probability Distributions for Discrete Random Variables | STAT A253",
+    "text": "Section 4.2 - Probability Distributions for Discrete Random Variables | STAT A253"
+  },
+  {
+    "objectID": "interactives.html#section-4.3---expected-values-of-discrete-random-variables-stat-a253",
+    "href": "interactives.html#section-4.3---expected-values-of-discrete-random-variables-stat-a253",
+    "title": "Interactive labs",
+    "section": "Section 4.3 - Expected Values of Discrete Random Variables | STAT A253",
+    "text": "Section 4.3 - Expected Values of Discrete Random Variables | STAT A253"
+  },
+  {
+    "objectID": "interactives.html#section-4.4---the-binomial-random-variable-stat-a253",
+    "href": "interactives.html#section-4.4---the-binomial-random-variable-stat-a253",
+    "title": "Interactive labs",
+    "section": "Section 4.4 - The Binomial Random Variable | STAT A253",
+    "text": "Section 4.4 - The Binomial Random Variable | STAT A253"
+  },
+  {
+    "objectID": "interactives.html#section-4.5---the-poisson-random-variable-stat-a253",
+    "href": "interactives.html#section-4.5---the-poisson-random-variable-stat-a253",
+    "title": "Interactive labs",
+    "section": "Section 4.5 - The Poisson Random Variable | STAT A253",
+    "text": "Section 4.5 - The Poisson Random Variable | STAT A253"
+  },
+  {
+    "objectID": "interactives.html#chapter-3-probability",
+    "href": "interactives.html#chapter-3-probability",
+    "title": "Interactive labs",
+    "section": "Chapter 3: Probability",
+    "text": "Chapter 3: Probability"
+  },
+  {
+    "objectID": "interactives.html#chapter-4-random-variables",
+    "href": "interactives.html#chapter-4-random-variables",
+    "title": "Interactive labs",
+    "section": "Chapter 4: Random Variables",
+    "text": "Chapter 4: Random Variables"
+  },
+  {
+    "objectID": "interactives.html#relative-frequency-lab",
+    "href": "interactives.html#relative-frequency-lab",
+    "title": "Interactive labs",
+    "section": "Relative Frequency Lab",
+    "text": "Relative Frequency Lab"
+  },
+  {
+    "objectID": "interactives.html#expected-value-convergence-lab",
+    "href": "interactives.html#expected-value-convergence-lab",
+    "title": "Interactive labs",
+    "section": "Expected Value Convergence Lab",
+    "text": "Expected Value Convergence Lab"
+  },
+  {
+    "objectID": "interactives.html#distribution-builder",
+    "href": "interactives.html#distribution-builder",
+    "title": "Interactive labs",
+    "section": "Distribution Builder",
+    "text": "Distribution Builder"
+  },
+  {
+    "objectID": "interactives.html#countable-or-measurable",
+    "href": "interactives.html#countable-or-measurable",
+    "title": "Interactive labs",
+    "section": "Countable or Measurable",
+    "text": "Countable or Measurable"
+  },
+  {
+    "objectID": "interactives.html#same-mean-different-spread",
+    "href": "interactives.html#same-mean-different-spread",
+    "title": "Interactive labs",
+    "section": "Same Mean, Different Spread",
+    "text": "Same Mean, Different Spread"
+  },
+  {
+    "objectID": "interactives.html#normal-area-explorer",
+    "href": "interactives.html#normal-area-explorer",
+    "title": "Interactive labs",
+    "section": "Normal Area Explorer",
+    "text": "Normal Area Explorer"
+  },
+  {
+    "objectID": "interactives.html#normal-approximation-to-the-binomial",
+    "href": "interactives.html#normal-approximation-to-the-binomial",
+    "title": "Interactive labs",
+    "section": "Normal Approximation to the Binomial",
+    "text": "Normal Approximation to the Binomial"
+  },
+  {
+    "objectID": "class-portrait.html",
+    "href": "class-portrait.html",
+    "title": "Class Constellation",
+    "section": "",
+    "text": "NoteIn preparation\n\n\n\nThis class portrait is being prepared. This page contains no class data or results. Any future release will use reviewed summaries of broad categories."
+  },
+  {
+    "objectID": "class-portrait.html#what-we-plan-to-explore",
+    "href": "class-portrait.html#what-we-plan-to-explore",
+    "title": "Class Constellation",
+    "section": "What we plan to explore",
+    "text": "What we plan to explore\n\n\nOur class at a glance\nExplore shared interests, broad academic areas, and reasons for taking statistics.\n\n\nJourneys into statistics\nExplore connections between areas of study, course goals, and possible uses of statistics.\n\n\nShared interests\nLook at connections between interest categories and consider what a graph can tell us.\n\n\nA reply experiment\nConsider how randomization can help us study patterns in conversation.\n\n\nProbability in our class\nPractice probability using selected category summaries when suitable materials are available.\n\n\nUse Blackboard for current activities and assignments. You can explore the interactive labs now."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Applied Statistics for the Sciences",
+    "section": "",
+    "text": "Welcome to STAT A253, Fall 2026. Explore statistical ideas with interactive examples and R. Use Blackboard for your weekly instructions, due dates, grades, and submissions."
+  },
+  {
+    "objectID": "index.html#start-exploring",
+    "href": "index.html#start-exploring",
+    "title": "Applied Statistics for the Sciences",
+    "section": "Start exploring",
+    "text": "Start exploring\n\nRelative frequency: compare repeated trials with a theoretical probability.\nProbability explorer: compare events and their overlap.\nMonty Hall: investigate conditional probability by playing and simulating.\nAdditional counting rules: practice permutations and combinations.\n\nBrowse all interactive labs for more activities on probability and random variables. These resources supplement the weekly sequence in Blackboard."
+  },
+  {
+    "objectID": "index.html#working-in-r",
+    "href": "index.html#working-in-r",
+    "title": "Applied Statistics for the Sciences",
+    "section": "Working in R",
+    "text": "Working in R\nUse the R probability guide for examples of probability calculations. Follow the assignment instructions in Blackboard when preparing your work."
+  },
+  {
+    "objectID": "index.html#course-notes",
+    "href": "index.html#course-notes",
+    "title": "Applied Statistics for the Sciences",
+    "section": "Course notes",
+    "text": "Course notes\nAdditional course notes will appear here as they are prepared. For now, use the materials and weekly sequence in Blackboard."
+  },
+  {
+    "objectID": "index.html#class-constellation",
+    "href": "index.html#class-constellation",
+    "title": "Applied Statistics for the Sciences",
+    "section": "Class Constellation",
+    "text": "Class Constellation\nPreview our planned class portrait, a future activity about shared interests, connections, and probability. The preview contains no class data or results."
+  }
+]

@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal Approximation to the Binomial</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1080px); margin: 0 auto; padding: 12px 18px 20px; }
+p { margin: 0 0 0.5rem; }
+h1 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid #4a3466;
+  color: #1f3864;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+h2 { margin: 0 0 0.45rem; color: #1f3864; font-size: 1.12rem; line-height: 1.25; }
+h3 { margin: 0.55rem 0 0.25rem; color: #2d6a4f; font-size: 0.98rem; }
+button, input { font: inherit; }
+button {
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8798;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button:disabled, button[aria-disabled="true"] { cursor: not-allowed; color: #4b5563; background: #eceff3; border-color: #c4cad3; }
+button.primary { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button.primary:hover:not(:disabled) { background: #2b4a80; }
+button.primary:disabled, button.primary[aria-disabled="true"] { color: #4b5563; background: #e3e7ed; border-color: #c4cad3; }
+button[aria-pressed="true"] { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button[aria-pressed="true"]:hover { background: #2b4a80; }
+input[type="number"] {
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8798;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] { width: 100%; min-width: 0; margin: 0; accent-color: #1f3864; }
+input[aria-invalid="true"] { border: 2px solid #9b1c1c; background: #fdf3f3; }
+button:focus-visible, input:focus-visible, pre:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #202124;
+}
+label, legend, .group-label { color: #1f3864; font-weight: 700; }
+.lead { color: #3f4854; }
+.card {
+  margin: 0 0 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+/* Two columns: the count, the check and the event on the left; the bars and the boundary
+   prediction on the right, so the bars are in view while the student predicts. The comparison runs
+   full width underneath. The DOM order is also the one-column reading order. */
+.layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 12px; align-items: start; }
+.layout > * { min-width: 0; }
+#answer-card { grid-column: 1 / -1; }
+.answer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; }
+.answer-grid > * { min-width: 0; }
+.answer-r { grid-column: 1 / -1; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.15rem 0 0.45rem; }
+.buttons.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.note { margin: 0 0 0.45rem; color: #4b5563; font-size: 0.9rem; }
+.context { min-height: var(--h-context); font-size: 0.9rem; line-height: 1.3; color: #3f4854; }
+.field { display: grid; grid-template-columns: 5.8rem 6.2rem minmax(0, 1fr); gap: 4px 8px; align-items: center; margin-bottom: 0.4rem; }
+.field input[type="number"] { width: 100%; }
+.field .msg { grid-column: 2 / 4; }
+.field[data-used="false"] { visibility: hidden; }
+.msg { min-height: var(--h-msg); margin: 0; color: #8a1c1c; font-size: 0.86rem; line-height: 1.3; }
+.model-line { min-height: var(--h-model); margin: 0.2rem 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.verdict { min-height: var(--h-verdict); margin: 0 0 0.35rem; padding: 0.4rem 0.6rem; border-left: 5px solid #7b8798; background: #f4f6f9; font-variant-numeric: tabular-nums; }
+.verdict[data-ok="true"] { border-left-color: #2d6a4f; background: #edf8f1; }
+.verdict[data-ok="false"] { border-left-color: #9b1c1c; background: #fdf0f0; }
+.event { min-height: var(--h-event); margin: 0.2rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.choices { display: grid; gap: 4px; margin: 0; }
+fieldset { min-width: 0; margin: 0 0 0.35rem; padding: 0; border: 0; }
+fieldset[data-used="false"] { visibility: hidden; }
+legend { padding: 0; margin-bottom: 0.2rem; min-height: var(--h-legend); line-height: 1.35; }
+.radio-row { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.radio-option { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: #202124; font-weight: 400; font-variant-numeric: tabular-nums; }
+.radio-option input { width: 20px; height: 20px; margin: 0; accent-color: #1f3864; }
+.radio-option input:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+.guess-actions { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 0.35rem; }
+.guess-msg { min-height: var(--h-guess-msg); margin: 0.35rem 0 0; color: #4b5563; font-size: 0.9rem; line-height: 1.3; }
+.guess-msg[data-error="true"] { color: #8a1c1c; }
+.chart { display: block; width: 100%; max-width: 100%; height: 250px; }
+.strip { display: block; width: 100%; max-width: 100%; height: 66px; }
+.chart text, .strip text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  fill: #202124;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.caption { min-height: var(--h-caption); margin: 0.35rem 0 0.2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.status { min-height: var(--h-status); margin-bottom: 0.3rem; color: #3f4854; }
+#answer-body[data-shown="false"] { visibility: hidden; }
+.main-answer { min-height: var(--h-main); margin: 0 0 0.2rem; color: #1f3864; font-size: 1.12rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.work-group { min-height: var(--h-work); }
+.work { margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* Fixed layout: column widths never depend on the numbers, so a wide number cannot wrap a label. */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0.2rem 0 0.4rem; font-variant-numeric: tabular-nums; }
+col.method { width: 62%; }
+th, td { padding: 0.3rem 0.5rem; border: 1px solid #c7d0dd; text-align: left; }
+thead th { color: #ffffff; background: #1f3864; }
+td.num { text-align: right; white-space: nowrap; }
+.words { min-height: var(--h-words); font-size: 0.95rem; overflow-wrap: anywhere; }
+pre {
+  margin: 0 0 0.45rem;
+  padding: 0.45rem 0.6rem;
+  overflow-x: auto;
+  background: #f6f8fa;
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: pre;
+}
+.feedback { min-height: var(--h-feedback); margin: 0 0 0.3rem; padding: 0.4rem 0.6rem; border-left: 5px solid #4a3466; background: #f5f2f9; font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.noscript-panel ul { margin: 0 0 0.5rem; padding-left: 1.3rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+[hidden] { display: none !important; }
+
+@media (max-width: 999px) {
+  .field { grid-template-columns: 5.8rem minmax(0, 1fr); }
+  .field input[type="range"] { grid-column: 1 / 3; }
+  .field .msg { grid-column: 1 / 3; }
+  .buttons.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* One column below 720px, in DOM order: count, check, event, bars, prediction, comparison. */
+@media (max-width: 719px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .answer-grid { grid-template-columns: 1fr; }
+  .field { grid-template-columns: 5.8rem 6.2rem minmax(0, 1fr); }
+  .field input[type="range"] { grid-column: auto; }
+  .field .msg { grid-column: 2 / 4; }
+  .buttons.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main { padding: 10px 12px 18px; }
+  .field { grid-template-columns: 5.8rem minmax(0, 1fr); }
+  .field input[type="range"] { grid-column: 1 / 3; }
+  .field .msg { grid-column: 1 / 3; }
+  .buttons.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* reserve-heights: generated from a calibration run that drove every state at every tier
+   width with the reservations removed; each value is the tallest content seen, plus 1px. */
+:root { --h-context: 39px; --h-msg: 19px; --h-model: 48px; --h-verdict: 84px; --h-event: 25px; --h-legend: 23px; --h-guess-msg: 20px; --h-caption: 117px; --h-status: 25px; --h-main: 50px; --h-work: 54px; --h-words: 68px; --h-feedback: 177px; }
+@media (max-width: 999px) { :root { --h-context: 39px; --h-msg: 19px; --h-model: 48px; --h-verdict: 107px; --h-event: 48px; --h-legend: 45px; --h-guess-msg: 39px; --h-caption: 141px; --h-status: 25px; --h-main: 50px; --h-work: 101px; --h-words: 90px; --h-feedback: 223px; } }
+@media (min-width: 720px) and (max-width: 760px) { :root { --h-context: 39px; --h-msg: 19px; --h-model: 48px; --h-verdict: 107px; --h-event: 48px; --h-legend: 45px; --h-guess-msg: 39px; --h-caption: 164px; --h-status: 25px; --h-main: 50px; --h-work: 101px; --h-words: 90px; --h-feedback: 246px; } }
+@media (max-width: 719px) { :root { --h-context: 20px; --h-msg: 19px; --h-model: 25px; --h-verdict: 61px; --h-event: 25px; --h-legend: 23px; --h-guess-msg: 20px; --h-caption: 117px; --h-status: 48px; --h-main: 26px; --h-work: 54px; --h-words: 68px; --h-feedback: 153px; } }
+@media (max-width: 600px) { :root { --h-context: 39px; --h-msg: 19px; --h-model: 48px; --h-verdict: 107px; --h-event: 48px; --h-legend: 45px; --h-guess-msg: 39px; --h-caption: 164px; --h-status: 48px; --h-main: 50px; --h-work: 101px; --h-words: 90px; --h-feedback: 223px; } }
+@media (max-width: 400px) { :root { --h-context: 39px; --h-msg: 19px; --h-model: 48px; --h-verdict: 107px; --h-event: 48px; --h-legend: 45px; --h-guess-msg: 39px; --h-caption: 187px; --h-status: 71px; --h-main: 50px; --h-work: 101px; --h-words: 112px; --h-feedback: 269px; } }
+@media (max-width: 340px) { :root { --h-context: 39px; --h-msg: 19px; --h-model: 48px; --h-verdict: 130px; --h-event: 48px; --h-legend: 45px; --h-guess-msg: 39px; --h-caption: 210px; --h-status: 71px; --h-main: 74px; --h-work: 101px; --h-words: 112px; --h-feedback: 293px; } }
+/* end reserve-heights */
+</style>
+</head>
+<body>
+<!--
+  Misconceptions targeted (from worksheet/BRIEF_stat253_normal_tools.md, Tool 2):
+  1. "Large n is enough": the book's check, mu - 3 sigma and mu + 3 sigma against 0 and n, drawn
+     and stated; the n = 20, p = 0.05 preset fails it (mu - 3 sigma = -1.92).
+  2. Continuity-correction direction: the event's whole bars are highlighted and the student
+     predicts each corrected boundary (a - 0.5 or a + 0.5) before it is drawn.
+  3. "The approximation is exact": the exact binomial probability, computed in log space, sits
+     beside the normal approximation with the difference in words.
+  No randomness: there is no seed.
+-->
+<main>
+  <h1>Normal Approximation to the Binomial</h1>
+  <p class="lead">A binomial count is a set of bars; the normal curve is smooth. Check whether the curve fits, pick where its area should start or stop for your event, then compare the approximation with the exact probability.</p>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="card noscript-panel" aria-labelledby="noscript-title">
+      <h2 id="noscript-title">The normal approximation without JavaScript</h2>
+      <p>This tool needs JavaScript to draw and compute. Here is the procedure it follows, with the Week 6 examples.</p>
+      <ul>
+        <li>Find &mu; = np and &sigma; = &radic;(npq), where q = 1 &minus; p.</li>
+        <li>Check that &mu; &minus; 3&sigma; and &mu; + 3&sigma; both lie within 0 to n. If not, use the binomial distribution itself.</li>
+        <li>Each count is a bar from 0.5 below it to 0.5 above it. Use a + 0.5 for P(x &le; a) and a &minus; 0.5 for P(x &ge; a).</li>
+      </ul>
+      <p><strong>Fair coin.</strong> n = 100 and p = 0.5, so &mu; = 50 and &sigma; = 5. The interval from 35 to 65 lies inside 0 to 100. P(x &ge; 60) becomes the normal area above 59.5: z = (59.5 &minus; 50)/5 = 1.90, and the area is 0.0287. The exact binomial probability is 0.0284.</p>
+      <p><strong>Week 6 page.</strong> n = 100 and p = 0.4, so &mu; = 40 and &sigma; = &radic;24 &asymp; 4.899. P(35 &le; x &le; 45) becomes the normal area from 34.5 to 45.5, which is 0.7384. The exact probability is 0.7386.</p>
+      <p><strong>Too skewed.</strong> n = 20 and p = 0.05, so &mu; = 1 and &sigma; &asymp; 0.975. &mu; &minus; 3&sigma; &asymp; &minus;1.92 is below 0, so the approximation should not be used.</p>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <div class="layout">
+      <div>
+        <section class="card" id="model-card" aria-labelledby="model-title">
+          <h2 id="model-title">The binomial count</h2>
+          <div class="buttons" role="group" aria-label="Load an example">
+            <button type="button" data-preset="coin" aria-pressed="true">Fair coin</button>
+            <button type="button" data-preset="week6" aria-pressed="false">Week 6 page example</button>
+            <button type="button" data-preset="skewed" aria-pressed="false">Too skewed</button>
+          </div>
+          <p class="context" id="context"></p>
+          <div class="field">
+            <label for="n">Trials n</label>
+            <input id="n" type="number" min="1" max="500" step="1" inputmode="numeric" aria-describedby="n-msg">
+            <input id="n-range" type="range" min="1" max="200" step="1" aria-label="Trials n">
+            <p class="msg" id="n-msg"></p>
+          </div>
+          <div class="field">
+            <label for="p">Success p<span class="sr-only">, the probability of success</span></label>
+            <input id="p" type="number" min="0" max="1" step="any" inputmode="decimal" aria-describedby="p-msg">
+            <input id="p-range" type="range" min="0.01" max="0.99" step="0.01" aria-label="Success probability p">
+            <p class="msg" id="p-msg"></p>
+          </div>
+          <p class="model-line" id="model-line"></p>
+        </section>
+
+        <section class="card" id="condition-card" aria-labelledby="condition-title">
+          <h2 id="condition-title">Does the normal curve fit?</h2>
+          <p class="verdict" id="verdict" data-ok="true"></p>
+          <svg id="strip" class="strip" viewBox="0 0 500 66" role="img" aria-labelledby="strip-title strip-desc">
+            <title id="strip-title">The interval from μ − 3σ to μ + 3σ against the possible counts 0 to n.</title>
+            <desc id="strip-desc"></desc>
+            <defs>
+              <pattern id="strip-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#9b1c1c" stroke-width="1.6"></line>
+              </pattern>
+            </defs>
+            <g id="strip-layer"></g>
+          </svg>
+        </section>
+
+        <section class="card" id="event-card" aria-labelledby="event-title">
+          <h2 id="event-title">The event</h2>
+          <div class="buttons grid-4" role="group" aria-label="Event">
+            <button type="button" data-event="le" aria-pressed="false">x ≤ a</button>
+            <button type="button" data-event="ge" aria-pressed="true">x ≥ a</button>
+            <button type="button" data-event="between" aria-pressed="false">a ≤ x ≤ b</button>
+            <button type="button" data-event="eq" aria-pressed="false">x = a</button>
+          </div>
+          <div class="field">
+            <label for="a">Count a</label>
+            <input id="a" type="number" min="0" step="1" inputmode="numeric" aria-describedby="a-msg">
+            <input id="a-range" type="range" min="0" step="1" aria-label="Count a">
+            <p class="msg" id="a-msg"></p>
+          </div>
+          <div class="field" id="b-field">
+            <label for="b">Count b</label>
+            <input id="b" type="number" min="0" step="1" inputmode="numeric" aria-describedby="b-msg">
+            <input id="b-range" type="range" min="0" step="1" aria-label="Count b">
+            <p class="msg" id="b-msg"></p>
+          </div>
+          <p class="event" id="event-line"></p>
+        </section>
+
+      </div>
+
+      <div>
+        <section class="card" id="graph-card" aria-labelledby="graph-title">
+          <h2 id="graph-title">Bars and curve</h2>
+          <svg id="chart" class="chart" viewBox="0 0 600 250" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Binomial probabilities as bars with the approximating normal curve.</title>
+            <desc id="chart-desc"></desc>
+            <defs>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#1f3864" stroke-width="1.6"></line>
+              </pattern>
+              <pattern id="dots" patternUnits="userSpaceOnUse" width="8" height="8">
+                <circle cx="4" cy="4" r="1.3" fill="#4a3466"></circle>
+              </pattern>
+            </defs>
+            <g id="chart-layer"></g>
+          </svg>
+          <p class="caption" id="caption"></p>
+        </section>
+
+        <section class="card" id="predict-card" aria-labelledby="predict-title">
+          <h2 id="predict-title">Predict the boundary</h2>
+          <form id="predict-form" novalidate>
+            <fieldset id="lower-set" data-used="true" aria-describedby="guess-msg">
+              <legend id="lower-legend"></legend>
+              <div class="radio-row" id="lower-choices"></div>
+            </fieldset>
+            <fieldset id="upper-set" data-used="true" aria-describedby="guess-msg">
+              <legend id="upper-legend"></legend>
+              <div class="radio-row" id="upper-choices"></div>
+            </fieldset>
+            <div class="guess-actions">
+              <button type="submit" class="primary" id="reveal">Reveal</button>
+              <button type="button" id="skip">Skip and reveal</button>
+              <button type="button" id="again" hidden>New prediction</button>
+            </div>
+            <p class="guess-msg" id="guess-msg"></p>
+          </form>
+        </section>
+
+      </div>
+      <section class="card" id="answer-card" aria-labelledby="answer-title">
+        <h2 id="answer-title">Approximation and exact answer</h2>
+        <p class="status" id="status"></p>
+        <div id="answer-body" data-shown="false" class="answer-grid">
+          <div>
+          <p class="main-answer" id="answer-main"></p>
+          <div class="work-group" id="work"></div>
+          <table>
+            <caption class="sr-only">The normal approximation beside the exact binomial probability</caption>
+            <colgroup><col class="method"><col></colgroup>
+            <thead><tr><th scope="col">Method</th><th scope="col">Probability</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Normal approximation</th><td class="num" id="cell-approx"></td></tr>
+              <tr><th scope="row">Exact binomial</th><td class="num" id="cell-exact"></td></tr>
+              <tr><th scope="row">Approximation minus exact</th><td class="num" id="cell-diff"></td></tr>
+            </tbody>
+          </table>
+          <p class="words" id="words"></p>
+          </div>
+          <div>
+          <p class="feedback" id="feedback"></p>
+          </div>
+          <div class="answer-r">
+          <h3 id="r-title">Same numbers in R</h3>
+          <pre tabindex="0" role="region" aria-labelledby="r-title"><code id="r-code"></code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="sr-only" id="announcer" aria-live="polite"></p>
+  </div>
+</main>
+
+<script type="module">
+import {
+  PRESETS,
+  assertAnswer,
+  assertModel,
+  boundaryChoices,
+  boundaryFeedback,
+  boundaryQuestion,
+  chartDescription,
+  chartModel,
+  comparison,
+  contextLine,
+  describe,
+  eventText,
+  fmt,
+  headline,
+  modelLine,
+  rCode,
+  solveEvent,
+  solveModel,
+  spoken,
+  stripDescription,
+  stripModel,
+  validateQuestion,
+  verdict,
+  zLines,
+} from "./core.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const byId = (id) => document.getElementById(id);
+const el = {
+  presets: [...document.querySelectorAll("[data-preset]")],
+  events: [...document.querySelectorAll("[data-event]")],
+  context: byId("context"),
+  modelLine: byId("model-line"),
+  verdict: byId("verdict"),
+  strip: byId("strip"),
+  stripDesc: byId("strip-desc"),
+  stripLayer: byId("strip-layer"),
+  bField: byId("b-field"),
+  eventLine: byId("event-line"),
+  form: byId("predict-form"),
+  sets: { lower: byId("lower-set"), upper: byId("upper-set") },
+  legends: { lower: byId("lower-legend"), upper: byId("upper-legend") },
+  choices: { lower: byId("lower-choices"), upper: byId("upper-choices") },
+  reveal: byId("reveal"),
+  skip: byId("skip"),
+  again: byId("again"),
+  guessMsg: byId("guess-msg"),
+  chart: byId("chart"),
+  chartDesc: byId("chart-desc"),
+  chartLayer: byId("chart-layer"),
+  caption: byId("caption"),
+  status: byId("status"),
+  answerBody: byId("answer-body"),
+  answerMain: byId("answer-main"),
+  work: byId("work"),
+  cellApprox: byId("cell-approx"),
+  cellExact: byId("cell-exact"),
+  cellDiff: byId("cell-diff"),
+  words: byId("words"),
+  rCode: byId("r-code"),
+  feedback: byId("feedback"),
+  announcer: byId("announcer"),
+};
+const FIELDS = ["n", "p", "a", "b"].map((name) => ({ name, box: byId(name), range: byId(`${name}-range`), msg: byId(`${name}-msg`) }));
+const field = (name) => FIELDS.find((f) => f.name === name);
+
+const FIELD_NAMES = { n: "Trials n", p: "Success probability p", a: "Count a", b: "Count b" };
+
+const state = {
+  preset: PRESETS.coin,
+  custom: false,
+  event: "ge",
+  phase: "predict",
+  picks: null,
+  guessKey: "",
+  guessEvent: "",
+  last: null,
+  choiceKey: "",
+  width: { chart: 0, strip: 0 },
+  announceTimer: 0,
+};
+
+function say(text, immediate = false) {
+  clearTimeout(state.announceTimer);
+  const speak = () => {
+    el.announcer.textContent = "";
+    requestAnimationFrame(() => { el.announcer.textContent = spoken(text); });
+  };
+  if (immediate) speak();
+  else state.announceTimer = setTimeout(speak, 800);
+}
+
+const pressed = (buttons, attr, value) => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === String(value))));
+const bnd = (v) => fmt(v, 1);
+
+// Sliders never widen to a value the page would reject: n widens only up to 500, the counts stay
+// within 0 to n, and p stays on its 0.01 grid, with the thumb pinned at an end when the box is outside.
+function syncRange(f) {
+  const value = Number(f.box.value);
+  if (f.box.value.trim() === "" || !Number.isFinite(value)) return;
+  if (f.name === "n" && Number.isInteger(value) && value >= 1 && value <= 500 && value > Number(f.range.max)) f.range.max = value;
+  f.range.value = Math.min(Math.max(value, Number(f.range.min)), Number(f.range.max));
+}
+
+function resetRanges() {
+  Object.assign(field("n").range, { min: 1, max: 200, step: 1 });
+  Object.assign(field("p").range, { min: 0.01, max: 0.99, step: 0.01 });
+}
+
+function setCountRanges(n) {
+  ["a", "b"].forEach((name) => Object.assign(field(name).range, { min: 0, max: n, step: 1 }));
+}
+
+function raw() {
+  const out = { event: state.event };
+  FIELDS.forEach((f) => { out[f.name] = f.box.value; });
+  return out;
+}
+
+function solve(q) {
+  const model = solveModel(q.n, q.p);
+  assertModel(model);
+  const s = solveEvent(model, q.event, q.a, q.event === "between" ? q.b : q.a);
+  assertAnswer(model, s);
+  return { model, s };
+}
+
+// A prediction is about which bars the event names, so it survives changes to n and p.
+const keyOf = (q) => [q.event, q.a, q.event === "between" ? q.b : ""].join("|");
+
+// ------------------------------------------------------------------ drawing
+
+function drawInto(layer, name, attributes, text) {
+  const node = document.createElementNS(SVG_NS, name);
+  Object.entries(attributes).forEach(([k, v]) => node.setAttribute(k, String(v)));
+  if (text !== undefined) node.textContent = text;
+  layer.appendChild(node);
+  return node;
+}
+const r1 = (v) => Math.round(v * 10) / 10;
+
+function drawChart(model, s, revealed) {
+  state.width.chart = Math.round(el.chart.getBoundingClientRect().width) || 600;
+  const m = chartModel(model, s, revealed, state.width.chart);
+  el.chart.setAttribute("viewBox", `0 0 ${m.width} ${m.height}`);
+  const L = el.chartLayer;
+  L.textContent = "";
+  const base = 214;
+  if (m.band && !revealed) {
+    const band = { x: r1(m.band.x1), y: m.band.top, width: Math.max(1, r1(m.band.x2 - m.band.x1)), height: base - m.band.top };
+    drawInto(L, "rect", { ...band, fill: "#f1ebf7", stroke: "none" });
+    drawInto(L, "rect", { ...band, fill: "url(#dots)", stroke: "none", opacity: 0.8 });
+  }
+  m.yTicks.forEach((t) => {
+    drawInto(L, "line", { x1: 44, x2: m.width - 12, y1: r1(t.y), y2: r1(t.y), stroke: "#e6e9ee", "stroke-width": 1 });
+  });
+  m.bars.forEach((b) => {
+    const attrs = { x: r1(b.left), y: r1(b.top), width: Math.max(0.6, r1(b.right - b.left)), height: Math.max(0, r1(base - b.top)) };
+    if (b.inEvent && revealed) {
+      drawInto(L, "rect", { ...attrs, fill: "#c5d3e8", stroke: "#1f3864", "stroke-width": 0.8 });
+      drawInto(L, "rect", { ...attrs, fill: "url(#hatch)", stroke: "none" });
+    } else if (b.inEvent) {
+      drawInto(L, "rect", { ...attrs, fill: "#eef3f8", stroke: "#4a3466", "stroke-width": 1.6, "stroke-dasharray": "4 3" });
+    } else {
+      drawInto(L, "rect", { ...attrs, fill: "#e6e9ee", stroke: "#9aa6b8", "stroke-width": 0.6 });
+    }
+  });
+  // One stepped outline around all the bars, dark enough for 3:1 against white, without striping thin bars.
+  if (m.outline.length) drawInto(L, "path", { d: m.outline.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join(" "), fill: "none", stroke: "#5f6b7a", "stroke-width": 1.2 });
+  drawInto(L, "path", { d: m.curve.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join(" "), fill: "none", stroke: "#8a3b00", "stroke-width": 2.5 });
+  drawInto(L, "line", { x1: 44, x2: m.width - 12, y1: base, y2: base, stroke: "#4b5563", "stroke-width": 1.5 });
+  m.xTicks.forEach((t) => drawInto(L, "line", { x1: r1(t.x), x2: r1(t.x), y1: base, y2: base + 5, stroke: "#4b5563", "stroke-width": 1.2 }));
+  m.lines.forEach((l) => drawInto(L, "line", { x1: r1(l.x), x2: r1(l.x), y1: 53, y2: base, stroke: "#8a3b00", "stroke-width": 2, "stroke-dasharray": "6 4" }));
+  const sw = { x: m.legend.x - 22, y: m.legend.y - 10, width: 16, height: 12 };
+  if (m.legend.swatch === "hatch") {
+    drawInto(L, "rect", { ...sw, fill: "#c5d3e8", stroke: "#1f3864", "stroke-width": 1 });
+    drawInto(L, "rect", { ...sw, fill: "url(#hatch)", stroke: "none" });
+  } else {
+    drawInto(L, "rect", { ...sw, fill: "#f1ebf7", stroke: "#4a3466", "stroke-width": 1.2, "stroke-dasharray": "3 2" });
+    drawInto(L, "rect", { ...sw, fill: "url(#dots)", stroke: "none" });
+  }
+  m.yTicks.forEach((t) => drawInto(L, "text", { x: 38, y: r1(t.y) + 4, "text-anchor": "end" }, t.label));
+  m.xTicks.forEach((t) => drawInto(L, "text", { x: r1(t.x), y: 232, "text-anchor": "middle" }, t.label));
+  drawInto(L, "text", { x: m.width - 12, y: 248, "text-anchor": "end", "font-style": "italic" }, "x, the count");
+  m.lines.forEach((l) => drawInto(L, "text", { x: r1(l.label.x0), y: l.label.y, "text-anchor": "start", "font-weight": 700 }, l.label.text));
+  drawInto(L, "text", { x: r1(m.legend.x), y: m.legend.y, "font-weight": 700 }, m.legend.text);
+}
+
+function drawStrip(model) {
+  state.width.strip = Math.round(el.strip.getBoundingClientRect().width) || 500;
+  const m = stripModel(model, state.width.strip);
+  el.strip.setAttribute("viewBox", `0 0 ${m.width} ${m.height}`);
+  const L = el.stripLayer;
+  L.textContent = "";
+  drawInto(L, "line", { x1: r1(m.axis.x1), x2: r1(m.axis.x2), y1: 30, y2: 30, stroke: "#4b5563", "stroke-width": 2 });
+  m.ticks.forEach((x) => drawInto(L, "line", { x1: r1(x), x2: r1(x), y1: 22, y2: 38, stroke: "#4b5563", "stroke-width": 2 }));
+  drawInto(L, "rect", { x: r1(m.inside.x1), y: 26, width: Math.max(1, r1(m.inside.x2 - m.inside.x1)), height: 8, fill: m.ok ? "#2d6a4f" : "#1f3864" });
+  m.outside.forEach((o) => {
+    drawInto(L, "rect", { x: r1(o.x1), y: 25, width: Math.max(1, r1(o.x2 - o.x1)), height: 10, fill: "url(#strip-hatch)", stroke: "#9b1c1c", "stroke-width": 1.2, "stroke-dasharray": "3 2" });
+  });
+  m.labels.forEach((l) => drawInto(L, "text", { x: r1(l.x), y: l.y, "text-anchor": "middle", "font-weight": l.y > 30 ? 700 : 400 }, l.text));
+}
+
+// ------------------------------------------------------------------ painting
+
+function buildChoices(s) {
+  const questions = boundaryChoices(s);
+  const key = questions.map((q) => `${q.side}${q.count}`).join("|");
+  const used = { lower: false, upper: false };
+  questions.forEach((q) => { used[q.side] = true; });
+  ["lower", "upper"].forEach((side) => {
+    el.sets[side].dataset.used = String(used[side]);
+    el.sets[side].disabled = !used[side] || state.phase === "revealed";
+  });
+  if (key === state.choiceKey) return;
+  state.choiceKey = key;
+  ["lower", "upper"].forEach((side) => {
+    const q = questions.find((x) => x.side === side);
+    el.choices[side].textContent = "";
+    el.legends[side].textContent = q ? boundaryQuestion(side, q.count) : (side === "lower" ? "Where should the normal area start?" : "Where should the normal area stop?");
+    const values = q ? q.choices : [0, 0.5, 1];
+    values.forEach((value, i) => {
+      const id = `${side}-${i}`;
+      const label = document.createElement("label");
+      label.className = "radio-option";
+      label.htmlFor = id;
+      const input = document.createElement("input");
+      Object.assign(input, { type: "radio", name: side, id, value: String(value) });
+      label.append(input, document.createTextNode(bnd(value)));
+      el.choices[side].appendChild(label);
+    });
+  });
+  // After a rebuild during a revealed question, show the picks the feedback describes.
+  if (state.phase === "revealed" && state.picks && state.last && keyOf(state.last) === state.guessKey) {
+    ["lower", "upper"].forEach((side) => {
+      const input = el.form.querySelector(`input[name="${side}"][value="${state.picks[side]}"]`);
+      if (input) input.checked = true;
+    });
+  }
+}
+
+function readPicks(s) {
+  const picks = {};
+  for (const q of boundaryChoices(s)) {
+    const checked = el.form.querySelector(`input[name="${q.side}"]:checked`);
+    if (!checked) return null;
+    picks[q.side] = Number(checked.value);
+  }
+  return picks;
+}
+
+function paintMessages(result) {
+  FIELDS.forEach((f) => {
+    const message = result.messages[f.name] || "";
+    f.msg.textContent = message;
+    f.box.setAttribute("aria-invalid", String(Boolean(message)));
+  });
+}
+
+function paintControls() {
+  pressed(el.events, "event", state.event);
+  el.bField.dataset.used = String(state.event === "between");
+  el.context.textContent = contextLine(state.preset, state.custom);
+  const shown = state.phase === "revealed";
+  el.reveal.hidden = shown;
+  el.skip.hidden = shown;
+  el.again.hidden = !shown;
+}
+
+function paintAnswer(model, s, key) {
+  const shown = state.phase === "revealed";
+  el.answerMain.textContent = headline(s);
+  el.work.textContent = "";
+  zLines(model, s).forEach((line) => {
+    const p = document.createElement("p");
+    p.className = "work";
+    p.textContent = line;
+    el.work.appendChild(p);
+  });
+  const c = comparison(s);
+  el.cellApprox.textContent = c.approx;
+  el.cellExact.textContent = c.exact;
+  el.cellDiff.textContent = c.difference;
+  el.words.textContent = model.inside
+    ? c.words
+    : `${c.words} The book's check fails here, so do not use the approximation; it is shown so you can see why.`;
+  el.rCode.textContent = rCode(model, s);
+  if (!shown) el.feedback.textContent = "";
+  else if (key !== state.guessKey) {
+    el.feedback.textContent = state.picks
+      ? `Your prediction was for ${state.guessEvent}. The answer shown is for the current event. Press New prediction to predict it first.`
+      : `You skipped the prediction for ${state.guessEvent}. The answer shown is for the current event. Press New prediction to predict it first.`;
+  }
+  else el.feedback.textContent = boundaryFeedback(model, s, state.picks);
+  el.answerBody.dataset.shown = String(shown);
+  el.answerBody.setAttribute("aria-hidden", String(!shown));
+}
+
+/** Repaint everything from the inputs. Every call re-solves and re-asserts. */
+function repaint({ announce = false } = {}) {
+  const result = validateQuestion(raw());
+  paintMessages(result);
+  paintControls();
+  if (result.valid) {
+    const v = result.values;
+    state.last = { n: v.n, p: v.p, event: state.event, a: v.a, b: state.event === "between" ? v.b : v.a };
+    el.reveal.setAttribute("aria-disabled", "false");
+    el.skip.setAttribute("aria-disabled", "false");
+    el.status.textContent = state.phase === "revealed"
+      ? "Revealed. Change a number to see both answers move, or press New prediction."
+      : "The answers stay hidden until you predict the boundary or skip.";
+  } else {
+    el.reveal.setAttribute("aria-disabled", "true");
+    el.skip.setAttribute("aria-disabled", "true");
+    el.status.textContent = "Fix the entry with a message under it. The graph shows the last complete question.";
+  }
+  if (!state.last) return null;
+  const { model, s } = solve(state.last);
+  const key = keyOf(state.last);
+  const revealed = state.phase === "revealed";
+  el.modelLine.textContent = modelLine(model);
+  const v = verdict(model);
+  el.verdict.textContent = v.text;
+  el.verdict.dataset.ok = String(v.ok);
+  el.stripDesc.textContent = stripDescription(model);
+  el.eventLine.textContent = `Event: ${eventText(s.event, s.a, s.b)}, the ${s.first === s.last ? "bar" : "bars"} ${s.first === s.last ? `at ${s.first}` : `from ${s.first} to ${s.last}`}.`;
+  buildChoices(s);
+  const caption = describe(model, s, revealed);
+  el.caption.textContent = caption;
+  el.chartDesc.textContent = chartDescription(model, s);
+  drawStrip(model);
+  drawChart(model, s, revealed);
+  paintAnswer(model, s, key);
+  if (announce) {
+    const bad = FIELDS.find((f) => result.messages[f.name]);
+    say(bad ? `${FIELD_NAMES[bad.name]}: ${result.messages[bad.name]} Reveal is off until this is fixed.` : `${v.ok ? "Check passes." : "Check fails."} ${caption}`);
+  }
+  return { model, s, key };
+}
+
+// ------------------------------------------------------------------ actions
+
+function setFields(values) {
+  Object.entries(values).forEach(([name, value]) => { field(name).box.value = String(value); });
+  const n = Number(field("n").box.value);
+  if (Number.isInteger(n) && n >= 1) setCountRanges(n);
+  FIELDS.forEach(syncRange);
+}
+
+function newQuestion({ announce = true } = {}) {
+  state.phase = "predict";
+  state.picks = null;
+  state.guessKey = "";
+  state.choiceKey = "";
+  el.guessMsg.textContent = "";
+  el.guessMsg.dataset.error = "false";
+  const painted = repaint();
+  if (announce && painted) say(`${el.verdict.textContent} ${el.caption.textContent}`);
+}
+
+function loadPreset(id, { announce = true } = {}) {
+  state.preset = PRESETS[id];
+  state.custom = false;
+  state.event = state.preset.event;
+  resetRanges();
+  pressed(el.presets, "preset", id);
+  const pr = state.preset;
+  setFields({ n: pr.n, p: pr.p, a: pr.a, b: pr.b });
+  state.last = null;
+  newQuestion({ announce });
+}
+
+el.presets.forEach((button) => button.addEventListener("click", () => loadPreset(button.dataset.preset)));
+
+el.events.forEach((button) => button.addEventListener("click", () => {
+  if (state.event === button.dataset.event) return;
+  state.event = button.dataset.event;
+  // A between event needs b above a; start it a few counts up.
+  if (state.event === "between") {
+    let a = Number(field("a").box.value);
+    let b = Number(field("b").box.value);
+    const n = Number(field("n").box.value);
+    if (Number.isInteger(a) && Number.isInteger(n) && n >= 1) {
+      if (a >= n) { a = n - 1; b = n; }
+      else if (!(b > a) || b > n) b = Math.min(n, a + 5);
+      setFields({ a, b });
+    }
+  }
+  newQuestion();
+}));
+
+/**
+ * Keep a and b within 0 to n after n goes down, so the model never freezes on an old n. Runs on a
+ * slider move or a committed box (Enter or leaving it), never per keystroke: typing 200 passes
+ * through 2, and a clamp at that moment would destroy the counts. An empty count is left alone.
+ */
+function clampCounts() {
+  const n = Number(field("n").box.value);
+  if (!Number.isInteger(n) || n < 1 || n > 500) return;
+  const count = (name) => {
+    const text = field(name).box.value.trim();
+    const v = Number(text);
+    return text !== "" && Number.isInteger(v) ? v : null;
+  };
+  const a = count("a");
+  const b = count("b");
+  if (state.event === "between") {
+    if (b !== null && b > n) field("b").box.value = String(n);
+    const nb = b === null ? null : Math.min(b, n);
+    if (a !== null && nb !== null && a >= nb) field("a").box.value = String(Math.max(0, nb - 1));
+    else if (a !== null && a > n) field("a").box.value = String(n);
+  } else if (a !== null && a > n) field("a").box.value = String(n);
+  setCountRanges(n);
+  FIELDS.forEach(syncRange);
+}
+
+field("n").box.addEventListener("change", () => {
+  clampCounts();
+  repaint({ announce: true });
+});
+
+FIELDS.forEach((f) => {
+  const onChange = (fromRange) => {
+    if (fromRange) f.box.value = f.range.value;
+    else syncRange(f);
+    if (f.name === "n" || f.name === "p") {
+      pressed(el.presets, "preset", "");
+      state.custom = true;
+    }
+    if (f.name === "n" && fromRange) clampCounts();
+    repaint({ announce: true });
+  };
+  f.box.addEventListener("input", () => onChange(false));
+  f.range.addEventListener("input", () => onChange(true));
+});
+
+function reveal(picks) {
+  const painted = repaint();
+  if (!painted) return;
+  state.phase = "revealed";
+  state.picks = picks;
+  state.guessKey = painted.key;
+  state.guessEvent = eventText(painted.s.event, painted.s.a, painted.s.b);
+  el.guessMsg.textContent = "";
+  el.guessMsg.dataset.error = "false";
+  repaint();
+  el.again.focus();
+  say(`${el.answerMain.textContent}. Exact ${el.cellExact.textContent}. ${el.words.textContent} ${el.feedback.textContent}`, true);
+}
+
+el.form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (state.phase === "revealed" || !state.last) return;
+  if (el.reveal.getAttribute("aria-disabled") === "true") {
+    say(el.status.textContent, true);
+    return;
+  }
+  const { s } = solve(state.last);
+  const picks = readPicks(s);
+  if (!picks) {
+    el.guessMsg.textContent = "Pick a boundary for each question above, or press Skip and reveal.";
+    el.guessMsg.dataset.error = "true";
+    const open = [...el.form.querySelectorAll('fieldset[data-used="true"]')].find((set) => !set.querySelector("input:checked"));
+    const first = open && open.querySelector("input");
+    if (first) first.focus();
+    say(el.guessMsg.textContent, true);
+    return;
+  }
+  reveal(picks);
+});
+
+el.skip.addEventListener("click", () => {
+  if (state.phase === "revealed") return;
+  if (el.skip.getAttribute("aria-disabled") === "true") {
+    say(el.status.textContent, true);
+    return;
+  }
+  reveal(null);
+});
+
+el.again.addEventListener("click", () => {
+  newQuestion({ announce: false });
+  const first = el.form.querySelector('fieldset[data-used="true"] input');
+  if (first) first.focus();
+  say(el.caption.textContent);
+});
+
+el.form.addEventListener("change", () => {
+  if (el.guessMsg.dataset.error === "true") {
+    el.guessMsg.textContent = "";
+    el.guessMsg.dataset.error = "false";
+  }
+});
+
+// Both drawings are in CSS pixels, so redraw them when their width changes.
+if (typeof ResizeObserver === "function") {
+  const observer = new ResizeObserver(() => {
+    if (!state.last) return;
+    const cw = Math.round(el.chart.getBoundingClientRect().width);
+    const sw = Math.round(el.strip.getBoundingClientRect().width);
+    if ((cw && cw !== state.width.chart) || (sw && sw !== state.width.strip)) {
+      const { model, s } = solve(state.last);
+      drawChart(model, s, state.phase === "revealed");
+      drawStrip(model);
+    }
+  });
+  observer.observe(el.chart);
+  observer.observe(el.strip);
+}
+
+loadPreset("coin", { announce: false });
+</script>
+</body>
+</html>

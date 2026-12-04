@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countable or Measurable</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1000px); margin: 0 auto; padding: 10px 18px 16px; }
+p { margin: 0 0 0.6rem; }
+h1 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid #4a3466;
+  color: #1f3864;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+button { font: inherit; }
+button:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #202124;
+}
+[hidden] { display: none !important; }
+.lead { color: #3f4854; }
+.num { font-variant-numeric: tabular-nums; }
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #c9d1dc;
+  border-left: 5px solid #9aa6b8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+/* One answered style whether the choice matched or not: the words "Not this one."
+   are the only right-or-wrong signal, so the grid never reads as a marked sheet. */
+.item[data-state="answered"] { border-left-color: #1f3864; }
+.q {
+  margin: 0 0 0.4rem;
+  color: #1f3864;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 0.4rem;
+}
+.choice {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  color: #1f3864;
+  background: #ffffff;
+  border: 1px solid #5f6b7a;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.choice:hover { background: #eef3f8; }
+.choice[aria-pressed="true"] {
+  color: #ffffff;
+  background: #1f3864;
+  border-color: #1f3864;
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+/* Keep the dark focus edge on a pressed button (the pressed rule above outranks button:focus-visible). */
+.choice[aria-pressed="true"]:focus-visible { box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 1px #202124; }
+.choice .sub { white-space: nowrap; }
+/* The script sets each reason's min-height to the height of the longest text
+   that card can show, measured at the current width, so answering never grows
+   a card. The 3-line value is only a fallback. */
+.reason, .reason-measure {
+  margin: 0;
+  color: #202124;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+.reason { flex: 1 1 auto; min-height: calc(3 * 1.4em); }
+.reason-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.reason[data-shown="false"] { color: #5f6368; font-style: italic; }
+
+/* The script sets .pattern-area's min-height to the height of The pattern when
+   open, so the space is held from load and opening it does not grow the page. */
+.pattern-area { display: flex; flex-direction: column; margin-top: 12px; }
+.pattern-lock {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 6px 12px;
+  padding: 8px 10px;
+  border: 1px solid #c9d1dc;
+  border-radius: 6px;
+  background: #fafbfc;
+}
+.pattern-locked {
+  min-height: 40px;
+  padding: 0.4rem 0.8rem;
+  color: #4b5563;
+  background: #f1f3f5;
+  border: 1px dashed #6b7280;
+  border-radius: 5px;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+.pattern-note { margin: 0; color: #4b5563; font-size: 0.94rem; }
+.pattern { border: 1px solid #c9d1dc; border-radius: 6px; }
+.pattern summary {
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  color: #1f3864;
+  background: #f4f6f9;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pattern-list { margin: 0; padding: 0.5rem 0.75rem 0.55rem 1.9rem; font-size: 0.94rem; line-height: 1.4; }
+.pattern-list li { margin: 0.1rem 0; }
+
+.ns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 0.7rem;
+}
+.ns h2 { margin: 0 0 0.4rem; color: #1f3864; font-size: 1.1rem; }
+.ns-item { border: 1px solid #c9d1dc; border-radius: 6px; }
+.ns-item summary { padding: 0.5rem 0.7rem; color: #1f3864; font-weight: 700; cursor: pointer; }
+.ns-item p { margin: 0; padding: 0 0.7rem 0.6rem; font-size: 0.94rem; }
+
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 620px) {
+  main { padding: 10px 12px 16px; }
+  .items, .ns-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<!--
+  Misconception targeted (quoted from the spec): "infinitely many values means continuous."
+  Countably infinite is the trap, and nothing in section 4.1 currently addresses it.
+  How the interaction targets it: the student commits a type for each of twelve quantities before
+  any reason appears, and the traps (calls in an hour, free throws until the first make, shoe sizes
+  with decimals) put an unbounded or decimal-valued count in front of that belief, so the reason
+  answers it at the moment it was acted on. Feedback gives a reason, never a score.
+  No randomness: the twelve items appear in one fixed order, so there is no seed.
+-->
+<main>
+  <h1>Countable or Measurable</h1>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="ns" aria-labelledby="ns-title">
+      <h2 id="ns-title">Twelve quantities to sort</h2>
+      <p>Decide whether each quantity is a discrete or a continuous random variable before you open it. Each one opens to the type and the reason.</p>
+      <div class="ns-grid">
+        <details class="ns-item"><summary><span class="num">1.</span> Number of heads in 10 flips of a coin</summary><p>Discrete: the only possible values are 0, 1, 2, and so on up to 10, a short list you can write out.</p></details>
+        <details class="ns-item"><summary><span class="num">2.</span> Weight of a newborn baby</summary><p>Continuous: weight is measured on a scale. Any weight in a range such as 7.1 to 7.2 pounds is possible, so the values fill an interval.</p></details>
+        <details class="ns-item"><summary><span class="num">3.</span> Calls a help line receives in one hour, with no upper limit</summary><p>Discrete: the possible values are 0, 1, 2, 3, and so on. There is no largest value, but the values can still be listed one at a time, so they are countable.</p></details>
+        <details class="ns-item"><summary><span class="num">4.</span> Time until the first call of the hour reaches the help line</summary><p>Continuous: time is measured, not counted. The wait could be 2 minutes, 2.5 minutes, or any time in between, so the values fill an interval.</p></details>
+        <details class="ns-item"><summary><span class="num">5.</span> Shoe size of the next pair a shoe store sells</summary><p>Discrete: sizes come in half steps (7, 7.5, 8, 8.5, and so on), and a shoe size is a value from that list, not a rounded foot length. The possible values can be listed, and having decimals does not make a variable continuous.</p></details>
+        <details class="ns-item"><summary><span class="num">6.</span> A student's exam score, graded as a whole number out of 100</summary><p>Discrete: the possible scores are 0, 1, 2, and so on up to 100. That is a finite list of 101 values, and a long list is still a list.</p></details>
+        <details class="ns-item"><summary><span class="num">7.</span> Rainfall, in inches, during a storm</summary><p>Continuous: rainfall is measured on a scale. The amount of rain can be any value in an interval, even when the gauge reports it to one decimal place.</p></details>
+        <details class="ns-item"><summary><span class="num">8.</span> Distance a car travels on one gallon of gas</summary><p>Continuous: distance is measured. The car could go 31 miles, 31.4 miles, or any distance in between, so the values fill an interval.</p></details>
+        <details class="ns-item"><summary><span class="num">9.</span> Free throws a player takes until the first one goes in, with no upper limit</summary><p>Discrete: the possible values are 1, 2, 3, and so on. There is no upper limit, but the values can be listed one by one, so they are countable.</p></details>
+        <details class="ns-item"><summary><span class="num">10.</span> Body temperature of a patient at a clinic</summary><p>Continuous: temperature is measured on a scale. A reading of 98.6 degrees is rounded; the actual temperature can be any value in an interval.</p></details>
+        <details class="ns-item"><summary><span class="num">11.</span> Number of typing errors on a printed page</summary><p>Discrete: errors are counted one at a time, so the possible values are 0, 1, 2, and so on, a list you can go through one at a time.</p></details>
+        <details class="ns-item"><summary><span class="num">12.</span> Length of a phone call</summary><p>Continuous: time is measured. A call could last 4 minutes, 4.25 minutes, or any length in between, so the values fill an interval.</p></details>
+      </div>
+      <details class="pattern">
+        <summary>The pattern</summary>
+        <ul class="pattern-list">
+          <li>If you can list the possible values one by one, even if the list goes on forever, the variable is discrete.</li>
+          <li>If the values fill a whole interval with no gaps, so that any value in that range is possible, the variable is continuous.</li>
+          <li>"Infinitely many values" is not the test. The number of calls in an hour has no largest value and is still discrete.</li>
+          <li>Decimals are not the test either, and count or measure is only a quick guide. Nobody counts a shoe size, but the sizes a store sells (7, 7.5, 8, and so on) can be listed one by one.</li>
+          <li>A measurement recorded to one decimal place, such as 1.3 inches of rain, is still continuous, because the variable is the amount of rain, not the number the gauge shows.</li>
+        </ul>
+      </details>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <p class="lead">For each quantity, decide whether its possible values can be listed one by one or fill an interval, then choose Discrete or Continuous. The reason appears in that card, and you can change a choice at any time.</p>
+
+    <div class="items" id="items"></div>
+
+    <div class="pattern-area">
+      <div class="pattern-lock" id="pattern-lock">
+        <button type="button" class="pattern-locked" id="pattern-locked" disabled aria-describedby="pattern-note">The pattern</button>
+        <p class="pattern-note" id="pattern-note">Opens after all twelve items are answered.</p>
+      </div>
+      <details class="pattern" id="pattern" hidden>
+        <summary id="pattern-summary">The pattern</summary>
+        <ul class="pattern-list">
+          <li>If you can list the possible values one by one, even if the list goes on forever, the variable is discrete.</li>
+          <li>If the values fill a whole interval with no gaps, so that any value in that range is possible, the variable is continuous.</li>
+          <li>"Infinitely many values" is not the test. The number of calls in an hour has no largest value and is still discrete.</li>
+          <li>Decimals are not the test either, and count or measure is only a quick guide. Nobody counts a shoe size, but the sizes a store sells (7, 7.5, 8, and so on) can be listed one by one.</li>
+          <li>A measurement recorded to one decimal place, such as 1.3 inches of rain, is still continuous, because the variable is the amount of rain, not the number the gauge shows.</li>
+        </ul>
+      </details>
+    </div>
+
+    <p class="screen-reader-only" id="announcer" aria-live="polite"></p>
+  </div>
+</main>
+
+<script type="module">
+import {
+  BUTTON_LABELS,
+  ITEMS,
+  PLACEHOLDER,
+  TYPES,
+  TYPE_LABELS,
+  WRONG_PREFIX,
+  allAnswered,
+  announcementFor,
+  assertView,
+  createState,
+  hasChoice,
+  lockNote,
+  recordChoice,
+} from "./core.js";
+
+const elements = {
+  items: document.getElementById("items"),
+  patternArea: document.querySelector(".pattern-area"),
+  patternLock: document.getElementById("pattern-lock"),
+  patternNote: document.getElementById("pattern-note"),
+  pattern: document.getElementById("pattern"),
+  announcer: document.getElementById("announcer"),
+};
+
+const state = createState();
+const cards = new Map();
+
+function strong(text) {
+  const node = document.createElement("strong");
+  node.textContent = text;
+  return node;
+}
+
+// Writes the feedback for `choice` into `node`, with the bold prefixes.
+function fillReason(node, item, choice) {
+  node.textContent = "";
+  if (choice !== item.type) node.append(strong(WRONG_PREFIX), " ");
+  node.append(strong(`${TYPE_LABELS[item.type]}:`), ` ${item.reason}`);
+}
+
+function buildCard(item, index) {
+  const card = document.createElement("div");
+  card.className = "item";
+  card.id = `item-${item.id}`;
+  card.dataset.item = item.id;
+  card.dataset.state = "open";
+
+  const heading = document.createElement("h2");
+  heading.className = "q";
+  heading.id = `q-${item.id}`;
+  const number = document.createElement("span");
+  number.className = "num";
+  number.textContent = `${index + 1}.`;
+  heading.append(number, ` ${item.quantity}`);
+
+  const group = document.createElement("div");
+  group.className = "choices";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-labelledby", heading.id);
+
+  const buttons = {};
+  [TYPES.DISCRETE, TYPES.CONTINUOUS].forEach((type) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice";
+    button.id = `choice-${item.id}-${type}`;
+    button.dataset.choice = type;
+    button.setAttribute("aria-pressed", "false");
+    const main = document.createElement("span");
+    main.className = "main";
+    main.textContent = BUTTON_LABELS[type].main;
+    const sub = document.createElement("span");
+    sub.className = "sub";
+    sub.textContent = BUTTON_LABELS[type].sub;
+    button.append(main, " ", sub);
+    button.addEventListener("click", () => choose(item.id, type));
+    group.appendChild(button);
+    buttons[type] = button;
+  });
+
+  const reason = document.createElement("p");
+  reason.className = "reason";
+  reason.id = `reason-${item.id}`;
+  reason.dataset.shown = "false";
+  reason.textContent = PLACEHOLDER;
+
+  card.append(heading, group, reason);
+  elements.items.appendChild(card);
+  cards.set(item.id, { card, buttons, reason });
+}
+
+function renderCard(item) {
+  const { card, buttons, reason } = cards.get(item.id);
+  const choice = hasChoice(state, item.id) ? state.choices[item.id] : null;
+  Object.entries(buttons).forEach(([type, button]) => {
+    button.setAttribute("aria-pressed", String(type === choice));
+  });
+
+  if (choice === null) {
+    card.dataset.state = "open";
+    reason.dataset.shown = "false";
+    reason.textContent = PLACEHOLDER;
+    return;
+  }
+  card.dataset.state = "answered";
+  reason.dataset.shown = "true";
+  fillReason(reason, item, choice);
+}
+
+function readCards() {
+  return [...elements.items.querySelectorAll("[data-item]")].map((card) => {
+    const reason = card.querySelector(".reason");
+    const pressed = card.querySelector('.choice[aria-pressed="true"]');
+    return {
+      id: card.dataset.item,
+      shown: reason.dataset.shown === "true",
+      text: reason.textContent,
+      pressed: pressed ? pressed.dataset.choice : null,
+      answered: card.dataset.state === "answered",
+    };
+  });
+}
+
+function readPattern() {
+  return { open: !elements.pattern.hidden && elements.patternLock.hidden };
+}
+
+function render() {
+  ITEMS.forEach(renderCard);
+  const open = allAnswered(state);
+  elements.patternLock.hidden = open;
+  elements.pattern.hidden = !open;
+  elements.patternNote.textContent = open ? "" : lockNote(state);
+  // Throws Error if the page shows anything the stored choices do not justify.
+  assertView(state, readCards(), readPattern());
+}
+
+// Reserve space from load for everything that appears later, so the page keeps
+// one height inside a fixed-height frame. Each reason gets the height of the
+// longest text its card can show (the "Not this one." version), and the pattern
+// area gets the height of The pattern when open. The measuring text exists only
+// for the length of this function, so no reason sits hidden in the page.
+const measurer = document.createElement("p");
+measurer.className = "reason-measure";
+measurer.setAttribute("aria-hidden", "true");
+elements.items.after(measurer);
+let reservedWidth = -1;
+
+function reserveSpace() {
+  const width = elements.items.getBoundingClientRect().width;
+  if (width === 0 || width === reservedWidth) return;
+  reservedWidth = width;
+  ITEMS.forEach((item) => {
+    const { reason } = cards.get(item.id);
+    measurer.style.width = `${reason.getBoundingClientRect().width}px`;
+    fillReason(measurer, item, item.type === TYPES.DISCRETE ? TYPES.CONTINUOUS : TYPES.DISCRETE);
+    reason.style.minHeight = `${Math.ceil(measurer.getBoundingClientRect().height)}px`;
+  });
+  measurer.textContent = "";
+  measurer.style.width = "";
+
+  const { pattern } = elements;
+  const wasHidden = pattern.hidden;
+  const wasOpen = pattern.open;
+  pattern.hidden = false;
+  pattern.open = true;
+  const patternHeight = pattern.getBoundingClientRect().height;
+  pattern.open = wasOpen;
+  pattern.hidden = wasHidden;
+  elements.patternArea.style.minHeight = `${Math.ceil(patternHeight)}px`;
+}
+
+// A pressed button pressed again gives the same sentence, which a live region
+// would not repeat, so clear it and set it again a moment later.
+let announceToken = 0;
+function announce(message) {
+  const token = ++announceToken;
+  if (elements.announcer.textContent !== message) {
+    elements.announcer.textContent = message;
+    return;
+  }
+  elements.announcer.textContent = "";
+  setTimeout(() => {
+    if (token === announceToken) elements.announcer.textContent = message;
+  }, 100);
+}
+
+function choose(id, type) {
+  const wasComplete = allAnswered(state);
+  recordChoice(state, id, type);
+  render();
+  announce(announcementFor(state, id, wasComplete));
+}
+
+ITEMS.forEach(buildCard);
+render();
+reserveSpace();
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(reserveSpace).observe(elements.items);
+}
+</script>
+</body>
+</html>

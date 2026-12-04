@@ -1,0 +1,9 @@
+:root { --course-navy: #1f3864; }
+body { color: #243349; }
+h1, h2, h3 { color: var(--course-navy); }
+.navbar { background: var(--course-navy); }
+main { max-width: 1000px; }
+a:focus-visible { outline: 3px solid #b65c0c; outline-offset: 3px; }
+.course-items { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; }
+.course-item { border: 1px solid #d5dce7; border-radius: .5rem; padding: 1rem; }
+.course-item h2 { font-size: 1.1rem; margin: 0; }

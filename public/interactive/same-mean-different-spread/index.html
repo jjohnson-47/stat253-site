@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Same Mean, Different Spread</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1040px); margin: 0 auto; padding: 12px 18px 20px; }
+p { margin: 0 0 0.55rem; }
+h1 { margin: 0 0 0.3rem; color: #1f3864; font-size: 1.45rem; line-height: 1.2; }
+h2 { margin: 0 0 0.4rem; color: #1f3864; font-size: 1.08rem; line-height: 1.25; }
+button, input { font: inherit; }
+button {
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8597;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button.primary:not(:disabled) { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button.primary:hover:not(:disabled) { background: #2b4a80; }
+/* Pressed is a fill change plus an underline. No weight change, so pressing a
+   button can never make its row wrap. */
+button[aria-pressed="true"] {
+  color: #ffffff;
+  background: #1f3864;
+  border-color: #1f3864;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+button:disabled { color: #4b5563; background: #f1f3f4; border-color: #c7ccd3; cursor: not-allowed; }
+button[aria-pressed="true"]:disabled { color: #ffffff; background: #44546f; border-color: #44546f; }
+button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+fieldset { min-width: 0; margin: 0 0 0.5rem; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 0.2rem; color: #1f3864; font-weight: 700; }
+label { color: #1f3864; font-weight: 700; }
+[hidden] { display: none !important; }
+/* Space reservation: every child of .reserve sits in the same grid cell, so the
+   cell is as tall as its tallest child. The .ghost child holds the longest text
+   that can ever appear there, invisible and hidden from assistive technology,
+   so the page is already as tall at load as it will be after interaction. */
+.reserve { display: grid; }
+.reserve > * { grid-area: 1 / 1; min-width: 0; }
+.ghost { visibility: hidden; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.lead { margin-bottom: 0.7rem; color: #3f4854; }
+.card {
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  background: #ffffff;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.choices, .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.choices button { flex: 1 1 auto; }
+.lock-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px; }
+.note { flex: 1 1 180px; min-height: calc(2 * 1.45em); margin: 0; color: #4b5563; font-size: 0.9rem; }
+.note p { margin: 0; }
+.controls .note { margin-top: 0.5rem; }
+.slider { margin-bottom: 0.45rem; }
+.slider-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+.slider input[type="range"] { display: block; width: 100%; margin: 4px 0 0; accent-color: #1f3864; }
+.value-text { font-weight: 700; font-variant-numeric: tabular-nums; }
+.middle-line { margin-bottom: 0.5rem; }
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.4rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.chart text { fill: #202124; font-variant-numeric: tabular-nums; }
+.chart .axis-text { fill: #4b5563; font-size: 14px; }
+.chart .tick-text { font-size: 16px; font-weight: 700; }
+.chart .bar-text {
+  font-size: 15px;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.chart .bracket-text { font-size: 16px; font-weight: 700; }
+.chart .grid-line { stroke: #e3e7ee; stroke-width: 1; }
+.chart .axis-line { stroke: #6b7280; stroke-width: 1.5; }
+.chart .bar-a { fill: #1f3864; }
+.chart .bar-b { fill: #a14b00; }
+.chart .mean-line { stroke: #202124; stroke-width: 2; stroke-dasharray: 6 4; }
+.chart .bracket { fill: none; stroke: #202124; stroke-width: 2.5; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 0.4rem;
+}
+.stat { min-width: 0; padding: 0.3rem 0.45rem; background: #f4f6f9; border-left: 4px solid #1f3864; }
+.stat-b { border-left-color: #a14b00; }
+.stat-label { display: block; color: #4b5563; font-size: 0.78rem; }
+.stat-value { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
+.work {
+  min-height: calc(2 * 1.45em);
+  margin: 0;
+  color: #3f4854;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.legend { color: #3f4854; font-size: 0.9rem; }
+.results { position: relative; margin-bottom: 12px; }
+.feedback { font-variant-numeric: tabular-nums; }
+.feedback > div > p:last-child { margin-bottom: 0; }
+.reveal-grid { display: grid; gap: 8px; align-items: start; }
+.reveal { min-width: 0; background: #ffffff; border: 1px solid #d5dbe3; border-radius: 6px; }
+.reveal summary {
+  padding: 0.5rem 0.7rem;
+  color: #1f3864;
+  background: #f4f6f9;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reveal[open] summary { border-bottom: 1px solid #d5dbe3; border-radius: 6px 6px 0 0; }
+.reveal-body { padding: 0.5rem 0.7rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.reveal-body p { margin: 0; }
+.table-wrap { overflow-x: auto; margin: 0.4rem 0 0.6rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { margin-bottom: 0.3rem; color: #4b5563; text-align: left; }
+th, td { padding: 0.35rem 0.5rem; border: 1px solid #c7d0dd; text-align: left; white-space: nowrap; }
+thead th { color: #ffffff; background: #1f3864; }
+tbody tr:nth-child(even) { background: #f4f6f9; }
+.noscript-panel { margin-bottom: 12px; }
+
+@media (min-width: 700px) {
+  .reveal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .row { grid-template-columns: 1fr; }
+  .chart { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+/* SVG text scales with the chart. Where a chart renders well under 440px wide
+   (two narrow columns, or a phone), larger text keeps the numbers readable. */
+@media (min-width: 700px) and (max-width: 899px), (max-width: 519px) {
+  .chart .axis-text { font-size: 18px; }
+  .chart .tick-text, .chart .bar-text, .chart .bracket-text { font-size: 20px; }
+}
+@media (max-width: 420px) {
+  main { padding: 10px 12px 18px; }
+  .stat { padding: 0.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<!--
+Misconception targeted (quoted from the spec): "variance is a formula you apply, not information you read."
+How the interaction targets it: the student predicts first, then moves probability in B while its mean stays at exactly 3, and reads the change in spread straight off the bars, the one-standard-deviation bracket, and the numbers beside A, which never changes.
+No randomness: every number follows from the two sliders, so this widget has no random-number generator and no seed.
+-->
+<main>
+  <h1>Same mean, different spread</h1>
+  <p class="lead">A and B sit on the same values, x = 1 to 5, and B starts out identical to A. A stays fixed. Predict first, then move probability in B and read what changes.</p>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="card noscript-panel" aria-labelledby="noscript-title">
+      <h2 id="noscript-title">Same mean, different spread without JavaScript</h2>
+      <p>The sliders need JavaScript, so here are three fixed distributions on the values 1 to 5. Each one is balanced around 3, so each has mean E(X) = 3, yet their spreads differ.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Three distributions with the same mean</caption>
+          <thead><tr><th scope="col">Distribution</th><th scope="col">p(1)</th><th scope="col">p(2)</th><th scope="col">p(3)</th><th scope="col">p(4)</th><th scope="col">p(5)</th><th scope="col">Mean</th><th scope="col">Variance</th><th scope="col">SD</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A (fixed)</th><td>0.10</td><td>0.20</td><td>0.40</td><td>0.20</td><td>0.10</td><td>3</td><td>1.20</td><td>1.095</td></tr>
+            <tr><th scope="row">B spread toward 1 and 5</th><td>0.30</td><td>0.10</td><td>0.20</td><td>0.10</td><td>0.30</td><td>3</td><td>2.60</td><td>1.612</td></tr>
+            <tr><th scope="row">B piled toward 3</th><td>0.05</td><td>0.15</td><td>0.60</td><td>0.15</td><td>0.05</td><td>3</td><td>0.70</td><td>0.837</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The variance is the sum of (x &minus; 3)&sup2; p(x). For the spread-out B that is 4(0.30) + 1(0.10) + 0(0.20) + 1(0.10) + 4(0.30) = 2.60, so its standard deviation is the square root of 2.60, about 1.612. Moving probability toward 1 and 5 raised the spread and left the mean at 3. Piling it toward 3 lowered the spread. A mean alone does not describe a distribution: it says where the values balance, not how far they spread, which is why the mean and the standard deviation are reported together.</p>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <div class="row">
+      <section class="card" id="prediction-panel" aria-labelledby="prediction-title">
+        <h2 id="prediction-title">Predict first</h2>
+        <p>Suppose you move probability in B away from the middle, the same amount toward 1 as toward 5.</p>
+        <fieldset>
+          <legend>Warm-up: what happens to B's mean?</legend>
+          <div class="choices">
+            <button type="button" id="mean-up" data-group="mean" data-value="up" aria-pressed="false" aria-label="Goes up, for the mean">Goes up</button>
+            <button type="button" id="mean-same" data-group="mean" data-value="same" aria-pressed="false" aria-label="Stays the same, for the mean">Stays the same</button>
+            <button type="button" id="mean-down" data-group="mean" data-value="down" aria-pressed="false" aria-label="Goes down, for the mean">Goes down</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What happens to B's standard deviation?</legend>
+          <div class="choices">
+            <button type="button" id="sd-up" data-group="sd" data-value="up" aria-pressed="false" aria-label="Goes up, for the standard deviation">Goes up</button>
+            <button type="button" id="sd-same" data-group="sd" data-value="same" aria-pressed="false" aria-label="Stays the same, for the standard deviation">Stays the same</button>
+            <button type="button" id="sd-down" data-group="sd" data-value="down" aria-pressed="false" aria-label="Goes down, for the standard deviation">Goes down</button>
+          </div>
+        </fieldset>
+        <div class="lock-row">
+          <button type="button" class="primary" id="lock-button" aria-describedby="lock-note" disabled>Lock in my predictions</button>
+          <div class="note reserve">
+            <p id="lock-note">If these buttons do nothing, the tool did not load. Reload the page.</p>
+            <p class="ghost" aria-hidden="true">You predicted: mean stays the same, standard deviation stays the same.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card controls" id="controls-panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">Move probability in B</h2>
+        <div class="slider">
+          <div class="slider-head">
+            <label for="ends-range">Probability on 1 and on 5 (each)</label>
+            <span class="value-text" id="ends-value">0.10</span>
+          </div>
+          <input type="range" id="ends-range" min="0" max="0.5" step="0.01" value="0.10" aria-describedby="control-note" disabled>
+        </div>
+        <div class="slider">
+          <div class="slider-head">
+            <label for="near-range">Probability on 2 and on 4 (each)</label>
+            <span class="value-text" id="near-value">0.20</span>
+          </div>
+          <input type="range" id="near-range" min="0" max="0.5" step="0.01" value="0.20" aria-describedby="control-note" disabled>
+        </div>
+        <p class="middle-line">Probability left on 3: <span class="value-text" id="middle-value">0.40</span></p>
+        <div class="preset-row">
+          <button type="button" id="preset-ends" data-preset="ends" aria-describedby="control-note" disabled>Push to the ends</button>
+          <button type="button" id="preset-middle" data-preset="middle" aria-describedby="control-note" disabled>Pile in the middle</button>
+          <button type="button" id="preset-match" data-preset="matchA" aria-describedby="control-note" disabled>Match A</button>
+        </div>
+        <div class="note reserve">
+          <p id="control-note">These controls turn on after you lock in your predictions.</p>
+          <p class="ghost" aria-hidden="true">Nothing is left on 3. Lower the probability on 2 and 4 before you add more to 1 and 5.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="row charts">
+      <section class="card" aria-labelledby="a-heading">
+        <h2 id="a-heading">Distribution A (fixed)</h2>
+        <svg id="chart-a" class="chart" viewBox="0 0 440 250" role="img" aria-labelledby="chart-a-title chart-a-desc">
+          <title id="chart-a-title">Bar chart of distribution A</title>
+          <desc id="chart-a-desc">Distribution A (fixed): probabilities 0.10, 0.20, 0.40, 0.20, 0.10 on values 1 to 5. Symmetric, with the mean at 3. The ends, 1 and 5, hold 0.20 together; 2 and 4 hold 0.40; the middle value 3 holds 0.40. Standard deviation 1.095.</desc>
+          <g id="chart-a-plot"></g>
+        </svg>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Mean E(X)</span><span class="stat-value" id="a-mean">3</span></div>
+          <div class="stat"><span class="stat-label">Variance</span><span class="stat-value" id="a-variance">1.20</span></div>
+          <div class="stat"><span class="stat-label">Standard deviation</span><span class="stat-value" id="a-sd">1.095</span></div>
+        </div>
+        <p class="work">Variance = sum of (x &minus; 3)&sup2; p(x) = <span id="a-work">4(0.10) + 1(0.20) + 0(0.40) + 1(0.20) + 4(0.10) = 1.20</span></p>
+      </section>
+
+      <section class="card" aria-labelledby="b-heading">
+        <h2 id="b-heading">Distribution B (yours to move)</h2>
+        <svg id="chart-b" class="chart" viewBox="0 0 440 250" role="img" aria-labelledby="chart-b-title chart-b-desc">
+          <title id="chart-b-title">Bar chart of distribution B</title>
+          <desc id="chart-b-desc">Distribution B: probabilities 0.10, 0.20, 0.40, 0.20, 0.10 on values 1 to 5. Symmetric, with the mean at 3. The ends, 1 and 5, hold 0.20 together; 2 and 4 hold 0.40; the middle value 3 holds 0.40. Standard deviation 1.095, the same as A's.</desc>
+          <g id="chart-b-plot"></g>
+        </svg>
+        <div class="stats">
+          <div class="stat stat-b"><span class="stat-label">Mean E(X)</span><span class="stat-value" id="b-mean">3</span></div>
+          <div class="stat stat-b"><span class="stat-label">Variance</span><span class="stat-value" id="b-variance">1.20</span></div>
+          <div class="stat stat-b"><span class="stat-label">Standard deviation</span><span class="stat-value" id="b-sd">1.095</span></div>
+        </div>
+        <p class="work">Variance = sum of (x &minus; 3)&sup2; p(x) = <span id="b-work">4(0.10) + 1(0.20) + 0(0.40) + 1(0.20) + 4(0.10) = 1.20</span></p>
+      </section>
+    </div>
+    <p class="legend">Both charts use the same vertical scale, p(x) from 0 to 1. The dashed line marks each distribution's mean. The bracket spans one standard deviation (SD) on each side of the mean.</p>
+
+    <section class="card results" aria-labelledby="results-title">
+      <h2 id="results-title">Your predictions and what happened</h2>
+      <div class="feedback reserve" id="feedback">
+        <div>
+          <p id="feedback-mean">Results appear after you lock in your predictions and make your first move in B.</p>
+          <p id="feedback-sd"></p>
+        </div>
+        <div class="ghost" aria-hidden="true"><p>You predicted the mean would stay the same. It stayed at 3: B always gains or loses the same probability on each side of 3.</p><p>You predicted the standard deviation would stay the same. Your last move took it from 1.105 to 1.095, so it went down. B's variance (the average squared distance from 3) is 1.20, the same as A's, even though B's bars are not A's. That move pulled probability in toward 3, the opposite of the move in the question; try Push to the ends.</p></div>
+      </div>
+      <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="reveals-title">
+      <h2 id="reveals-title">Try these with B</h2>
+      <div class="reveal-grid">
+        <div class="reveal-cell reserve">
+          <details class="reveal" id="reveal-max">
+            <summary id="reveal-max-summary">Make B's standard deviation as large as possible. Where must the probability go, and how large is it?</summary>
+            <div class="reveal-body">
+              <p class="reveal-wait">Lock in your predictions first. The answer appears here after that.</p>
+              <p class="reveal-answer" hidden>All of it on the ends: 0.50 on 1 and 0.50 on 5. Every value is then 2 from the mean, so the variance is 4 and the standard deviation is 2, the most possible here.</p>
+            </div>
+          </details>
+          <details class="reveal ghost" open aria-hidden="true" inert>
+            <summary>Make B's standard deviation as large as possible. Where must the probability go, and how large is it?</summary>
+            <div class="reveal-body"><p>All of it on the ends: 0.50 on 1 and 0.50 on 5. Every value is then 2 from the mean, so the variance is 4 and the standard deviation is 2, the most possible here.</p></div>
+          </details>
+        </div>
+        <div class="reveal-cell reserve">
+          <details class="reveal" id="reveal-zero">
+            <summary id="reveal-zero-summary">Make B's standard deviation 0. What does B look like?</summary>
+            <div class="reveal-body">
+              <p class="reveal-wait">Lock in your predictions first. The answer appears here after that.</p>
+              <p class="reveal-answer" hidden>All of it on 3. B becomes one bar of height 1: X is always 3, no value lands away from the mean, and the variance and standard deviation are both 0.</p>
+            </div>
+          </details>
+          <details class="reveal ghost" open aria-hidden="true" inert>
+            <summary>Make B's standard deviation 0. What does B look like?</summary>
+            <div class="reveal-body"><p>All of it on 3. B becomes one bar of height 1: X is always 3, no value lands away from the mean, and the variance and standard deviation are both 0.</p></div>
+          </details>
+        </div>
+        <div class="reveal-cell reserve">
+          <details class="reveal" id="reveal-both">
+            <summary id="reveal-both-summary">Why report both?</summary>
+            <div class="reveal-body">
+              <p class="reveal-wait">Lock in your predictions first. The answer appears here after that.</p>
+              <p class="reveal-answer" hidden>A and B can share a mean and still differ in spread, so a mean alone does not describe a distribution: it says where the values balance, not how far they spread. The standard deviation says roughly how far a typical value lands from the mean.</p>
+            </div>
+          </details>
+          <details class="reveal ghost" open aria-hidden="true" inert>
+            <summary>Why report both?</summary>
+            <div class="reveal-body"><p>A and B can share a mean and still differ in spread, so a mean alone does not describe a distribution: it says where the values balance, not how far they spread. The standard deviation says roughly how far a typical value lands from the mean.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import {
+  A_HUNDREDTHS,
+  A_LABEL,
+  A_PAIR,
+  B_LABEL,
+  DIRECTIONS,
+  PRESETS,
+  assertState,
+  chartGeometry,
+  clampPair,
+  controlNote,
+  describeDistribution,
+  feedbackPlaceholder,
+  formatHundredths,
+  formatMean,
+  formatSd,
+  hundredthsFromPair,
+  lockButtonLabel,
+  lockNote,
+  moveAnnouncement,
+  predictionFeedback,
+  samePair,
+  summarize,
+  toHundredths,
+  varianceWork,
+} from "./core.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+// The live region speaks after a pause, so a run of keyboard steps is read once.
+const ANNOUNCE_AFTER_SLIDER_MS = 700;
+const ANNOUNCE_AFTER_BUTTON_MS = 150;
+const byId = (id) => document.getElementById(id);
+
+function chartElements(prefix, barClass) {
+  return {
+    barClass,
+    plot: byId(`chart-${prefix}-plot`),
+    desc: byId(`chart-${prefix}-desc`),
+    mean: byId(`${prefix}-mean`),
+    variance: byId(`${prefix}-variance`),
+    sd: byId(`${prefix}-sd`),
+    work: byId(`${prefix}-work`),
+  };
+}
+
+const elements = {
+  choiceButtons: [...document.querySelectorAll("button[data-group]")],
+  lockButton: byId("lock-button"),
+  lockNote: byId("lock-note"),
+  ranges: { ends: byId("ends-range"), near: byId("near-range") },
+  valueText: { ends: byId("ends-value"), near: byId("near-value") },
+  middleValue: byId("middle-value"),
+  presetButtons: [...document.querySelectorAll("button[data-preset]")],
+  controlNote: byId("control-note"),
+  chartA: chartElements("a", "bar-a"),
+  chartB: chartElements("b", "bar-b"),
+  feedbackMean: byId("feedback-mean"),
+  feedbackSd: byId("feedback-sd"),
+  announcer: byId("announcer"),
+  revealWaits: [...document.querySelectorAll(".reveal-wait")],
+  revealAnswers: [...document.querySelectorAll(".reveal-answer")],
+};
+
+const state = {
+  prediction: { mean: null, sd: null },
+  locked: false,
+  pair: { ...A_PAIR },
+  // The last committed move: B went from fromPair to committedPair.
+  fromPair: null,
+  committedPair: null,
+  clampedBy: null,
+};
+
+const summaryA = summarize(A_HUNDREDTHS);
+const pairSummary = (pair) => summarize(hundredthsFromPair(pair));
+let announceTimer = null;
+
+function setText(node, text) {
+  if (node.textContent !== text) node.textContent = text;
+}
+
+// Clear first, then speak after the delay: a repeated sentence (the same refusal
+// twice) is still announced the second time.
+function announce(text, delay) {
+  clearTimeout(announceTimer);
+  elements.announcer.textContent = "";
+  announceTimer = setTimeout(() => { elements.announcer.textContent = text; }, delay);
+}
+
+function svgNode(tag, attributes, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, String(value)));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function drawChart(chart, summary) {
+  const g = chartGeometry(summary);
+  const shapes = [];
+  const labels = [];
+  g.gridlines.forEach((line) => {
+    shapes.push(svgNode("line", { class: "grid-line", x1: g.left, x2: g.right, y1: line.y, y2: line.y }));
+    labels.push(svgNode("text", { class: "axis-text", x: g.left - 6, y: line.y + 5, "text-anchor": "end" }, line.label));
+  });
+  g.bars.forEach((bar) => {
+    shapes.push(svgNode("rect", { class: chart.barClass, x: bar.x, y: bar.y, width: bar.width, height: bar.height }));
+    labels.push(svgNode("text", { class: "bar-text", x: bar.center, y: bar.y - 6, "text-anchor": "middle" }, bar.label));
+    labels.push(svgNode("text", { class: "tick-text", x: bar.center, y: g.tickLabelY, "text-anchor": "middle" }, String(bar.value)));
+  });
+  shapes.push(svgNode("line", { class: "axis-line", x1: g.left, x2: g.right, y1: g.bottom, y2: g.bottom }));
+  if (g.meanLine.y2 > g.meanLine.y1) {
+    shapes.push(svgNode("line", { class: "mean-line", x1: g.meanLine.x, x2: g.meanLine.x, y1: g.meanLine.y1, y2: g.meanLine.y2 }));
+  }
+  const { x1, x2, y } = g.bracket;
+  shapes.push(svgNode("path", { class: "bracket", d: `M${x1} ${y - 7}V${y + 7}M${x1} ${y}H${x2}M${x2} ${y - 7}V${y + 7}` }));
+  labels.push(svgNode("text", { class: "bracket-text", x: g.meanX, y: g.labelY, "text-anchor": "middle" }, g.bracket.label));
+  chart.plot.replaceChildren(...shapes, ...labels);
+}
+
+function paintChart(chart, label, summary, reference) {
+  drawChart(chart, summary);
+  chart.desc.textContent = describeDistribution(label, summary, reference);
+  setText(chart.mean, formatMean(summary));
+  setText(chart.variance, formatHundredths(summary.varianceHundredths));
+  setText(chart.sd, formatSd(summary.sd));
+  setText(chart.work, varianceWork(summary));
+}
+
+function renderPrediction() {
+  const bothChosen = DIRECTIONS.includes(state.prediction.mean) && DIRECTIONS.includes(state.prediction.sd);
+  elements.choiceButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(state.prediction[button.dataset.group] === button.dataset.value));
+    button.disabled = state.locked;
+  });
+  elements.lockButton.disabled = state.locked || !bothChosen;
+  setText(elements.lockButton, lockButtonLabel(state.locked));
+  setText(elements.lockNote, lockNote(state.prediction, state.locked));
+  elements.revealWaits.forEach((node) => { node.hidden = state.locked; });
+  elements.revealAnswers.forEach((node) => { node.hidden = !state.locked; });
+}
+
+function renderControls(summaryB) {
+  const middle = formatHundredths(summaryB.hundredths[2]);
+  ["ends", "near"].forEach((key) => {
+    const text = formatHundredths(state.pair[key]);
+    const range = elements.ranges[key];
+    if (toHundredths(range.value) !== state.pair[key]) range.value = text;
+    range.disabled = !state.locked;
+    const where = key === "ends" ? "1 and on 5" : "2 and on 4";
+    range.setAttribute("aria-valuetext", `${text} on ${where}, ${middle} left on 3`);
+    setText(elements.valueText[key], text);
+  });
+  setText(elements.middleValue, middle);
+  elements.presetButtons.forEach((button) => { button.disabled = !state.locked; });
+  setText(elements.controlNote, controlNote(state.locked, state.clampedBy));
+}
+
+// The visible results describe the last committed move (a released slider, a
+// keyboard step, or a button), never a drag in progress. They are not a live
+// region; the announcer below speaks a short sentence for each committed move.
+function renderFeedback() {
+  if (!state.locked || !state.committedPair) {
+    setText(elements.feedbackMean, feedbackPlaceholder(state.locked));
+    setText(elements.feedbackSd, "");
+    return;
+  }
+  const feedback = predictionFeedback(
+    state.prediction,
+    summaryA,
+    pairSummary(state.fromPair),
+    pairSummary(state.committedPair),
+  );
+  setText(elements.feedbackMean, feedback.mean);
+  setText(elements.feedbackSd, feedback.sd);
+}
+
+function render() {
+  const summaryB = pairSummary(state.pair);
+  assertState({ a: summaryA, b: summaryB, pair: state.pair });
+  paintChart(elements.chartA, A_LABEL, summaryA, null);
+  paintChart(elements.chartB, B_LABEL, summaryB, summaryA);
+  renderPrediction();
+  renderControls(summaryB);
+  renderFeedback();
+}
+
+function commit(refusedBy, delay) {
+  const base = state.committedPair ?? A_PAIR;
+  const first = state.committedPair === null;
+  const moved = !samePair(base, state.pair);
+  if (moved) {
+    state.fromPair = { ...base };
+    state.committedPair = { ...state.pair };
+  }
+  render();
+  announce(
+    moveAnnouncement(state.prediction, summaryA, pairSummary(base), pairSummary(state.pair), { first: first && moved, refusedBy }),
+    delay,
+  );
+}
+
+function moveSlider(key, isCommit) {
+  if (!state.locked) return;
+  const requested = { ...state.pair, [key]: toHundredths(elements.ranges[key].value) };
+  const next = clampPair(requested, key);
+  const pair = { ends: next.ends, near: next.near };
+  if (next.clamped) state.clampedBy = key;
+  else if (!samePair(pair, state.pair)) state.clampedBy = null;
+  state.pair = pair;
+  if (isCommit) commit(state.clampedBy === key ? key : null, ANNOUNCE_AFTER_SLIDER_MS);
+  else render();
+}
+
+elements.choiceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (state.locked || !DIRECTIONS.includes(button.dataset.value)) return;
+    state.prediction[button.dataset.group] = button.dataset.value;
+    render();
+  });
+});
+
+elements.lockButton.addEventListener("click", () => {
+  if (state.locked || !state.prediction.mean || !state.prediction.sd) return;
+  state.locked = true;
+  render();
+  elements.ranges.ends.focus();
+  announce(feedbackPlaceholder(true), ANNOUNCE_AFTER_BUTTON_MS);
+});
+
+["ends", "near"].forEach((key) => {
+  elements.ranges[key].addEventListener("input", () => moveSlider(key, false));
+  elements.ranges[key].addEventListener("change", () => moveSlider(key, true));
+});
+
+elements.presetButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!state.locked) return;
+    state.pair = { ...PRESETS[button.dataset.preset] };
+    state.clampedBy = null;
+    commit(null, ANNOUNCE_AFTER_BUTTON_MS);
+  });
+});
+
+render();
+</script>
+</body>
+</html>

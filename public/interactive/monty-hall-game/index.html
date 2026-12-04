@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monty Hall Conditional Probability Lab</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1000px); margin: 0 auto; padding: 12px 18px 20px; }
+p { margin: 0 0 0.7rem; }
+h1 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid #4a3466;
+  color: #1f3864;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+h2 { margin: 0 0 0.45rem; color: #1f3864; font-size: 1.18rem; line-height: 1.25; }
+h3 { margin: 0 0 0.35rem; color: #2d6a4f; font-size: 1rem; }
+button, input { font: inherit; }
+button {
+  min-height: 42px;
+  padding: 0.55rem 0.8rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #9aa6b8;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button:disabled { cursor: default; opacity: 0.78; }
+button.primary, button[aria-pressed="true"].choice-button {
+  color: #ffffff;
+  background: #1f3864;
+  border-color: #1f3864;
+}
+button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #202124;
+}
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend, label { color: #1f3864; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.65rem; }
+caption { margin-bottom: 0.35rem; color: #5f6368; text-align: left; }
+th, td { padding: 0.42rem 0.55rem; border: 1px solid #c7d0dd; text-align: left; }
+th { color: #ffffff; background: #1f3864; }
+tbody tr:nth-child(even) { background: #f4f6f9; }
+[hidden] { display: none !important; }
+.lead { margin-bottom: 0.65rem; color: #3f4854; }
+.card {
+  margin: 0 0 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.callout { padding: 0.65rem 0.75rem; border-left: 5px solid #1f3864; background: #eef3f8; }
+.callout.warning { border-left-color: #a14b00; background: #fff4e8; }
+.callout.key { border-left-color: #2d6a4f; background: #edf8f1; }
+.callout p:last-child, .card p:last-child { margin-bottom: 0; }
+.tool-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 0.65rem;
+}
+.header-copy { flex: 1 1 auto; }
+.seed-form { display: flex; align-items: end; gap: 7px; flex: 0 0 auto; }
+.seed-field { display: grid; gap: 2px; }
+.seed-field label { font-size: 0.78rem; }
+.seed-field input {
+  width: 128px;
+  min-height: 40px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #9aa6b8;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.prediction-actions, .decision-actions, .batch-actions, .round-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.prediction-actions button { flex: 1 1 180px; }
+.configuration {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  align-items: start;
+}
+.radio-row { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 0.25rem; }
+.radio-option { display: inline-flex; align-items: flex-start; gap: 6px; color: #202124; font-weight: 400; }
+.radio-option input { width: 18px; height: 18px; margin: 2px 0 0; }
+.host-note { margin: 0.4rem 0 0; color: #5f6368; font-size: 0.9rem; }
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
+  gap: 10px;
+  align-items: start;
+}
+.board {
+  display: grid;
+  gap: 7px;
+  margin: 0.55rem 0 0.65rem;
+}
+.board.doors-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.board.doors-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.board.doors-100 { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+.door {
+  display: grid;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0.35rem;
+  place-content: center;
+  text-align: center;
+  border: 2px solid #526278;
+  background: #f4f6f9;
+}
+.doors-3 .door { min-height: 122px; }
+.doors-10 .door { min-height: 62px; padding: 0.25rem; }
+.doors-100 .door { min-height: 31px; padding: 1px; border-width: 1px; font-size: 0.74rem; }
+.door-number { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
+.door-state { display: block; color: #5f6368; font-size: 0.76rem; line-height: 1.15; }
+.doors-100 .door-state { font-size: 0.65rem; }
+.door.chosen { border: 3px solid #4a3466; background: #f5f2f9; }
+.door.goat { border-style: dashed; background: #edf8f1; }
+.door.car { border: 3px double #a14b00; background: #fff4e8; }
+.door.winner { border: 4px solid #2d6a4f; background: #dff3e6; }
+.door.loser { border: 4px solid #8b2d2d; background: #fbeaea; }
+.result-line { min-height: 1.6rem; margin: 0.45rem 0; font-weight: 700; }
+.result-line.win { color: #1f6a46; }
+.result-line.lose { color: #7d2525; }
+.compact-card { padding: 0.7rem 0.75rem; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 0.5rem;
+}
+.stat {
+  padding: 0.45rem;
+  background: #f4f6f9;
+  border-left: 4px solid #1f3864;
+}
+.stat-label { display: block; color: #5f6368; font-size: 0.72rem; }
+.stat-value { display: block; color: #1f3864; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rate-line, .void-line, .seed-line { color: #4b5563; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.batch-controls { margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid #dfe3e8; }
+.strategy-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 0.25rem 0 0.45rem; }
+.transcript-list { margin: 0.35rem 0 0; padding-left: 1.35rem; }
+.transcript-list li { margin: 0.22rem 0; }
+.transcript-current { margin: 0 0 0.45rem; }
+.transcript-details summary { color: #1f3864; cursor: pointer; font-weight: 700; }
+.learning-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.learning-panel-inline { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid #dfe3e8; }
+.equation-list { margin: 0.35rem 0 0; padding-left: 1.35rem; font-family: "Cambria Math", Cambria, Georgia, serif; }
+.equation-list li { margin: 0.25rem 0; font-variant-numeric: tabular-nums; }
+.prediction-recap { margin-top: 0.55rem; padding: 0.55rem 0.65rem; border-left: 5px solid #4a3466; background: #f5f2f9; }
+.proof { margin-top: 0.6rem; border: 1px solid #dfe3e8; border-radius: 5px; }
+.proof summary { padding: 0.6rem 0.7rem; color: #1f3864; background: #f4f6f9; cursor: pointer; font-weight: 700; }
+.proof-body { padding: 0.65rem; }
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.noscript-panel { margin-top: 0.7rem; }
+.numeric { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 700px) {
+  main { padding: 12px 12px 20px; }
+  .tool-header, .configuration, .game-layout, .learning-layout { grid-template-columns: 1fr; }
+  .tool-header { display: grid; align-items: start; }
+  .seed-form { justify-content: start; }
+  .board.doors-100 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .board.doors-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .doors-3 .door { min-height: 96px; }
+}
+@media (max-width: 420px) {
+  .board.doors-100 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .board.doors-3 { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="tool-header">
+    <div class="header-copy">
+      <h1>Monty Hall conditional probability lab</h1>
+      <p class="lead">Choose first. Let your own results decide what the host's information is worth.</p>
+    </div>
+    <form class="seed-form" id="seed-form">
+      <div class="seed-field">
+        <label for="seed-input">Reproducible seed</label>
+        <input id="seed-input" name="seed" type="number" min="0" max="4294967295" step="1" value="25335" inputmode="numeric">
+      </div>
+      <button type="submit">Restart with seed</button>
+    </form>
+  </header>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="card noscript-panel" aria-labelledby="noscript-title">
+      <h2 id="noscript-title">The Monty Hall puzzle without JavaScript</h2>
+      <p>You pick one door. A knowing host opens every other door except one, always showing goats. You may stay with your first door or switch to the one unopened alternative.</p>
+      <table>
+        <caption>Theoretical win probabilities</caption>
+        <thead><tr><th scope="col">Host</th><th scope="col">Strategy</th><th scope="col">Win probability</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" rowspan="2">Knowing host</th><td>Stay</td><td>1/3</td></tr>
+          <tr><td>Switch</td><td>2/3</td></tr>
+          <tr><th scope="row" rowspan="2">Clueless host, given that a goat was revealed</th><td>Stay</td><td>1/2</td></tr>
+          <tr><td>Switch</td><td>1/2</td></tr>
+        </tbody>
+      </table>
+      <p>The clueless host opens unpicked doors at random. If the car is exposed, the round is void because the conditional sample space includes only rounds where a goat appears.</p>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <section class="card" id="prediction-panel" aria-labelledby="prediction-title">
+      <h2 id="prediction-title">Before you play</h2>
+      <p>After the host opens a goat door, is it better to stay, to switch, or does it not matter?</p>
+      <div class="prediction-actions" id="prediction-actions">
+        <button type="button" class="choice-button" data-prediction="stay" aria-pressed="false">Stay</button>
+        <button type="button" class="choice-button" data-prediction="switch" aria-pressed="false">Switch</button>
+        <button type="button" class="choice-button" data-prediction="same" aria-pressed="false">Makes no difference</button>
+      </div>
+    </section>
+
+    <div id="game-app" hidden>
+      <section class="card compact-card configuration" aria-label="Game configuration">
+        <fieldset>
+          <legend>Host behavior</legend>
+          <div class="radio-row">
+            <label class="radio-option" for="host-knowing"><input id="host-knowing" type="radio" name="host" value="knowing" checked>Knowing host</label>
+            <label class="radio-option" for="host-clueless"><input id="host-clueless" type="radio" name="host" value="clueless">Clueless host</label>
+          </div>
+          <p class="host-note" id="host-note">The knowing host always opens goats and never opens your door or the car.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Number of doors</legend>
+          <div class="radio-row">
+            <label class="radio-option" for="doors-3"><input id="doors-3" type="radio" name="door-count" value="3" checked>3</label>
+            <label class="radio-option" for="doors-10"><input id="doors-10" type="radio" name="door-count" value="10">10</label>
+            <label class="radio-option" for="doors-100"><input id="doors-100" type="radio" name="door-count" value="100">100</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <div class="game-layout">
+        <section class="card" id="game-stage" aria-labelledby="round-title">
+          <h2 id="round-title">Choose one of three doors</h2>
+          <p id="round-instruction">The host acts immediately after your choice.</p>
+          <div class="board doors-3" id="board" aria-label="Game doors"></div>
+          <p class="result-line" id="result-line"></p>
+          <div class="decision-actions" id="decision-actions" hidden>
+            <button type="button" id="stay-button">Stay with your door</button>
+            <button type="button" class="primary" id="switch-button">Switch doors</button>
+          </div>
+          <div class="round-actions" id="round-actions" hidden>
+            <button type="button" class="primary" id="play-again-button">Play another round</button>
+            <button type="button" id="try-100-button" hidden>Try the 100-door version</button>
+          </div>
+        </section>
+
+        <aside>
+          <section class="card compact-card" aria-labelledby="tally-title">
+            <h2 id="tally-title">Your evidence</h2>
+            <div class="stats-grid">
+              <div class="stat"><span class="stat-label">Counted games</span><span class="stat-value" id="total-games">0</span></div>
+              <div class="stat"><span class="stat-label">Stay</span><span class="stat-value" id="stay-record">0 / 0</span></div>
+              <div class="stat"><span class="stat-label">Switch</span><span class="stat-value" id="switch-record">0 / 0</span></div>
+            </div>
+            <p class="rate-line">Stay rate: <strong id="stay-rate">— (no games yet)</strong></p>
+            <p class="rate-line">Switch rate: <strong id="switch-rate">— (no games yet)</strong></p>
+            <p class="void-line" id="void-line">Void host reveals: 0</p>
+            <p class="rate-line" id="variability-line">Run at least 10 classic three-door switch games before judging the rate.</p>
+
+            <div class="batch-controls">
+              <h3>Auto-play counted games</h3>
+              <div class="strategy-row">
+                <label class="radio-option" for="batch-stay"><input id="batch-stay" type="radio" name="batch-strategy" value="stay">Stay strategy</label>
+                <label class="radio-option" for="batch-switch"><input id="batch-switch" type="radio" name="batch-strategy" value="switch" checked>Switch strategy</label>
+              </div>
+              <div class="batch-actions">
+                <button type="button" data-batch="10" disabled>Auto-play 10</button>
+                <button type="button" data-batch="100" disabled>Auto-play 100</button>
+                <button type="button" data-batch="1000" disabled>Auto-play 1000</button>
+              </div>
+              <p class="host-note" id="batch-note">Play one counted game by hand to unlock auto-play.</p>
+            </div>
+          </section>
+
+          <section class="card compact-card" aria-labelledby="transcript-title" aria-live="polite" aria-atomic="false" aria-relevant="text">
+            <h2 id="transcript-title">Round narration</h2>
+            <p class="transcript-current" id="narration-current">Prediction required before play.</p>
+            <details class="transcript-details" id="transcript-details">
+              <summary>Open the full transcript</summary>
+              <ol class="transcript-list" id="transcript-list"></ol>
+            </details>
+          </section>
+        </aside>
+      </div>
+
+      <section class="learning-panel-inline" id="learning-panel" aria-labelledby="learning-title" hidden>
+        <div class="learning-layout">
+          <div>
+            <h2 id="learning-title">What the host changed</h2>
+            <div id="knowing-explanation">
+              <table>
+                <caption>Knowing-host theoretical probabilities</caption>
+                <thead><tr><th scope="col">Doors</th><th scope="col">Stay</th><th scope="col">Switch</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">3</th><td class="numeric">0.3333</td><td class="numeric">0.6667</td></tr>
+                  <tr><th scope="row">10</th><td class="numeric">0.1000</td><td class="numeric">0.9000</td></tr>
+                  <tr><th scope="row">100</th><td class="numeric">0.0100</td><td class="numeric">0.9900</td></tr>
+                </tbody>
+              </table>
+              <p>Your first pick keeps its original probability. The knowing host concentrates everything else on the one unopened alternative.</p>
+            </div>
+            <div id="clueless-explanation" hidden>
+              <p>The clueless host acts at random. The car-reveal rounds are excluded, so the surviving goat rounds form a conditional sample space.</p>
+              <ol class="equation-list" id="clueless-derivation">
+                <li>P(a goat is revealed) = 1/3 × 1 + 2/3 × 1/2 = 2/3</li>
+                <li>P(car at your door and goat) = 1/3</li>
+                <li>P(win | stay, goat shown) = (1/3) / (2/3) = 1/2</li>
+              </ol>
+            </div>
+          </div>
+          <div>
+            <h2>Your prediction and results</h2>
+            <p id="prediction-wait">Complete 10 counted games in this setup to compare your prediction with your data.</p>
+            <div class="prediction-recap" id="prediction-recap" hidden></div>
+            <details class="proof" id="proof" hidden>
+              <summary>Open the three-case proof</summary>
+              <div class="proof-body">
+                <table>
+                  <caption>The classic three-door knowing-host cases</caption>
+                  <thead><tr><th scope="col">Car is behind</th><th scope="col">After you pick door 1</th><th scope="col">Stay</th><th scope="col">Switch</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Door 1 (1/3)</th><td>Host opens 2 or 3</td><td><strong>Win</strong></td><td>Lose</td></tr>
+                    <tr><th scope="row">Door 2 (1/3)</th><td>Host must open 3</td><td>Lose</td><td><strong>Win</strong></td></tr>
+                    <tr><th scope="row">Door 3 (1/3)</th><td>Host must open 2</td><td>Lose</td><td><strong>Win</strong></td></tr>
+                  </tbody>
+                </table>
+                <table>
+                  <caption>Ordinary 95% ranges for classic switch trials</caption>
+                  <thead><tr><th scope="col">Switch trials</th><th scope="col">Ordinary range</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">10</th><td>37% to 96%</td></tr>
+                    <tr><th scope="row">30</th><td>50% to 84%</td></tr>
+                    <tr><th scope="row">100</th><td>57% to 76%</td></tr>
+                    <tr><th scope="row">500</th><td>63% to 71%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+import {
+  HOSTS,
+  STRATEGIES,
+  assertStats,
+  classicVariabilityMessage,
+  commitChoice,
+  createMulberry32,
+  createRound,
+  createStats,
+  formatRate,
+  normalizeSeed,
+  recordVoid,
+  runCountedGames,
+} from "./monty-core.js";
+
+const DEFAULT_SEED = 25335;
+const elements = {
+  seedForm: document.getElementById("seed-form"),
+  seedInput: document.getElementById("seed-input"),
+  predictionPanel: document.getElementById("prediction-panel"),
+  predictionActions: document.getElementById("prediction-actions"),
+  gameApp: document.getElementById("game-app"),
+  hostNote: document.getElementById("host-note"),
+  roundTitle: document.getElementById("round-title"),
+  roundInstruction: document.getElementById("round-instruction"),
+  board: document.getElementById("board"),
+  resultLine: document.getElementById("result-line"),
+  decisionActions: document.getElementById("decision-actions"),
+  stayButton: document.getElementById("stay-button"),
+  switchButton: document.getElementById("switch-button"),
+  roundActions: document.getElementById("round-actions"),
+  playAgainButton: document.getElementById("play-again-button"),
+  try100Button: document.getElementById("try-100-button"),
+  totalGames: document.getElementById("total-games"),
+  stayRecord: document.getElementById("stay-record"),
+  switchRecord: document.getElementById("switch-record"),
+  stayRate: document.getElementById("stay-rate"),
+  switchRate: document.getElementById("switch-rate"),
+  voidLine: document.getElementById("void-line"),
+  variabilityLine: document.getElementById("variability-line"),
+  batchButtons: [...document.querySelectorAll("[data-batch]")],
+  batchNote: document.getElementById("batch-note"),
+  narrationCurrent: document.getElementById("narration-current"),
+  transcriptDetails: document.getElementById("transcript-details"),
+  transcriptList: document.getElementById("transcript-list"),
+  learningPanel: document.getElementById("learning-panel"),
+  knowingExplanation: document.getElementById("knowing-explanation"),
+  cluelessExplanation: document.getElementById("clueless-explanation"),
+  cluelessDerivation: document.getElementById("clueless-derivation"),
+  predictionWait: document.getElementById("prediction-wait"),
+  predictionRecap: document.getElementById("prediction-recap"),
+  proof: document.getElementById("proof"),
+};
+
+const state = {
+  seed: DEFAULT_SEED,
+  random: createMulberry32(DEFAULT_SEED),
+  host: HOSTS.KNOWING,
+  doorCount: 3,
+  prediction: null,
+  currentRound: null,
+  outcome: null,
+  phase: "prediction",
+  buckets: new Map(),
+  manualCountedGames: 0,
+  manualStayChoices: 0,
+  transcript: [],
+};
+
+document.getElementById("game-stage").appendChild(elements.learningPanel);
+
+function configurationKey() {
+  return `${state.host}-${state.doorCount}`;
+}
+
+function currentStats() {
+  const key = configurationKey();
+  if (!state.buckets.has(key)) state.buckets.set(key, createStats());
+  return state.buckets.get(key);
+}
+
+function predictionLabel() {
+  return {
+    stay: "stay",
+    switch: "switch",
+    same: "makes no difference",
+  }[state.prediction];
+}
+
+function addNarration(message) {
+  state.transcript.push(message);
+  elements.narrationCurrent.textContent = message;
+  if (elements.transcriptDetails.open) renderTranscript();
+}
+
+function renderTranscript() {
+  elements.transcriptList.textContent = "";
+  state.transcript.forEach((message) => {
+    const item = document.createElement("li");
+    item.textContent = message;
+    elements.transcriptList.appendChild(item);
+  });
+}
+
+function formatDoors(doors) {
+  if (doors.length <= 4) return doors.map((door) => door + 1).join(", ");
+  return `${doors.length} doors`;
+}
+
+function renderDoor(button, index) {
+  const round = state.currentRound;
+  let stateText = "Closed";
+  let ariaText = `Door ${index + 1}, unopened`;
+  let pressed = false;
+  let disabled = state.phase !== "pick";
+  button.className = "door";
+
+  if (round) {
+    const isPicked = index === round.pickedDoor;
+    const isOpened = round.openedDoors.includes(index);
+    const isRemaining = index === round.remainingDoor;
+    const isCar = index === round.carDoor;
+    pressed = isPicked;
+    disabled = true;
+
+    if (isOpened && isCar) {
+      stateText = "Car";
+      ariaText = `Door ${index + 1}, opened by the host, car revealed`;
+      button.classList.add("car");
+    } else if (isOpened) {
+      stateText = state.doorCount === 100 ? "G" : "Goat";
+      ariaText = `Door ${index + 1}, opened by the host, goat revealed`;
+      button.classList.add("goat");
+    } else if (state.phase === "decide") {
+      stateText = isPicked ? "Your pick" : isRemaining ? "Other" : "Closed";
+      ariaText = isPicked
+        ? `Door ${index + 1}, your original choice, unopened`
+        : `Door ${index + 1}, the other unopened door`;
+      if (isPicked) button.classList.add("chosen");
+    } else if (state.phase === "done") {
+      const finalDoor = state.outcome.finalDoor;
+      if (index === finalDoor) {
+        stateText = state.outcome.won ? "Win: car" : "Lose: goat";
+        ariaText = `Door ${index + 1}, your final choice, ${state.outcome.won ? "winner with the car" : "loser with a goat"}`;
+        button.classList.add(state.outcome.won ? "winner" : "loser");
+      } else if (isCar) {
+        stateText = "Car";
+        ariaText = `Door ${index + 1}, car revealed`;
+        button.classList.add("car");
+      } else if (isPicked) {
+        stateText = "First pick";
+        button.classList.add("chosen");
+      } else if (isRemaining) {
+        stateText = "Other";
+      }
+    } else if (state.phase === "void") {
+      if (isPicked) {
+        stateText = "Your pick";
+        button.classList.add("chosen");
+      } else if (isRemaining) {
+        stateText = "Unopened";
+      }
+    }
+  }
+
+  button.disabled = disabled;
+  button.setAttribute("aria-disabled", String(disabled));
+  button.setAttribute("aria-pressed", String(pressed));
+  button.setAttribute("aria-label", ariaText);
+  button.innerHTML = `<span class="door-number">${index + 1}</span><span class="door-state">${stateText}</span>`;
+}
+
+function buildDoors() {
+  elements.board.textContent = "";
+  elements.board.className = `board doors-${state.doorCount}`;
+  elements.board.setAttribute("aria-label", `${state.doorCount} game doors`);
+  for (let index = 0; index < state.doorCount; index += 1) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "door";
+    button.dataset.door = String(index);
+    button.addEventListener("click", () => chooseDoor(index));
+    elements.board.appendChild(button);
+    renderDoor(button, index);
+  }
+}
+
+function renderDoors() {
+  elements.board.querySelectorAll("[data-door]").forEach((button) => {
+    renderDoor(button, Number(button.dataset.door));
+  });
+}
+
+function renderStats() {
+  const stats = currentStats();
+  assertStats(stats);
+  elements.totalGames.textContent = stats.totalGames.toLocaleString();
+  elements.stayRecord.textContent = `${stats.stayWins.toLocaleString()} / ${stats.stayGames.toLocaleString()}`;
+  elements.switchRecord.textContent = `${stats.switchWins.toLocaleString()} / ${stats.switchGames.toLocaleString()}`;
+  elements.stayRate.textContent = formatRate(stats.stayWins, stats.stayGames);
+  elements.switchRate.textContent = formatRate(stats.switchWins, stats.switchGames);
+  elements.voidLine.textContent = `Void host reveals: ${stats.voidGames.toLocaleString()}`;
+  elements.variabilityLine.textContent = state.host === HOSTS.KNOWING && state.doorCount === 3
+    ? classicVariabilityMessage(stats.switchGames)
+    : "The 37%–96%, 50%–84%, 57%–76%, and 63%–71% evidence ranges apply to classic three-door switching.";
+
+  const earnedComparison = stats.totalGames >= 10;
+  elements.predictionWait.hidden = earnedComparison;
+  elements.predictionRecap.hidden = !earnedComparison;
+  elements.proof.hidden = !earnedComparison;
+  if (earnedComparison) {
+    elements.predictionRecap.innerHTML = `<p>You predicted <strong>${predictionLabel()}</strong>.</p><p>Switching won ${stats.switchWins.toLocaleString()} of ${stats.switchGames.toLocaleString()} (${formatRate(stats.switchWins, stats.switchGames)}). Staying won ${stats.stayWins.toLocaleString()} of ${stats.stayGames.toLocaleString()} (${formatRate(stats.stayWins, stats.stayGames)}).</p>`;
+  }
+}
+
+function renderLearning() {
+  const hasPlayed = state.manualCountedGames > 0;
+  elements.learningPanel.hidden = !hasPlayed;
+  elements.knowingExplanation.hidden = state.host !== HOSTS.KNOWING;
+  elements.cluelessExplanation.hidden = state.host !== HOSTS.CLUELESS;
+
+  if (state.host === HOSTS.CLUELESS) {
+    const n = state.doorCount;
+    elements.cluelessDerivation.innerHTML = `
+      <li>P(a goat is revealed) = 1/${n} × 1 + ${n - 1}/${n} × 1/${n - 1} = 2/${n}</li>
+      <li>P(car at your door and goat) = 1/${n}</li>
+      <li>P(win | stay, goat shown) = (1/${n}) / (2/${n}) = 1/2</li>`;
+  }
+}
+
+function renderConfiguration() {
+  const hostLabel = state.host === HOSTS.KNOWING ? "knowing" : "clueless";
+  elements.hostNote.textContent = state.host === HOSTS.KNOWING
+    ? "The knowing host always opens goats and never opens your door or the car."
+    : "The clueless host opens unpicked doors at random and may expose the car.";
+  elements.roundTitle.textContent = `Choose one of ${state.doorCount} doors`;
+  elements.roundInstruction.textContent = `The ${hostLabel} host acts immediately after your choice.`;
+}
+
+function resetRound({ narrate = false } = {}) {
+  state.currentRound = null;
+  state.outcome = null;
+  state.phase = "pick";
+  elements.resultLine.textContent = "";
+  elements.resultLine.className = "result-line";
+  elements.decisionActions.hidden = true;
+  elements.roundActions.hidden = true;
+  elements.try100Button.hidden = true;
+  buildDoors();
+  if (narrate) addNarration(`New ${state.doorCount}-door round. Choose a door.`);
+}
+
+function chooseDoor(index) {
+  if (state.phase !== "pick") return;
+  const stats = currentStats();
+  const round = createRound({
+    host: state.host,
+    doorCount: state.doorCount,
+    random: state.random,
+    pickedDoor: index,
+  });
+  state.currentRound = round;
+
+  if (round.voidRound) {
+    recordVoid(stats);
+    state.phase = "void";
+    renderDoors();
+    elements.resultLine.textContent = "The host opened the car. That round does not count.";
+    elements.resultLine.className = "result-line lose";
+    elements.roundActions.hidden = false;
+    elements.try100Button.hidden = true;
+    addNarration(`You picked door ${index + 1}. The clueless host opened ${formatDoors(round.openedDoors)}, revealing the car. That round does not count. The puzzle conditions on rounds where a goat appears.`);
+    renderStats();
+    elements.playAgainButton.focus();
+    return;
+  }
+
+  state.phase = "decide";
+  renderDoors();
+  elements.decisionActions.hidden = false;
+  const openedDescription = state.doorCount === 3
+    ? `door ${round.openedDoors[0] + 1}`
+    : `${round.openedDoors.length} doors`;
+  addNarration(`You picked door ${index + 1}. The host opened ${openedDescription}, revealing ${round.openedDoors.length === 1 ? "a goat" : "only goats"}. Stay with door ${index + 1}, or switch to door ${round.remainingDoor + 1}?`);
+  elements.stayButton.focus();
+}
+
+function commitStrategy(strategy) {
+  if (state.phase !== "decide") return;
+  const outcome = commitChoice(currentStats(), state.currentRound, strategy);
+  state.outcome = { ...outcome, strategy };
+  state.phase = "done";
+  state.manualCountedGames += 1;
+  if (strategy === STRATEGIES.STAY) state.manualStayChoices += 1;
+
+  renderDoors();
+  elements.decisionActions.hidden = true;
+  elements.roundActions.hidden = false;
+  elements.try100Button.hidden = !(state.manualStayChoices >= 2 && state.doorCount !== 100);
+  elements.resultLine.textContent = outcome.won
+    ? `Win. Door ${outcome.finalDoor + 1} had the car.`
+    : `Loss. Door ${outcome.finalDoor + 1} had a goat.`;
+  elements.resultLine.className = `result-line ${outcome.won ? "win" : "lose"}`;
+  addNarration(`You chose to ${strategy}. ${outcome.won ? "You won the car" : "You found a goat"}. The counted-game tallies now include this ${strategy} choice.`);
+
+  elements.batchButtons.forEach((button) => { button.disabled = false; });
+  elements.batchNote.textContent = "Batches add counted games to the current host and door setup.";
+  renderStats();
+  renderLearning();
+  elements.playAgainButton.focus();
+}
+
+function changeConfiguration() {
+  state.host = document.querySelector('input[name="host"]:checked').value;
+  state.doorCount = Number(document.querySelector('input[name="door-count"]:checked').value);
+  renderConfiguration();
+  resetRound();
+  renderStats();
+  renderLearning();
+  addNarration(`Configuration changed to ${state.doorCount} doors with the ${state.host} host. Choose a door.`);
+}
+
+function runBatch(count) {
+  if (state.manualCountedGames === 0) return;
+  const strategy = document.querySelector('input[name="batch-strategy"]:checked').value;
+  const stats = currentStats();
+  const voidBefore = stats.voidGames;
+  const result = runCountedGames({
+    host: state.host,
+    doorCount: state.doorCount,
+    random: state.random,
+    stats,
+  }, strategy, count);
+  const voidAdded = stats.voidGames - voidBefore;
+  resetRound();
+  renderStats();
+  renderLearning();
+  addNarration(`Auto-play added ${count.toLocaleString()} counted ${strategy} games in ${result.attempts.toLocaleString()} host attempts. ${voidAdded.toLocaleString()} car-reveal rounds were void.`);
+}
+
+elements.predictionActions.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-prediction]");
+  if (!button) return;
+  state.prediction = button.dataset.prediction;
+  elements.predictionActions.querySelectorAll("[data-prediction]").forEach((choice) => {
+    choice.setAttribute("aria-pressed", String(choice === button));
+  });
+  elements.predictionPanel.hidden = true;
+  elements.gameApp.hidden = false;
+  state.phase = "pick";
+  renderConfiguration();
+  buildDoors();
+  renderStats();
+  addNarration(`Prediction saved: ${predictionLabel()}. Choose one of three doors.`);
+  elements.board.querySelector("button")?.focus();
+});
+
+document.querySelectorAll('input[name="host"], input[name="door-count"]').forEach((input) => {
+  input.addEventListener("change", changeConfiguration);
+});
+elements.stayButton.addEventListener("click", () => commitStrategy(STRATEGIES.STAY));
+elements.switchButton.addEventListener("click", () => commitStrategy(STRATEGIES.SWITCH));
+elements.playAgainButton.addEventListener("click", () => {
+  resetRound({ narrate: true });
+  elements.board.querySelector("button")?.focus();
+});
+elements.try100Button.addEventListener("click", () => {
+  document.getElementById("doors-100").checked = true;
+  changeConfiguration();
+  elements.board.querySelector("button")?.focus();
+});
+elements.batchButtons.forEach((button) => {
+  button.addEventListener("click", () => runBatch(Number(button.dataset.batch)));
+});
+elements.transcriptDetails.addEventListener("toggle", () => {
+  if (elements.transcriptDetails.open) renderTranscript();
+});
+
+elements.seedForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    state.seed = normalizeSeed(elements.seedInput.value);
+    state.random = createMulberry32(state.seed);
+    state.buckets.clear();
+    state.manualCountedGames = 0;
+    state.manualStayChoices = 0;
+    elements.batchButtons.forEach((button) => { button.disabled = true; });
+    elements.batchNote.textContent = "Play one counted game by hand to unlock auto-play.";
+    resetRound();
+    renderStats();
+    renderLearning();
+    addNarration(`All tallies restarted with seed ${state.seed}. Your prediction remains ${predictionLabel()}. Choose a door.`);
+  } catch (error) {
+    elements.seedInput.setCustomValidity(error.message);
+    elements.seedInput.reportValidity();
+  }
+});
+elements.seedInput.addEventListener("input", () => elements.seedInput.setCustomValidity(""));
+</script>
+</body>
+</html>

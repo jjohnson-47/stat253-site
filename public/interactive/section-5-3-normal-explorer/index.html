@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal Area Explorer</title>
+<style>
+:root {
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1080px); margin: 0 auto; padding: 12px 18px 20px; }
+p { margin: 0 0 0.5rem; }
+h1 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid #4a3466;
+  color: #1f3864;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+h2 { margin: 0 0 0.45rem; color: #1f3864; font-size: 1.12rem; line-height: 1.25; }
+h3 { margin: 0.55rem 0 0.25rem; color: #2d6a4f; font-size: 0.98rem; }
+button, input { font: inherit; }
+button {
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8798;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button:disabled, button[aria-disabled="true"] { cursor: not-allowed; color: #4b5563; background: #eceff3; border-color: #c4cad3; }
+button.primary { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button.primary:hover:not(:disabled) { background: #2b4a80; }
+button.primary:disabled, button.primary[aria-disabled="true"] { color: #4b5563; background: #e3e7ed; border-color: #c4cad3; }
+button[aria-pressed="true"] { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button[aria-pressed="true"]:hover { background: #2b4a80; }
+input[type="number"], input[type="text"] {
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8798;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] { width: 100%; min-width: 0; margin: 0; accent-color: #1f3864; }
+input[aria-invalid="true"] { border: 2px solid #9b1c1c; background: #fdf3f3; }
+button:focus-visible, input:focus-visible, summary:focus-visible, pre:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #202124;
+}
+label, .group-label { color: #1f3864; font-weight: 700; }
+.lead { color: #3f4854; }
+.card {
+  margin: 0 0 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+/* Two columns: the model and question on the left; the graph and the prediction on the right, so
+   the region is in view while the student predicts. The answer runs full width underneath. The
+   DOM order is also the one-column reading order, so nothing is reordered visually. */
+.layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 12px; align-items: start; }
+.layout > * { min-width: 0; }
+#answer-card { grid-column: 1 / -1; }
+.answer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; }
+.answer-grid > * { min-width: 0; }
+.answer-r { grid-column: 1 / -1; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.15rem 0 0.45rem; }
+.buttons.grid-2 { display: grid; grid-template-columns: 1fr 1fr; }
+.note { margin: 0 0 0.45rem; color: #4b5563; font-size: 0.9rem; }
+.context { min-height: var(--h-context); font-size: 0.9rem; line-height: 1.3; color: #3f4854; }
+/* A number field and its slider, on one row: label, box, slider. */
+.field { display: grid; grid-template-columns: 5.6rem 6.2rem minmax(0, 1fr); gap: 4px 8px; align-items: center; margin-bottom: 0.4rem; }
+.field input[type="number"] { width: 100%; }
+.field .msg { grid-column: 2 / 4; }
+.msg { min-height: var(--h-msg); margin: 0; color: #8a1c1c; font-size: 0.86rem; line-height: 1.3; }
+/* Both question panels occupy the same cell, so switching modes cannot change the height. */
+.stack { display: grid; }
+.stack > .panel { grid-area: 1 / 1; min-width: 0; }
+.panel[data-active="false"] { visibility: hidden; }
+.field[data-used="false"] { visibility: hidden; }
+.event { min-height: var(--h-event); margin: 0.2rem 0 0.35rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.endpoint-note { min-height: var(--h-note); font-size: 0.9rem; line-height: 1.3; color: #3f4854; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.guess-label { display: block; min-height: var(--h-guess-label); }
+.guess-row { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; margin-top: 0.25rem; }
+.guess-actions { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 0.4rem; }
+.guess-row input { width: 7rem; flex: 0 0 7rem; }
+.guess-unit { color: #3f4854; }
+.guess-msg { min-height: var(--h-guess-msg); margin: 0.35rem 0 0; color: #4b5563; font-size: 0.9rem; line-height: 1.3; }
+.guess-msg[data-error="true"] { color: #8a1c1c; }
+.chart { display: block; width: 100%; max-width: 100%; height: 236px; }
+.chart text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  fill: #202124;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.caption { min-height: var(--h-caption); margin: 0.35rem 0 0.2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.status { min-height: var(--h-status); margin-bottom: 0.3rem; color: #3f4854; }
+/* Laid out but not painted before the reveal, so revealing cannot grow the page. */
+#answer-body[data-shown="false"] { visibility: hidden; }
+.main-answer { min-height: var(--h-main); margin: 0 0 0.2rem; color: #1f3864; font-size: 1.2rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.answer-label { min-height: var(--h-label); font-size: 0.92rem; line-height: 1.3; color: #3f4854; overflow-wrap: anywhere; }
+.work-group { min-height: var(--h-work); }
+.work { margin: 0 0 0.2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.table-group { min-height: var(--h-table); }
+.table-line { margin: 0 0 0.25rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.table-note { margin: 0 0 0.25rem; font-size: 0.9rem; line-height: 1.3; color: #3f4854; }
+pre {
+  margin: 0 0 0.45rem;
+  padding: 0.45rem 0.6rem;
+  overflow-x: auto;
+  background: #f6f8fa;
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  white-space: pre;
+}
+.feedback { min-height: var(--h-feedback); margin: 0 0 0.3rem; padding: 0.4rem 0.6rem; border-left: 5px solid #4a3466; background: #f5f2f9; font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.noscript-panel ul { margin: 0 0 0.5rem; padding-left: 1.3rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+[hidden] { display: none !important; }
+
+/* Mid tier: two narrow columns. */
+@media (max-width: 999px) {
+  .field { grid-template-columns: 5.2rem minmax(0, 1fr); }
+  .field input[type="range"] { grid-column: 1 / 3; }
+  .field .msg { grid-column: 1 / 3; }
+}
+/* One column below 720px, in DOM order: model, question, graph, prediction, answer. */
+@media (max-width: 719px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .answer-grid { grid-template-columns: 1fr; }
+  .field { grid-template-columns: 5.6rem 6.2rem minmax(0, 1fr); }
+  .field input[type="range"] { grid-column: auto; }
+  .field .msg { grid-column: 2 / 4; }
+}
+@media (max-width: 600px) {
+  main { padding: 10px 12px 18px; }
+  .field { grid-template-columns: 5.2rem minmax(0, 1fr); }
+  .field input[type="range"] { grid-column: 1 / 3; }
+  .field .msg { grid-column: 1 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* reserve-heights: generated from a calibration run that drove every state at every tier
+   width with the reservations removed; each value is the tallest content seen, plus 1px. */
+:root { --h-context: 39px; --h-event: 25px; --h-note: 76px; --h-guess-label: 48px; --h-guess-msg: 20px; --h-caption: 48px; --h-status: 25px; --h-main: 27px; --h-label: 40px; --h-work: 104px; --h-table: 190px; --h-feedback: 107px; --h-msg: 19px; }
+@media (max-width: 999px) { :root { --h-context: 39px; --h-event: 48px; --h-note: 95px; --h-guess-label: 48px; --h-guess-msg: 39px; --h-caption: 71px; --h-status: 25px; --h-main: 53px; --h-label: 59px; --h-work: 150px; --h-table: 260px; --h-feedback: 130px; --h-msg: 19px; } }
+@media (min-width: 720px) and (max-width: 760px) { :root { --h-context: 39px; --h-event: 48px; --h-note: 95px; --h-guess-label: 48px; --h-guess-msg: 39px; --h-caption: 71px; --h-status: 25px; --h-main: 53px; --h-label: 59px; --h-work: 150px; --h-table: 260px; --h-feedback: 153px; --h-msg: 19px; } }
+@media (max-width: 719px) { :root { --h-context: 20px; --h-event: 25px; --h-note: 58px; --h-guess-label: 48px; --h-guess-msg: 20px; --h-caption: 48px; --h-status: 48px; --h-main: 27px; --h-label: 40px; --h-work: 81px; --h-table: 171px; --h-feedback: 107px; --h-msg: 19px; } }
+@media (max-width: 600px) { :root { --h-context: 39px; --h-event: 48px; --h-note: 76px; --h-guess-label: 48px; --h-guess-msg: 39px; --h-caption: 71px; --h-status: 48px; --h-main: 53px; --h-label: 59px; --h-work: 150px; --h-table: 236px; --h-feedback: 130px; --h-msg: 19px; } }
+@media (max-width: 400px) { :root { --h-context: 39px; --h-event: 48px; --h-note: 95px; --h-guess-label: 71px; --h-guess-msg: 39px; --h-caption: 94px; --h-status: 71px; --h-main: 53px; --h-label: 59px; --h-work: 150px; --h-table: 283px; --h-feedback: 177px; --h-msg: 19px; } }
+@media (max-width: 340px) { :root { --h-context: 39px; --h-event: 48px; --h-note: 95px; --h-guess-label: 71px; --h-guess-msg: 39px; --h-caption: 94px; --h-status: 71px; --h-main: 53px; --h-label: 59px; --h-work: 197px; --h-table: 306px; --h-feedback: 177px; --h-msg: 19px; } }
+/* end reserve-heights */
+</style>
+</head>
+<body>
+<!--
+  Misconceptions targeted (from worksheet/BRIEF_stat253_normal_tools.md, Tool 1):
+  1. "A z-score is a probability": two modes, every result labelled as a probability or a
+     measurement, and the value mode shows z0 first, then x0 = mu + z0 sigma.
+  2. "Every normal needs its own table": one curve on two linked axes; mu and sigma relabel x.
+  3. Table-reading errors: the answer assembled from printed-table entries, both conventions.
+  4. Predict first: nothing is shaded or numbered until the student guesses or skips.
+  5. Endpoint worry: P(x <= a) = P(x < a) for a continuous x, with the student's numbers.
+  6. Bridge to R: the base-R line that reproduces the answer, in the Week 6 R guide's style.
+  No randomness: there is no seed.
+-->
+<main>
+  <h1>Normal Area Explorer</h1>
+  <p class="lead">One normal curve, read on two axes: x on top and z underneath. Ask for an area or for a value, predict the answer, then reveal it with its z-scores, table entries, and R line.</p>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="card noscript-panel" aria-labelledby="noscript-title">
+      <h2 id="noscript-title">The normal curve without JavaScript</h2>
+      <p>This tool needs JavaScript to draw and compute. Here are the formulas it uses and the Week 6 example worked in full.</p>
+      <ul>
+        <li>Standardize a measurement: z = (x &minus; &mu;)/&sigma;. A z-score counts standard deviations. It is not a probability.</li>
+        <li>Work backward from a probability: find z first, then x = &mu; + z&sigma;. That answer is a measurement, not a probability.</li>
+        <li>For a continuous x, P(x &le; a) = P(x &lt; a), because a single value has no area.</li>
+      </ul>
+      <p><strong>Area.</strong> With &mu; = 50 and &sigma; = 8, P(42 &lt; x &lt; 62): z = (42 &minus; 50)/8 = &minus;1.00 and z = (62 &minus; 50)/8 = 1.50. From a table of area to the left of z, 0.9332 &minus; 0.1587 = 0.7745. From a table of area between 0 and z, 0.3413 + 0.4332 = 0.7745. In R: <code>pnorm(62, mean = 50, sd = 8) - pnorm(42, mean = 50, sd = 8)</code>.</p>
+      <p><strong>Value.</strong> The 90th percentile has 0.90 of the area to its left, so z = 1.2816 and x = 50 + 1.2816(8) &asymp; 60.25. In R: <code>qnorm(0.90, mean = 50, sd = 8)</code>.</p>
+      <p><strong>The Empirical Rule.</strong> The book rounds the areas within 1, 2 and 3 standard deviations of the mean to 68%, 95% and 100%. The exact areas are 68.27%, 95.45% and 99.73%.</p>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <div class="layout">
+      <div>
+        <section class="card" id="model-card" aria-labelledby="model-title">
+          <h2 id="model-title">The normal model</h2>
+          <div class="buttons" role="group" aria-label="Load an example">
+            <button type="button" data-preset="week6" aria-pressed="true">Week 6 page example</button>
+            <button type="button" data-preset="sat" aria-pressed="false">SAT-style scores</button>
+            <button type="button" data-preset="standard" aria-pressed="false">Standard normal</button>
+          </div>
+          <p class="context" id="context"></p>
+          <div class="field">
+            <label for="mu">Mean μ</label>
+            <input id="mu" type="number" step="any" aria-describedby="mu-msg">
+            <input id="mu-range" type="range" aria-label="Mean μ">
+            <p class="msg" id="mu-msg"></p>
+          </div>
+          <div class="field">
+            <label for="sigma">Std. dev. σ<span class="sr-only">, the standard deviation</span></label>
+            <input id="sigma" type="number" step="any" inputmode="decimal" min="0" aria-describedby="sigma-msg">
+            <input id="sigma-range" type="range" aria-label="Standard deviation σ">
+            <p class="msg" id="sigma-msg"></p>
+          </div>
+        </section>
+
+        <section class="card" id="question-card" aria-labelledby="question-title">
+          <h2 id="question-title">The question</h2>
+          <div class="buttons" role="group" aria-label="What to find">
+            <button type="button" data-mode="area" aria-pressed="true">Find an area</button>
+            <button type="button" data-mode="value" aria-pressed="false">Find a value</button>
+          </div>
+          <div class="stack">
+            <div class="panel" id="area-panel" data-active="true">
+              <p class="group-label" id="region-label">Which region?</p>
+              <div class="buttons grid-2" role="group" aria-labelledby="region-label">
+                <button type="button" data-region="left" aria-pressed="false">Left of a</button>
+                <button type="button" data-region="right" aria-pressed="false">Right of b</button>
+                <button type="button" data-region="between" aria-pressed="true">Between a and b</button>
+                <button type="button" data-region="outside" aria-pressed="false">Outside a and b</button>
+              </div>
+              <div class="field" id="a-field">
+                <label for="a">Bound a</label>
+                <input id="a" type="number" step="any" aria-describedby="a-msg">
+                <input id="a-range" type="range" aria-label="Bound a">
+                <p class="msg" id="a-msg"></p>
+              </div>
+              <div class="field" id="b-field">
+                <label for="b">Bound b</label>
+                <input id="b" type="number" step="any" aria-describedby="b-msg">
+                <input id="b-range" type="range" aria-label="Bound b">
+                <p class="msg" id="b-msg"></p>
+              </div>
+              <div class="buttons" role="group" aria-label="Write the endpoints with">
+                <button type="button" data-endpoint="strict" aria-pressed="true" aria-label="Use less than and greater than">Use &lt; and &gt;</button>
+                <button type="button" data-endpoint="inclusive" aria-pressed="false" aria-label="Use less than or equal to, and greater than or equal to">Use &le; and &ge;</button>
+              </div>
+              <p class="event" id="area-event"></p>
+              <p class="endpoint-note" id="endpoint-note"></p>
+            </div>
+            <div class="panel" id="value-panel" data-active="false">
+              <p class="group-label" id="tail-label">Which area do you know?</p>
+              <div class="buttons grid-2" role="group" aria-labelledby="tail-label">
+                <button type="button" data-tail="left" aria-pressed="true">Area to the left of x₀</button>
+                <button type="button" data-tail="right" aria-pressed="false">Area to the right of x₀</button>
+              </div>
+              <div class="field">
+                <label for="p">Known area</label>
+                <input id="p" type="number" step="any" inputmode="decimal" min="0" max="1" aria-describedby="p-msg">
+                <input id="p-range" type="range" min="0.001" max="0.999" step="0.001" aria-label="Known area">
+                <p class="msg" id="p-msg"></p>
+              </div>
+              <p class="event" id="value-event"></p>
+              <p class="endpoint-note">The answer x₀ is a measurement in the units of x. The area you type is a probability.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div>
+        <section class="card" id="graph-card" aria-labelledby="graph-title">
+          <h2 id="graph-title">The curve on two axes</h2>
+          <svg id="chart" class="chart" viewBox="0 0 600 236" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Normal curve with an x axis and a z axis.</title>
+            <desc id="chart-desc">The normal curve, drawn from z = −4 to 4.</desc>
+            <defs>
+              <pattern id="dots" patternUnits="userSpaceOnUse" width="8" height="8">
+                <circle cx="4" cy="4" r="1.3" fill="#4a3466"></circle>
+              </pattern>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#1f3864" stroke-width="1.6"></line>
+              </pattern>
+            </defs>
+            <g id="chart-layer"></g>
+          </svg>
+          <p class="caption" id="caption"></p>
+          <p class="note">Change μ or σ: the curve stays put and the x labels move. The z axis never changes, which is why one table serves every normal curve.</p>
+        </section>
+
+        <section class="card" id="predict-card" aria-labelledby="predict-title">
+          <h2 id="predict-title">Predict first</h2>
+          <div class="buttons" role="group" aria-label="Empirical Rule challenges: the area within 1, 2 or 3 standard deviations of the mean">
+            <button type="button" data-challenge="1">Within 1σ</button>
+            <button type="button" data-challenge="2">Within 2σ</button>
+            <button type="button" data-challenge="3">Within 3σ</button>
+          </div>
+          <form id="guess-form" novalidate>
+            <label class="guess-label" for="guess" id="guess-label"></label>
+            <div class="guess-row">
+              <input id="guess" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="guess-msg">
+              <span class="guess-unit" id="guess-unit">%</span>
+            </div>
+            <div class="guess-actions">
+              <button type="submit" class="primary" id="reveal">Reveal</button>
+              <button type="button" id="skip">Skip and reveal</button>
+              <button type="button" id="again" hidden>New prediction</button>
+            </div>
+            <p class="guess-msg" id="guess-msg"></p>
+          </form>
+        </section>
+
+      </div>
+      <section class="card" id="answer-card" aria-labelledby="answer-title">
+        <h2 id="answer-title">The answer</h2>
+        <p class="status" id="status"></p>
+        <div id="answer-body" data-shown="false" class="answer-grid">
+          <div>
+          <p class="main-answer" id="answer-main"></p>
+          <p class="answer-label" id="answer-label"></p>
+          <p class="feedback" id="feedback"></p>
+          <h3>Standardize</h3>
+          <div class="work-group">
+            <p class="work" id="work-1"></p>
+            <p class="work" id="work-2"></p>
+            <p class="work" id="work-3"></p>
+          </div>
+          </div>
+          <div>
+          <h3>Using the table</h3>
+          <div class="table-group">
+            <p class="table-line" id="table-left"></p>
+            <p class="table-line" id="table-zero"></p>
+            <p class="table-note" id="table-note"></p>
+          </div>
+          </div>
+          <div class="answer-r">
+          <h3 id="r-title">Same answer in R</h3>
+          <pre tabindex="0" role="region" aria-labelledby="r-title"><code id="r-code"></code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="sr-only" id="announcer" aria-live="polite"></p>
+  </div>
+</main>
+
+<script type="module">
+import {
+  PRESETS,
+  activeChallenge,
+  answerLines,
+  assertArea,
+  assertValue,
+  chartDescription,
+  chartModel,
+  contextLine,
+  describe,
+  endpointNote,
+  eventText,
+  guessFeedback,
+  parsePercentGuess,
+  parseValueGuess,
+  questionKey,
+  rCode,
+  solveArea,
+  solveValue,
+  spoken,
+  staleFeedback,
+  tableArea,
+  tableValue,
+  validateQuestion,
+  valueQuestionText,
+  workLines,
+} from "./core.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const byId = (id) => document.getElementById(id);
+const el = {
+  presets: [...document.querySelectorAll("[data-preset]")],
+  modes: [...document.querySelectorAll("[data-mode]")],
+  regions: [...document.querySelectorAll("[data-region]")],
+  endpoints: [...document.querySelectorAll("[data-endpoint]")],
+  tails: [...document.querySelectorAll("[data-tail]")],
+  challenges: [...document.querySelectorAll("[data-challenge]")],
+  context: byId("context"),
+  areaPanel: byId("area-panel"),
+  valuePanel: byId("value-panel"),
+  aField: byId("a-field"),
+  bField: byId("b-field"),
+  areaEvent: byId("area-event"),
+  valueEvent: byId("value-event"),
+  endpointNote: byId("endpoint-note"),
+  guessForm: byId("guess-form"),
+  guessLabel: byId("guess-label"),
+  guess: byId("guess"),
+  guessUnit: byId("guess-unit"),
+  reveal: byId("reveal"),
+  skip: byId("skip"),
+  again: byId("again"),
+  guessMsg: byId("guess-msg"),
+  chart: byId("chart"),
+  chartDesc: byId("chart-desc"),
+  chartLayer: byId("chart-layer"),
+  caption: byId("caption"),
+  status: byId("status"),
+  answerBody: byId("answer-body"),
+  answerMain: byId("answer-main"),
+  answerLabel: byId("answer-label"),
+  work: [byId("work-1"), byId("work-2"), byId("work-3")],
+  tableLeft: byId("table-left"),
+  tableZero: byId("table-zero"),
+  tableNote: byId("table-note"),
+  rCode: byId("r-code"),
+  feedback: byId("feedback"),
+  announcer: byId("announcer"),
+};
+
+// Each typed field and its slider.
+const FIELDS = ["mu", "sigma", "a", "b", "p"].map((name) => ({
+  name,
+  box: byId(name),
+  range: byId(`${name}-range`),
+  msg: byId(`${name}-msg`),
+}));
+const field = (name) => FIELDS.find((f) => f.name === name);
+
+const FIELD_NAMES = { mu: "Mean μ", sigma: "Standard deviation σ", a: "Bound a", b: "Bound b", p: "Known area" };
+
+const state = {
+  preset: PRESETS.week6,
+  custom: false,
+  mode: "area",
+  region: "between",
+  endpoint: "strict",
+  tail: "left",
+  raw: {},
+  phase: "predict",
+  guess: null,
+  guessKey: "",
+  guessEvent: "",
+  challenge: null,
+  // The last complete question for each mode, so a blank field in one mode never paints the other.
+  lastValid: { area: null, value: null },
+  chartWidth: 0,
+  announceTimer: 0,
+};
+
+function say(text, immediate = false) {
+  clearTimeout(state.announceTimer);
+  const speak = () => {
+    el.announcer.textContent = "";
+    requestAnimationFrame(() => { el.announcer.textContent = spoken(text); });
+  };
+  if (immediate) speak();
+  else state.announceTimer = setTimeout(speak, 800);
+}
+
+const pressed = (buttons, attr, value) => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === String(value))));
+
+// Slider bounds follow the example's scale; a typed value outside them widens the slider.
+function setRanges() {
+  const [muMin, muMax, muStep] = state.preset.muRange;
+  const [sdMin, sdMax, sdStep] = state.preset.sigmaRange;
+  Object.assign(field("mu").range, { min: muMin, max: muMax, step: muStep });
+  Object.assign(field("sigma").range, { min: sdMin, max: sdMax, step: sdStep });
+  Object.assign(field("p").range, { min: 0.001, max: 0.999, step: 0.001 });
+  const q = currentModel() || state.lastValid[state.mode] || state.lastValid.area || state.lastValid.value;
+  if (q) {
+    const lo = q.mu - 4.5 * q.sigma;
+    const hi = q.mu + 4.5 * q.sigma;
+    const step = Math.min(muStep, sdStep);
+    ["a", "b"].forEach((name) => Object.assign(field(name).range, { min: lo, max: hi, step }));
+  }
+}
+
+function syncRange(f) {
+  const value = Number(f.box.value);
+  if (f.box.value.trim() === "" || !Number.isFinite(value)) return;
+  if (value < Number(f.range.min)) f.range.min = value;
+  if (value > Number(f.range.max)) f.range.max = value;
+  f.range.value = value;
+}
+
+function currentRaw() {
+  const raw = { mode: state.mode, region: state.region };
+  FIELDS.forEach((f) => { raw[f.name] = f.box.value; });
+  return raw;
+}
+
+function question(values) {
+  return state.mode === "area"
+    ? { mode: "area", mu: values.mu, sigma: values.sigma, region: state.region, a: values.a, b: values.b }
+    : { mode: "value", mu: values.mu, sigma: values.sigma, tail: state.tail, p: values.p };
+}
+
+function solve(q) {
+  if (q.mode === "area") {
+    const s = solveArea(q);
+    assertArea(s);
+    return s;
+  }
+  const s = solveValue(q);
+  assertValue(s);
+  return s;
+}
+
+/** The mu and sigma in the boxes, if the page would accept them; otherwise null. */
+function currentModel() {
+  const check = validateQuestion({ mode: "value", tail: "left", mu: field("mu").box.value, sigma: field("sigma").box.value, p: "0.5" });
+  return check.valid ? { mu: check.values.mu, sigma: check.values.sigma } : null;
+}
+
+/** Slider bounds for the current numbers, then every slider moved to its box. */
+function syncAllRanges() {
+  setRanges();
+  FIELDS.forEach(syncRange);
+}
+
+// ------------------------------------------------------------------ drawing
+
+function drawSvg(name, attributes, text) {
+  const node = document.createElementNS(SVG_NS, name);
+  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+  if (text !== undefined) node.textContent = text;
+  el.chartLayer.appendChild(node);
+  return node;
+}
+
+const r1 = (v) => Math.round(v * 10) / 10;
+const pathOf = (points, close) => points.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join(" ") + (close ? " Z" : "");
+
+function drawChart(s, revealed) {
+  state.chartWidth = Math.round(el.chart.getBoundingClientRect().width) || 600;
+  const m = chartModel(s, revealed, state.chartWidth);
+  el.chart.setAttribute("viewBox", `0 0 ${m.width} ${m.height}`);
+  el.chartLayer.textContent = "";
+  m.regions.forEach((points) => {
+    if (revealed) {
+      drawSvg("path", { d: pathOf(points, true), fill: "#c5d3e8", stroke: "none" });
+      drawSvg("path", { d: pathOf(points, true), fill: "url(#hatch)", stroke: "#1f3864", "stroke-width": 1.2 });
+    } else {
+      // Before the reveal the region is a pale tint with dots: visible, and unlike the revealed hatch.
+      drawSvg("path", { d: pathOf(points, true), fill: "#f1ebf7", stroke: "none" });
+      drawSvg("path", { d: pathOf(points, true), fill: "url(#dots)", stroke: "#4a3466", "stroke-width": 1.5, "stroke-dasharray": "5 3" });
+    }
+  });
+  drawSvg("path", { d: pathOf(m.curve, false), fill: "none", stroke: "#1f3864", "stroke-width": 2.5 });
+  // Two linked axes: x, then z underneath, with the same tick positions.
+  const xAxisY = 180;
+  const zAxisY = 207;
+  [xAxisY, zAxisY].forEach((y) => drawSvg("line", { x1: m.plotLeft, x2: m.plotRight, y1: y, y2: y, stroke: "#4b5563", "stroke-width": 1.5 }));
+  m.ticks.forEach((t) => {
+    drawSvg("line", { x1: r1(t.x), x2: r1(t.x), y1: xAxisY, y2: xAxisY + 5, stroke: "#4b5563", "stroke-width": 1.2 });
+    drawSvg("line", { x1: r1(t.x), x2: r1(t.x), y1: zAxisY, y2: zAxisY + 5, stroke: "#4b5563", "stroke-width": 1.2 });
+    drawSvg("line", { x1: r1(t.x), x2: r1(t.x), y1: xAxisY + 6, y2: zAxisY - 1, stroke: "#c7d0dd", "stroke-width": 1, "stroke-dasharray": "2 3" });
+  });
+  m.bounds.forEach((b) => {
+    drawSvg("line", { x1: r1(b.x), x2: r1(b.x), y1: b.top, y2: xAxisY, stroke: "#8a3b00", "stroke-width": 2, "stroke-dasharray": b.off ? "3 3" : "none" });
+  });
+  if (m.legend.swatch) {
+    drawSvg("rect", { x: m.plotLeft, y: m.legend.y - 10, width: 16, height: 12, fill: "#c5d3e8", stroke: "#1f3864", "stroke-width": 1 });
+    drawSvg("rect", { x: m.plotLeft, y: m.legend.y - 10, width: 16, height: 12, fill: "url(#hatch)", stroke: "none" });
+  }
+  // Text last, so its white halo keeps it readable over the lines.
+  m.ticks.forEach((t) => {
+    if (t.xLabel) drawSvg("text", { x: r1(t.x), y: 197, "text-anchor": "middle" }, t.xLabel);
+    if (t.zLabel) drawSvg("text", { x: r1(t.x), y: 224, "text-anchor": "middle" }, t.zLabel);
+  });
+  drawSvg("text", { x: 6, y: 197, "font-style": "italic", "font-weight": 700 }, "x");
+  drawSvg("text", { x: 6, y: 224, "font-style": "italic", "font-weight": 700 }, "z");
+  m.bounds.forEach((b) => drawSvg("text", { x: r1(b.label.x), y: b.label.y, "text-anchor": "middle", "font-weight": 700 }, b.label.text));
+  drawSvg("text", { x: r1(m.legend.x), y: m.legend.y, "font-weight": 700 }, m.legend.text);
+  return m;
+}
+
+// ------------------------------------------------------------------ painting
+
+function paintQuestionText(s) {
+  if (s.kind === "area") {
+    el.areaEvent.textContent = `Event: ${eventText(s.region, s.a, s.b, state.endpoint)}`;
+    el.endpointNote.textContent = endpointNote(s.region, s.a, s.b);
+  } else {
+    el.valueEvent.textContent = valueQuestionText(s.tail, s.p);
+  }
+}
+
+function paintGuessPrompt() {
+  el.guess.inputMode = state.mode === "area" ? "decimal" : "text";
+  if (state.mode === "area") {
+    el.guessLabel.textContent = state.challenge
+      ? `Challenge: what percent of the total area lies within ${state.challenge} standard deviation${state.challenge === 1 ? "" : "s"} of the mean?`
+      : "What percent of the total area is in the marked region?";
+    el.guessUnit.textContent = "%";
+  } else {
+    el.guessLabel.textContent = "Predict x₀, in the units of x. Is it above or below the mean?";
+    el.guessUnit.textContent = state.custom ? "" : state.preset.unitWord || "";
+  }
+}
+
+function paintAnswer(s, key) {
+  const shown = state.phase === "revealed";
+  const answer = answerLines(s, state.endpoint, state.custom ? null : state.preset);
+  el.answerMain.textContent = answer.main;
+  el.answerLabel.textContent = answer.label;
+  const work = workLines(s);
+  el.work.forEach((node, i) => { node.textContent = work[i] || ""; });
+  const table = s.kind === "area" ? tableArea(s) : tableValue(s);
+  el.tableLeft.textContent = table.left;
+  el.tableZero.textContent = table.zero;
+  el.tableNote.textContent = table.note;
+  el.rCode.textContent = rCode(s);
+  if (!shown) el.feedback.textContent = "";
+  else if (key !== state.guessKey) el.feedback.textContent = staleFeedback(state.guessEvent);
+  else el.feedback.textContent = guessFeedback(s, state.guess, state.challenge);
+  el.answerBody.dataset.shown = String(shown);
+  el.answerBody.setAttribute("aria-hidden", String(!shown));
+  // The page and the graph must agree about the number they show.
+  if (shown && !el.caption.textContent.includes(answer.prob)) {
+    throw new Error("Invariant failed: the caption and the answer show different areas.");
+  }
+}
+
+function paintFieldMessages(result) {
+  FIELDS.forEach((f) => {
+    const message = result.messages[f.name] || "";
+    f.msg.textContent = message;
+    f.box.setAttribute("aria-invalid", String(Boolean(message)));
+  });
+}
+
+function paintControls() {
+  pressed(el.modes, "mode", state.mode);
+  pressed(el.regions, "region", state.region);
+  pressed(el.endpoints, "endpoint", state.endpoint);
+  pressed(el.tails, "tail", state.tail);
+  el.areaPanel.dataset.active = String(state.mode === "area");
+  el.valuePanel.dataset.active = String(state.mode === "value");
+  el.aField.dataset.used = String(state.region !== "right");
+  el.bField.dataset.used = String(state.region !== "left");
+  el.context.textContent = contextLine(state.preset, state.custom);
+  const shown = state.phase === "revealed";
+  el.reveal.hidden = shown;
+  el.skip.hidden = shown;
+  el.again.hidden = !shown;
+  el.guess.readOnly = shown;
+}
+
+/** Repaint everything from the inputs. Every call re-solves and re-asserts. */
+function repaint({ announce = false } = {}) {
+  const result = validateQuestion(currentRaw());
+  paintFieldMessages(result);
+  paintControls();
+  let s = null;
+  if (result.valid) {
+    const q = question(result.values);
+    s = solve(q);
+    state.lastValid[state.mode] = q;
+    el.status.textContent = state.phase === "revealed"
+      ? "Revealed. Change a number to see the answer move, or press New prediction."
+      : "The answer stays hidden until you predict it or skip.";
+    el.reveal.setAttribute("aria-disabled", "false");
+    el.skip.setAttribute("aria-disabled", "false");
+  } else {
+    const last = state.lastValid[state.mode];
+    s = last ? solve(last) : null;
+    el.status.textContent = last ? "Fix the entry with a message under it. The graph shows the last complete question." : "Complete the question to draw it.";
+    el.reveal.setAttribute("aria-disabled", "true");
+    el.skip.setAttribute("aria-disabled", "true");
+  }
+  // A challenge describes mu +/- k sigma; once the region is anything else it no longer applies.
+  if (state.challenge && s && !activeChallenge(s, state.challenge)) state.challenge = null;
+  paintGuessPrompt();
+  if (!s) {
+    el.caption.textContent = "Complete the question to draw it.";
+    el.chartDesc.textContent = el.caption.textContent;
+    el.chartLayer.textContent = "";
+    el.answerBody.dataset.shown = "false";
+    return null;
+  }
+  const q = state.lastValid[state.mode];
+  const key = questionKey(q);
+  const revealed = state.phase === "revealed";
+  paintQuestionText(s);
+  const caption = describe(s, revealed);
+  el.caption.textContent = caption;
+  el.chartDesc.textContent = chartDescription(s);
+  drawChart(s, revealed);
+  paintAnswer(s, key);
+  if (announce) {
+    const bad = FIELDS.find((f) => result.messages[f.name]);
+    say(bad ? `${FIELD_NAMES[bad.name]}: ${result.messages[bad.name]} Reveal is off until this is fixed.` : caption);
+  }
+  return result.valid ? { s, key } : null;
+}
+
+// ------------------------------------------------------------------ actions
+
+function setFields(values) {
+  Object.entries(values).forEach(([name, value]) => {
+    const f = field(name);
+    f.box.value = String(value);
+  });
+  setRanges();
+  FIELDS.forEach(syncRange);
+}
+
+function newQuestion({ announce = true } = {}) {
+  state.phase = "predict";
+  state.guess = null;
+  state.guessKey = "";
+  el.guess.value = "";
+  el.guessMsg.textContent = "";
+  el.guessMsg.dataset.error = "false";
+  el.guess.setAttribute("aria-invalid", "false");
+  const painted = repaint();
+  if (announce && painted) say(`${el.guessLabel.textContent} ${el.caption.textContent}`);
+}
+
+function loadPreset(id, { announce = true } = {}) {
+  state.preset = PRESETS[id];
+  state.custom = false;
+  state.region = state.preset.region;
+  state.tail = state.preset.tail;
+  state.endpoint = "strict";
+  state.challenge = null;
+  pressed(el.presets, "preset", id);
+  const pr = state.preset;
+  setFields({ mu: pr.mu, sigma: pr.sigma, a: pr.a, b: pr.b, p: pr.p });
+  state.lastValid = { area: null, value: null };
+  repaint();
+  syncAllRanges();
+  newQuestion({ announce });
+}
+
+el.presets.forEach((button) => button.addEventListener("click", () => loadPreset(button.dataset.preset)));
+
+el.modes.forEach((button) => button.addEventListener("click", () => {
+  if (state.mode === button.dataset.mode) return;
+  state.mode = button.dataset.mode;
+  state.challenge = null;
+  syncAllRanges();
+  newQuestion();
+}));
+
+el.regions.forEach((button) => button.addEventListener("click", () => {
+  if (state.region === button.dataset.region) return;
+  state.region = button.dataset.region;
+  state.challenge = null;
+  newQuestion();
+}));
+
+el.tails.forEach((button) => button.addEventListener("click", () => {
+  if (state.tail === button.dataset.tail) return;
+  state.tail = button.dataset.tail;
+  newQuestion();
+}));
+
+// P(x <= a) and P(x < a) are the same question, so the prediction stands.
+el.endpoints.forEach((button) => button.addEventListener("click", () => {
+  state.endpoint = button.dataset.endpoint;
+  repaint();
+  say(`${el.areaEvent.textContent}. ${el.endpointNote.textContent}`, true);
+}));
+
+el.challenges.forEach((button) => button.addEventListener("click", () => {
+  const k = Number(button.dataset.challenge);
+  const q = currentModel();
+  if (!q) {
+    el.guessMsg.textContent = "Fix μ and σ first; a challenge needs a complete normal model.";
+    el.guessMsg.dataset.error = "true";
+    say(el.guessMsg.textContent, true);
+    return;
+  }
+  state.mode = "area";
+  state.region = "between";
+  state.challenge = k;
+  setFields({ a: Number((q.mu - k * q.sigma).toPrecision(12)), b: Number((q.mu + k * q.sigma).toPrecision(12)) });
+  newQuestion({ announce: false });
+  el.guess.focus();
+  say(el.caption.textContent);
+}));
+
+function onFieldInput(f, fromRange) {
+  if (fromRange) f.box.value = f.range.value;
+  if (f.name === "mu" || f.name === "sigma") {
+    pressed(el.presets, "preset", "");
+    state.custom = true;
+    // A challenge is about mu +/- k sigma, so it follows the curve: the bounds move with mu and
+    // sigma and the picture stays at z = -k to k. That is the Empirical Rule's whole point.
+    const k = state.challenge;
+    const model = currentModel();
+    if (k && model) {
+      field("a").box.value = String(Number((model.mu - k * model.sigma).toPrecision(12)));
+      field("b").box.value = String(Number((model.mu + k * model.sigma).toPrecision(12)));
+    }
+  }
+  if ((f.name === "a" || f.name === "b") && state.challenge) state.challenge = null;
+  repaint({ announce: true });
+  syncAllRanges();
+}
+
+FIELDS.forEach((f) => {
+  f.box.addEventListener("input", () => onFieldInput(f, false));
+  f.range.addEventListener("input", () => onFieldInput(f, true));
+});
+
+function reveal(guess) {
+  const painted = repaint();
+  if (!painted) return;
+  state.phase = "revealed";
+  state.guess = guess;
+  state.guessKey = painted.key;
+  const q = state.lastValid[state.mode];
+  state.guessEvent = state.mode === "area"
+    ? eventText(state.region, q.a, q.b, state.endpoint)
+    : valueQuestionText(state.tail, q.p);
+  el.guessMsg.textContent = "";
+  el.guessMsg.dataset.error = "false";
+  const again = repaint();
+  el.again.focus();
+  say(`${el.answerMain.textContent}. ${el.feedback.textContent}`, true);
+  return again;
+}
+
+el.guessForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (state.phase === "revealed") return;
+  if (el.reveal.getAttribute("aria-disabled") === "true") {
+    say(el.status.textContent, true);
+    return;
+  }
+  const parsed = state.mode === "area" ? parsePercentGuess(el.guess.value) : parseValueGuess(el.guess.value);
+  if (!parsed.ok) {
+    el.guessMsg.textContent = `${parsed.message} Or press Skip and reveal.`;
+    el.guessMsg.dataset.error = "true";
+    el.guess.setAttribute("aria-invalid", "true");
+    say(el.guessMsg.textContent, true);
+    return;
+  }
+  el.guess.setAttribute("aria-invalid", "false");
+  reveal(parsed.value);
+});
+
+el.skip.addEventListener("click", () => {
+  if (state.phase === "revealed") return;
+  if (el.skip.getAttribute("aria-disabled") === "true") {
+    say(el.status.textContent, true);
+    return;
+  }
+  el.guess.value = "";
+  reveal(null);
+});
+
+el.again.addEventListener("click", () => {
+  newQuestion({ announce: false });
+  el.guess.focus();
+  say(el.caption.textContent);
+});
+
+el.guess.addEventListener("input", () => {
+  if (el.guessMsg.dataset.error === "true") {
+    el.guessMsg.textContent = "";
+    el.guessMsg.dataset.error = "false";
+    el.guess.setAttribute("aria-invalid", "false");
+  }
+});
+
+// The chart is drawn in CSS pixels, so redraw it when its width changes.
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(() => {
+    const width = Math.round(el.chart.getBoundingClientRect().width);
+    const q = state.lastValid[state.mode];
+    if (!width || width === state.chartWidth || !q) return;
+    drawChart(solve(q), state.phase === "revealed");
+  }).observe(el.chart);
+}
+
+loadPreset("week6", { announce: false });
+</script>
+</body>
+</html>

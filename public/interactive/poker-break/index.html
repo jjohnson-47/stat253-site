@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker Break: Play, Predict, Explain</title>
+<!-- September 2026: removed external fonts and remote math rendering. All code,
+     styles and math are served locally. Random initial deals and draw outcomes
+     are separate experiments. No accounts, wagers, tracking or saved records. -->
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">STAT A253 · Probability lab · Fall 2026</p>
+<h1>Poker Break</h1>
+<p class="lead">Play a hand. Make a prediction. Find the probability hiding in your choice.</p>
+<p>Five cards, one draw, no stakes. Start with a practice hand or deal at random. Then see what thousands of fresh deals can teach you that one lucky hand cannot.</p>
+<nav aria-label="Activity sections"><a href="#play">Play a hand</a><a href="#lab">Test the odds</a><a href="#reason">Explain why</a></nav>
+</header>
+<noscript><p class="notice">Enable JavaScript to use the card table and simulation. The hand reference and four questions below work without it.</p></noscript>
+<section id="play" class="panel">
+<div class="section-top"><div><p class="eyebrow">1 · Make a choice</p><h2>Your seat at the table</h2></div><span class="tag">One-draw poker</span></div>
+<div class="start-controls"><label for="scenario">Start with</label><select id="scenario"><option value="random">A random hand</option><option value="flush">Practice: four hearts</option><option value="pairs">Practice: two pairs</option><option value="wheel">Practice: an ace-low straight</option></select><button id="deal" class="primary">Deal a hand</button></div>
+<p id="scenario-prompt">A fresh 52-card deck is shuffled for every round. Both players get five cards from that same deck.</p>
+<div class="table-surface">
+<div class="table-label"><h3>Your five cards</h3><span id="phase">Ready to deal</span></div>
+<p id="card-help">After dealing, select cards to <strong>replace</strong>. Unselected cards stay. Use Tab and Space or Enter on a keyboard.</p>
+<div id="player-cards" class="cards" role="group" aria-label="Your cards" aria-describedby="card-help"><span class="empty-hand">Your next idea starts with five cards.</span></div>
+<p id="hand-name" class="hand-name">No hand yet</p>
+<p id="selection">Deal a hand to begin.</p>
+</div>
+<div class="decision">
+<label for="prediction"><strong>Predict before drawing:</strong> will your hand category move up, stay the same, or move down?</label>
+<div class="prediction-controls"><select id="prediction" disabled><option value="">Choose a prediction</option><option value="up">Move up</option><option value="same">Stay the same</option><option value="down">Move down</option></select><button id="draw" class="primary" disabled>Keep all five</button><button id="hint" aria-expanded="false" aria-controls="hint-text" disabled>Show a thinking hint</button></div>
+<p id="hint-text" class="notice" hidden></p>
+</div>
+<div id="round-result" class="result" tabindex="-1" role="status" aria-live="polite" aria-atomic="true">Deal when you are ready. Practice as often as you like.</div>
+<div id="opponent" hidden><h3>The computer's hand</h3><div id="computer-cards" class="cards small" role="group" aria-label="Computer cards"></div><p id="computer-explanation"></p></div>
+<p class="smallprint">Computer rule: keep a made straight or better; otherwise keep repeated ranks, then four of one suit, or just the highest card. This is a simple teaching strategy, not an optimal one. Neither player sees the other's cards before drawing. Replaced cards never return to the deck.</p>
+<p id="round-tally" class="smallprint">Completed rounds: 0. This practice tally is separate from the random-deal experiment below.</p>
+</section>
+<section id="lab" class="panel">
+<p class="eyebrow">2 · Test an expectation</p><h2>How rare is rare?</h2>
+<p>Before you run it: will a fresh hand have a pair more often than no pair? Pick a category to watch, then compare its observed frequency with the exact probability.</p>
+<div class="lab-controls"><label for="watch">Watch</label><select id="watch"><option value="1">One pair</option><option value="0">High card</option><option value="2">Two pair</option><option value="3">Three of a kind</option><option value="4">Straight</option><option value="5">Flush</option><option value="6">Full house</option><option value="7">Four of a kind</option><option value="8">Straight flush</option><option value="9">Royal flush</option></select><button id="simulate">Deal 1,000 hands</button><button id="simulate-large">Deal 10,000 hands</button><button id="stop" disabled>Stop</button><button id="reset">Reset experiment</button></div>
+<div class="metrics" aria-label="Watched category results"><div><span>Fresh deals</span><strong id="sample-size">0</strong></div><div><span id="watched-label">One pair observed</span><strong id="observed">No sample yet</strong></div><div><span>Exact probability</span><strong id="exact">42.2569%</strong></div></div>
+<p id="simulation-status" role="status" aria-live="polite">Each trial uses a freshly shuffled deck, with no draw or strategy. Results accumulate until you reset.</p>
+<div class="table-scroll" role="region" aria-label="Poker probabilities and simulated results" tabindex="0"><table><caption>Strongest to weakest. Each hand belongs to exactly one row; the ordinary flush and straight rows exclude straight flushes.</caption><thead><tr><th scope="col">Hand</th><th scope="col">What to look for</th><th scope="col">Exact chance</th><th scope="col">Observed</th><th scope="col">Count</th></tr></thead><tbody id="frequency-body">
+<tr><th scope="row">Royal flush</th><td>10, J, Q, K, A, same suit</td><td>0.000154%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Straight flush</th><td>Five consecutive ranks, same suit; excludes royal</td><td>0.001385%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Four of a kind</th><td>Four cards of one rank</td><td>0.024010%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Full house</th><td>Three of one rank, two of another</td><td>0.144058%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Flush</th><td>Same suit, not consecutive</td><td>0.196540%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Straight</th><td>Consecutive ranks, not all same suit</td><td>0.392465%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Three of a kind</th><td>Three matching ranks and two unmatched cards</td><td>2.112845%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Two pair</th><td>Two different pairs and one other card</td><td>4.753902%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">One pair</th><td>One pair and three unmatched cards</td><td>42.256903%</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">High card</th><td>No matching ranks, straight or flush</td><td>50.117739%</td><td>—</td><td>0</td></tr>
+</tbody></table></div>
+<p class="notice"><strong>A draw changes the experiment.</strong> Keeping a pair and replacing three cards does not produce an equally likely random five-card hand. The table uses only fresh deals, never your selected practice hands or post-draw results.</p>
+</section>
+<section id="reason" class="panel">
+<p class="eyebrow">3 · Take the idea with you</p><h2>Predict, then reveal</h2><p>Answer each question in your head first. Open it to check your reasoning.</p>
+<details class="check"><summary>How many different five-card hands can you make from 52 cards, if order does not matter?</summary><div class="body"><p><strong>2,598,960.</strong> Choosing a hand means choosing a set, so use combinations. Dealing those same five cards in a different order does not make a new hand.</p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="52 choose 5 equals 52 factorial divided by 5 factorial times 47 factorial equals 2,598,960"><mrow><mo>(</mo><mfrac linethickness="0"><mn>52</mn><mn>5</mn></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>52</mn><mo>!</mo></mrow><mrow><mn>5</mn><mo>!</mo><mn>47</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>2,598,960</mn></mrow></math><p>For a uniformly shuffled deck, each of these hands is equally likely. Divide the number of favorable hands by 2,598,960 to get its probability.</p></div></details>
+<details class="check"><summary>Any five cards of one suit make a flush. How many such hands are there, and why does the table count fewer?</summary><div class="body"><p>Choose one of four suits, then five of its thirteen cards: <span role="math" aria-label="4 times 13 choose 5 equals 5,148">4 × C(13, 5) = <strong>5,148</strong></span>. That includes straight flushes. To keep the table categories separate, subtract the 40 straight flushes, including the four royal flushes. The ordinary flush row has <strong>5,108</strong> hands.</p><p>The chance of any five cards of one suit is about 0.1981%. The ordinary flush category is slightly smaller, about 0.1965%. Always say which event you are counting.</p></div></details>
+<details class="check"><summary>Why is a full house rarer than a flush, even though it contains two matching groups?</summary><div class="body"><p>A full house is constrained in two ways: pick the triple's rank and three of its four suits, then a different pair's rank and two of its four suits.</p><p><span role="math" aria-label="13 times 4 choose 3 times 12 times 4 choose 2 equals 3,744">13 × C(4, 3) × 12 × C(4, 2) = <strong>3,744</strong></span>.</p><p>That is fewer than the 5,108 ordinary flushes, so a full house is rarer and ranks higher. Four of a kind is rarer still: <span role="math" aria-label="13 times 4 choose 4 times 48 equals 624">13 × C(4, 4) × 48 = 624</span>. Visual impressiveness is not a counting rule.</p></div></details>
+<details class="check"><summary>If 10,000 simulated hands contain no royal flush, is the simulator broken?</summary><div class="body"><p><strong>No.</strong> There are only four royal flushes among 2,598,960 hands. In 10,000 fresh independent deals, the expected number is only about 0.0154. The probability of seeing none is <span role="math" aria-label="one minus 4 divided by 2,598,960, raised to the 10,000th power">(1 − 4/2,598,960)<sup>10,000</sup></span>, about <strong>98.5%</strong>.</p><p>Rare does not mean impossible, and zero observations do not mean zero probability. A larger sample usually stabilizes proportions, but the next batch need not move closer to the exact value.</p></div></details>
+<p class="closing"><strong>One useful takeaway:</strong> before you compare data with a probability, check that they describe the same experiment.</p>
+</section>
+<footer>Practice is ungraded. Nothing is saved or sent. Reloading clears this session.</footer>
+</main>
+</body>
+</html>

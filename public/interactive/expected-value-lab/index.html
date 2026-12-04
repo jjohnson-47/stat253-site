@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expected Value Convergence Lab</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1000px); margin: 0 auto; padding: 12px 18px 20px; }
+p { margin: 0 0 0.6rem; }
+h1 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid #4a3466;
+  color: #1f3864;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+h2 { margin: 0; color: #1f3864; font-size: 1.05rem; line-height: 1.25; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+button, input, textarea { font: inherit; }
+button {
+  min-height: 42px;
+  padding: 0.5rem 0.8rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7d8a9c;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button:disabled { cursor: default; color: #4b5563; background: #eef0f3; border-color: #c3cad4; }
+button.primary:not(:disabled),
+button.primary:hover:not(:disabled) { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button[aria-pressed="true"],
+button[aria-pressed="true"]:hover:not(:disabled) {
+  color: #ffffff;
+  background: #1f3864;
+  border-color: #1f3864;
+  font-weight: 700;
+  box-shadow: inset 0 -4px 0 #f2c94c;
+}
+button[aria-pressed="true"]:disabled { color: #ffffff; background: #44546f; border-color: #44546f; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #202124;
+}
+button[aria-pressed="true"]:focus-visible { box-shadow: inset 0 -4px 0 #f2c94c, 0 0 0 1px #202124; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend, label { color: #1f3864; font-weight: 700; }
+input[type="number"], textarea {
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7d8a9c;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+input:disabled { color: #202124; background: #eef0f3; }
+[hidden] { display: none !important; }
+.lead { color: #3f4854; }
+.card {
+  margin: 0 0 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.card-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.card-row h2 { flex: 0 0 auto; min-width: 7rem; }
+.choice-row, .play-row, .pair-row { display: flex; flex-wrap: wrap; gap: 7px; }
+/* The three descriptions share one grid cell, so the box is as tall as the longest at any width. */
+.scenario-stack { display: grid; margin: 0.5rem 0 0; }
+.scenario-stack > p { grid-area: 1 / 1; margin: 0; }
+.scenario-sizer { visibility: hidden; }
+.predict-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: end;
+  margin-top: 0.45rem;
+}
+.field label, .field legend { display: block; margin-bottom: 0.3rem; padding: 0; font-size: 0.95rem; }
+.input-row { display: flex; align-items: center; gap: 8px; }
+.input-row input { width: 9rem; min-height: 42px; padding: 0.4rem 0.55rem; }
+.unit-hint { color: #4b5563; font-size: 0.9rem; }
+.pair-row button { min-width: 5rem; }
+.status-line { margin: 0.45rem 0 0; color: #4b5563; font-size: 0.9rem; overflow-wrap: anywhere; }
+.lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.chart-card h2 { margin-bottom: 0.3rem; }
+.chart { display: block; width: 100%; max-width: 100%; height: auto; }
+.chart text { font-family: Arial, Helvetica, sans-serif; font-variant-numeric: tabular-nums; }
+.plot-frame { fill: #fbfcfe; stroke: #c7d0dd; stroke-width: 1; }
+.value-band { stroke: #dde2ea; stroke-width: 1; }
+.tick { stroke: #6b7280; stroke-width: 1; }
+.tick-label { fill: #3f4854; font-size: 14px; }
+.axis-title { fill: #3f4854; font-size: 13px; }
+.axis-break-gap { fill: #ffffff; stroke: none; }
+.axis-break-mark { fill: none; stroke: #3f4854; stroke-width: 1.5; }
+.dots { fill: none; stroke: #5b6573; stroke-width: 8; stroke-linecap: round; }
+.average-halo { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.average-line { fill: none; stroke: #4a3466; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ev-line { stroke: #a14b00; stroke-width: 2.5; stroke-dasharray: 9 6; }
+.ev-label { fill: #8a3f00; font-size: 14px; font-weight: 700; }
+.chart[data-geometry="narrow"] .tick-label,
+.chart[data-geometry="narrow"] .ev-label,
+.chart[data-geometry="narrow"] .axis-title { font-size: 16px; }
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #3f4854;
+  font-size: 0.88rem;
+}
+.key { display: inline-block; width: 26px; margin-right: 6px; vertical-align: middle; }
+.key-ev { border-top: 3px dashed #a14b00; }
+.key-avg { border-top: 3px solid #4a3466; }
+.key-dot { width: 9px; height: 9px; border-radius: 50%; background: #5b6573; }
+.key-break { width: 9px; height: 12px; margin-left: 4px; border-left: 2px solid #3f4854; border-right: 2px solid #3f4854; transform: skewX(-35deg); }
+.recap {
+  min-height: 6.9rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-left: 5px solid #4a3466;
+  background: #f5f2f9;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.recap p { margin: 0 0 0.25rem; }
+.recap p:last-child { margin-bottom: 0; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0.45rem 0 0.55rem;
+}
+.stat { margin: 0; padding: 0.35rem 0.5rem; background: #f4f6f9; border-left: 4px solid #1f3864; }
+.stat dt { color: #4b5563; font-size: 0.78rem; }
+.stat dd { margin: 0; color: #1f3864; font-weight: 700; font-variant-numeric: tabular-nums; }
+.narration {
+  min-height: 8.4em;
+  margin: 0 0 0.55rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+  background: #fbfcfe;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.seed-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.seed-form label { font-size: 0.9rem; }
+.seed-form input { width: 7.5rem; min-height: 40px; padding: 0.4rem 0.5rem; }
+.seed-note { margin: 0.4rem 0 0; color: #4b5563; font-size: 0.85rem; }
+/* The wait note and the explanation share one grid cell. While the explanation is withheld it
+   is laid out open but invisible, so the cell already has its full height from load. */
+.explain { display: grid; margin: 0.1rem 0 0; }
+.explain > .explain-wait, .explain > .explain-details { grid-area: 1 / 1; }
+.explain-wait { align-self: stretch; margin: 0; padding: 0.6rem 0.75rem; border: 1px dashed #b7c0cc; border-radius: 5px; color: #4b5563; }
+.explain-details { align-self: start; border: 1px solid #dfe3e8; border-radius: 5px; }
+.explain.is-waiting .explain-details { visibility: hidden; }
+.explain:not(.is-waiting) .explain-wait { visibility: hidden; }
+.explain-details summary { padding: 0.6rem 0.75rem; color: #1f3864; background: #f4f6f9; cursor: pointer; font-weight: 700; }
+.explain-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.explain-body p { margin: 0 0 0.45rem; }
+.explain-body label { display: block; margin: 0 0 0.3rem; font-size: 0.9rem; }
+.explain-body textarea { display: block; width: 100%; padding: 0.4rem 0.5rem; resize: none; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.65rem; font-variant-numeric: tabular-nums; }
+caption { margin-bottom: 0.35rem; color: #4b5563; text-align: left; }
+th, td { padding: 0.42rem 0.55rem; border: 1px solid #c7d0dd; text-align: left; }
+thead th { color: #ffffff; background: #1f3864; }
+tbody tr:nth-child(even) { background: #f4f6f9; }
+
+@media (min-width: 821px) and (max-width: 900px) {
+  .recap { min-height: 8.3rem; }
+  .narration { min-height: 9.9em; }
+}
+@media (max-width: 820px) {
+  .lab-layout { grid-template-columns: minmax(0, 1fr); }
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .narration { min-height: 5.8em; }
+}
+@media (max-width: 700px) {
+  main { padding: 10px 12px 18px; }
+  .predict-grid, .explain-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .recap { min-height: 11.1rem; }
+  .narration { min-height: 8.4em; }
+  #play-reason { min-height: 2.9em; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .choice-row button, .play-row button { flex: 1 1 auto; }
+}
+@media (max-width: 370px) {
+  .narration { min-height: 9.9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<!--
+  Misconception targeted: "the expected value predicts the next outcome."
+  How the interaction targets it: the student commits to where the average will settle and whether one
+  play can equal it, then watches every single play land only on values X can take while the running
+  average walks onto a dashed E(X) line that no single play ever touches.
+-->
+<main>
+  <h1>Expected value convergence lab</h1>
+  <p class="lead">Pick a game and predict where the average of many plays will settle. Then play, watch the running average, and check whether any single play ever lands on the expected value.</p>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="card" aria-labelledby="noscript-title">
+      <h2 id="noscript-title">The expected value lab without JavaScript</h2>
+      <p>With JavaScript on, you predict where the average of many plays will settle, then play a game over and over and watch the running average (the average of plays 1 through n). The run below was produced by this page's own code for the fair die with seed 253. X is the number rolled, each of 1 to 6 with probability 1/6, so E(X) = (1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Fair die, seed 253</caption>
+          <thead><tr><th scope="col">Plays</th><th scope="col">Last roll</th><th scope="col">Running average</th><th scope="col">Distance from E(X) = 3.5</th><th scope="col">Rolls equal to 3.5</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>3</td><td>3.00</td><td>0.50 below</td><td>0 of 1</td></tr>
+            <tr><th scope="row">10</th><td>3</td><td>2.50</td><td>1.00 below</td><td>0 of 10</td></tr>
+            <tr><th scope="row">100</th><td>3</td><td>3.61</td><td>0.11 above</td><td>0 of 100</td></tr>
+            <tr><th scope="row">1,000</th><td>3</td><td>3.43</td><td>0.07 below</td><td>0 of 1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No roll can equal 3.5, and none did, yet the running average moved close to 3.5 as the plays piled up. E(X) is the long-run average of many plays, not a prediction of the next one.</p>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <section class="card" aria-labelledby="scenario-title">
+      <div class="card-row">
+        <h2 id="scenario-title">Choose a game</h2>
+        <div class="choice-row" role="group" aria-labelledby="scenario-title">
+          <button type="button" id="scenario-die" data-scenario="die" aria-pressed="true">Fair die</button>
+          <button type="button" id="scenario-ten" data-scenario="ten" aria-pressed="false">Ten dollar game</button>
+          <button type="button" id="scenario-insurance" data-scenario="insurance" aria-pressed="false">Small insurance policy</button>
+        </div>
+      </div>
+      <div class="scenario-stack">
+        <p class="scenario-text" id="scenario-text">Roll one fair die. X is the number rolled: 1, 2, 3, 4, 5, or 6, each with probability 1/6.</p>
+        <p class="scenario-sizer" aria-hidden="true">Roll one fair die. X is the number rolled: 1, 2, 3, 4, 5, or 6, each with probability 1/6.</p>
+        <p class="scenario-sizer" aria-hidden="true">One play pays $10 with probability 0.1 and $0 with probability 0.9. X is what you win on one play.</p>
+        <p class="scenario-sizer" aria-hidden="true">An insurer sells one policy for a $100 premium and pays $1,000 if there is a claim, which happens with probability 0.05. X is the insurer's gain: +$100 with probability 0.95, or -$900 with probability 0.05.</p>
+      </div>
+    </section>
+
+    <form class="card" id="prediction-form" aria-labelledby="predict-title">
+      <h2 id="predict-title">Predict first</h2>
+      <div class="predict-grid">
+        <div class="field">
+          <label for="prediction-number">What will the average of many plays settle near?</label>
+          <div class="input-row">
+            <input id="prediction-number" name="prediction" type="number" step="any" min="-1000000" max="1000000" inputmode="decimal" aria-describedby="prediction-unit">
+            <span class="unit-hint" id="prediction-unit">(number rolled)</span>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Will any single play ever equal that long-run average?</legend>
+          <div class="pair-row">
+            <button type="button" id="equal-yes" data-equal="yes" aria-pressed="false">Yes</button>
+            <button type="button" id="equal-no" data-equal="no" aria-pressed="false">No</button>
+          </div>
+        </fieldset>
+        <div>
+          <button type="submit" class="primary" id="lock-prediction" disabled aria-describedby="prediction-status">Lock in my prediction</button>
+        </div>
+      </div>
+      <p class="status-line" id="prediction-status">Enter a number and choose Yes or No, then lock in. Nothing here is graded.</p>
+    </form>
+
+    <section class="card" aria-labelledby="play-title">
+      <div class="card-row">
+        <h2 id="play-title">Play</h2>
+        <div class="play-row">
+          <button type="button" class="primary" id="play-1" data-plays="1" disabled aria-describedby="play-reason">Play 1</button>
+          <button type="button" id="play-10" data-plays="10" disabled aria-describedby="play-reason">Play 10</button>
+          <button type="button" id="play-100" data-plays="100" disabled aria-describedby="play-reason">Play 100</button>
+          <button type="button" id="play-1000" data-plays="1000" disabled aria-describedby="play-reason">Play 1,000</button>
+          <button type="button" id="start-over" disabled>Start over</button>
+        </div>
+      </div>
+      <p class="status-line" id="play-reason">Play buttons unlock after you lock in your prediction.</p>
+    </section>
+
+    <div class="lab-layout">
+      <section class="card chart-card" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Running average and single plays</h2>
+        <svg id="ev-chart" class="chart" data-geometry="wide" viewBox="0 0 640 340" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Fair die: running average and single plays</title>
+          <desc id="chart-desc">An empty chart for the fair die. The vertical axis shows the values X can take and the horizontal axis counts plays. The expected value line and the plays appear after you lock in a prediction.</desc>
+          <rect id="chart-frame" class="plot-frame" x="66" y="16" width="500" height="270"></rect>
+          <g id="chart-bands"></g>
+          <g id="chart-breaks"></g>
+          <g id="chart-xticks"></g>
+          <path id="chart-dots" class="dots" d=""></path>
+          <path id="chart-average-halo" class="average-halo" d=""></path>
+          <path id="chart-average" class="average-line" d=""></path>
+          <line id="chart-ev" class="ev-line" x1="66" x2="566" y1="151" y2="151" visibility="hidden"></line>
+          <text id="chart-ev-label" class="ev-label" visibility="hidden"><tspan id="chart-ev-name" x="572" y="147">E(X) =</tspan><tspan id="chart-ev-value" x="572" y="163">3.5</tspan></text>
+          <text id="chart-xtitle" class="axis-title" x="316" y="332" text-anchor="middle">Play number (log scale, so plays 1 to 10 stay visible)</text>
+          <text id="chart-ytitle" class="axis-title" x="-151" y="14" transform="rotate(-90)" text-anchor="middle">Value of X</text>
+        </svg>
+        <ul class="chart-key">
+          <li><span class="key key-ev" aria-hidden="true"></span>Dashed line: E(X)</li>
+          <li><span class="key key-avg" aria-hidden="true"></span>Solid line: running average</li>
+          <li><span class="key key-dot" aria-hidden="true"></span>Dots: single plays</li>
+          <li id="key-break" style="visibility: hidden"><span class="key key-break" aria-hidden="true"></span>Slashes: axis break</li>
+        </ul>
+        <div class="recap" id="prediction-recap">
+          <p>Lock in a prediction, then play at least 100 times to see it compared with the results.</p>
+        </div>
+      </section>
+
+      <aside class="card" aria-labelledby="numbers-title">
+        <h2 id="numbers-title">The numbers</h2>
+        <dl class="stats-grid">
+          <div class="stat"><dt>Plays so far</dt><dd id="stat-plays">0</dd></div>
+          <div class="stat"><dt>Last outcome</dt><dd id="stat-last">None yet</dd></div>
+          <div class="stat"><dt>Running average</dt><dd id="stat-average">None yet</dd></div>
+          <div class="stat"><dt>E(X)</dt><dd id="stat-expected">After you predict</dd></div>
+          <div class="stat"><dt>Distance from E(X)</dt><dd id="stat-distance">None yet</dd></div>
+          <div class="stat"><dt>Plays that equaled E(X)</dt><dd id="stat-equal">0 of 0</dd></div>
+        </dl>
+        <p class="narration" id="narration" aria-live="polite">Results appear after your first play.</p>
+        <form class="seed-form" id="seed-form">
+          <label for="seed-input">Seed</label>
+          <input id="seed-input" name="seed" type="number" min="0" max="4294967295" step="1" value="253" inputmode="numeric">
+          <button type="submit" id="seed-restart">Restart with seed</button>
+        </form>
+        <p class="seed-note">The same game and seed always give the same plays, so a surprising run can be reproduced by reporting its seed.</p>
+      </aside>
+    </div>
+
+    <section class="explain is-waiting" id="explain-box" aria-label="Explanation">
+      <p class="explain-wait" id="explain-wait">The explanation appears here after you lock in a prediction and play at least 100 times.</p>
+      <details class="explain-details" id="explain" open>
+        <summary id="explain-summary">What is the expected value telling you?</summary>
+        <div class="explain-body">
+          <div>
+            <p>E(X) is the long-run average of X over many repetitions. It is the balance point of the distribution, the sum of x p(x).</p>
+            <p>It need not be a possible value. <span id="explain-not-possible">No single roll of a die is 3.5.</span></p>
+            <p>It does not predict the next play. Past plays do not steer the next one; an odd start just counts for less as plays pile up.</p>
+            <p>The average of many plays gets close to E(X). This is the law of large numbers.</p>
+          </div>
+          <div>
+            <p>How fast it gets close depends on how spread out X is. <span id="explain-settle">Die rolls are not very spread out: after 1,000 rolls the average is typically about 0.04 from 3.5. The insurance gain is far more spread out and settles far more slowly, which is why an insurer needs many policies.</span></p>
+            <label for="write-sentence"><span id="write-prompt">Write one sentence saying what 3.5 means to someone who has just rolled a 6.</span> Nothing you write here is saved or graded.</label>
+            <textarea id="write-sentence" rows="3"></textarea>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import {
+  CHART,
+  CHART_NARROW,
+  MAX_PLAYS,
+  DEFAULT_SEED,
+  UNLOCK_SENTENCE,
+  assertRun,
+  buildChart,
+  createRun,
+  describeChart,
+  formatAmount,
+  formatCount,
+  formatDistance,
+  formatExpected,
+  formatOutcome,
+  getScenario,
+  narrateBatch,
+  narrateGameChange,
+  narrateLock,
+  narrateSingle,
+  normalizeSeed,
+  pageGates,
+  parsePrediction,
+  playMany,
+  recapLines,
+  summarizeRun,
+} from "./core.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const byId = (id) => document.getElementById(id);
+
+const el = {
+  scenarioButtons: [...document.querySelectorAll("[data-scenario]")],
+  scenarioText: byId("scenario-text"),
+  predictionForm: byId("prediction-form"),
+  predictionNumber: byId("prediction-number"),
+  predictionUnit: byId("prediction-unit"),
+  equalButtons: [...document.querySelectorAll("[data-equal]")],
+  lockButton: byId("lock-prediction"),
+  predictionStatus: byId("prediction-status"),
+  playButtons: [...document.querySelectorAll("[data-plays]")],
+  playOne: byId("play-1"),
+  startOver: byId("start-over"),
+  playReason: byId("play-reason"),
+  chart: byId("ev-chart"),
+  chartTitle: byId("chart-title"),
+  chartDesc: byId("chart-desc"),
+  frame: byId("chart-frame"),
+  bands: byId("chart-bands"),
+  breaks: byId("chart-breaks"),
+  xticks: byId("chart-xticks"),
+  dots: byId("chart-dots"),
+  averageHalo: byId("chart-average-halo"),
+  average: byId("chart-average"),
+  evLine: byId("chart-ev"),
+  evLabel: byId("chart-ev-label"),
+  evName: byId("chart-ev-name"),
+  evValue: byId("chart-ev-value"),
+  xTitle: byId("chart-xtitle"),
+  yTitle: byId("chart-ytitle"),
+  keyBreak: byId("key-break"),
+  recap: byId("prediction-recap"),
+  statPlays: byId("stat-plays"),
+  statLast: byId("stat-last"),
+  statAverage: byId("stat-average"),
+  statExpected: byId("stat-expected"),
+  statDistance: byId("stat-distance"),
+  statEqual: byId("stat-equal"),
+  narration: byId("narration"),
+  seedForm: byId("seed-form"),
+  seedInput: byId("seed-input"),
+  explainBox: byId("explain-box"),
+  explain: byId("explain"),
+  notPossible: byId("explain-not-possible"),
+  settle: byId("explain-settle"),
+  writePrompt: byId("write-prompt"),
+};
+
+// Below 560px the wide drawing would shrink its labels to 6 or 7 screen pixels.
+const narrowQuery = window.matchMedia("(max-width: 560px)");
+
+function freshPrediction() {
+  return { number: null, canEqual: null, locked: false };
+}
+
+const state = {
+  scenarioId: "die",
+  seed: DEFAULT_SEED,
+  run: createRun({ scenarioId: "die", seed: DEFAULT_SEED }),
+  prediction: freshPrediction(),
+  explainEarned: false,
+};
+
+function currentScenario() {
+  return getScenario(state.scenarioId);
+}
+
+function announce(message) {
+  el.narration.textContent = message;
+}
+
+function svgNode(name, attributes, text) {
+  const node = document.createElementNS(SVG_NS, name);
+  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function setAttributes(node, attributes) {
+  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+}
+
+function typedPrediction() {
+  return parsePrediction(el.predictionNumber.value);
+}
+
+function resetSeedBox() {
+  el.seedInput.value = String(state.seed);
+  el.seedInput.setCustomValidity("");
+}
+
+function renderScenario(scenario) {
+  el.scenarioButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.scenario === scenario.id));
+  });
+  el.scenarioText.textContent = scenario.description;
+  el.predictionUnit.textContent = scenario.unitHint;
+  el.chartTitle.textContent = `${scenario.label}: running average and single plays`;
+}
+
+function renderPrediction() {
+  const prediction = state.prediction;
+  const typed = prediction.locked ? { value: prediction.number, problem: null } : typedPrediction();
+  const number = typed.value;
+  const ready = number !== null && prediction.canEqual !== null;
+  el.predictionNumber.disabled = prediction.locked;
+  el.equalButtons.forEach((button) => {
+    button.disabled = prediction.locked;
+    const pressed = prediction.canEqual !== null && (button.dataset.equal === "yes") === prediction.canEqual;
+    button.setAttribute("aria-pressed", String(pressed));
+  });
+  el.lockButton.disabled = prediction.locked || !ready;
+  el.lockButton.textContent = prediction.locked ? "Prediction locked" : "Lock in my prediction";
+  if (prediction.locked) {
+    el.predictionStatus.textContent = "Locked. Choosing a different game clears the run and your prediction.";
+  } else if (typed.problem) {
+    el.predictionStatus.textContent = typed.problem;
+  } else if (ready) {
+    el.predictionStatus.textContent = "Ready. Lock in your prediction to unlock the play buttons.";
+  } else if (number === null && prediction.canEqual === null) {
+    el.predictionStatus.textContent = "Enter a number and choose Yes or No, then lock in. Nothing here is graded.";
+  } else if (number === null) {
+    el.predictionStatus.textContent = "Enter a number for where the average will settle.";
+  } else {
+    el.predictionStatus.textContent = "Choose Yes or No.";
+  }
+}
+
+// Every repaint recomputes the invariant from the stored outcomes before any figure is written.
+function renderStats(scenario, gates) {
+  const shown = summarizeRun(state.run);
+  assertRun(state.run, shown);
+  el.statPlays.textContent = formatCount(shown.n);
+  el.statLast.textContent = shown.last === null ? "None yet" : formatOutcome(scenario, shown.last);
+  el.statAverage.textContent = shown.average === null ? "None yet" : formatAmount(scenario, shown.average);
+  el.statExpected.textContent = gates.expectedShown ? formatExpected(scenario) : "After you predict";
+  el.statDistance.textContent = shown.average === null ? "None yet" : formatDistance(scenario, shown.average);
+  el.statEqual.textContent = `${formatCount(shown.equalCount)} of ${formatCount(shown.n)}`;
+  return shown;
+}
+
+function renderPlayControls(gates) {
+  el.playButtons.forEach((button) => {
+    button.disabled = gates.playDisabled[Number(button.dataset.plays)];
+  });
+  el.startOver.disabled = gates.startOverDisabled;
+  el.playReason.textContent = gates.playReason;
+}
+
+function renderChart(scenario, shown, gates) {
+  const geometry = narrowQuery.matches ? CHART_NARROW : CHART;
+  const chart = buildChart(scenario, state.run, geometry);
+  const revealed = gates.expectedShown;
+  const { left, right, top, bottom } = geometry;
+
+  el.chart.setAttribute("viewBox", `0 0 ${geometry.width} ${geometry.height}`);
+  el.chart.dataset.geometry = geometry.name;
+  setAttributes(el.frame, { x: left, y: top, width: right - left, height: bottom - top });
+
+  el.bands.replaceChildren(...chart.yTicks.flatMap((tick) => [
+    svgNode("line", { class: "value-band", x1: left, x2: right, y1: tick.y, y2: tick.y }),
+    svgNode("text", { class: "tick-label", x: left - geometry.tickGap, y: tick.y + geometry.tickLabelDrop, "text-anchor": "end" }, tick.label),
+  ]));
+  // An axis break: the frame is cut at each side and crossed by two slashes.
+  el.breaks.replaceChildren(...chart.breaks.flatMap((y) => [left, right].flatMap((x) => [
+    svgNode("rect", { class: "axis-break-gap", x: x - 7, y: y - 4, width: 14, height: 8 }),
+    svgNode("path", { class: "axis-break-mark", d: `M${x - 7} ${y - 1}L${x + 7} ${y - 7}M${x - 7} ${y + 7}L${x + 7} ${y + 1}` }),
+  ])));
+  el.keyBreak.style.visibility = chart.breaks.length > 0 ? "visible" : "hidden";
+  el.xticks.replaceChildren(...chart.xTicks.flatMap((tick) => [
+    svgNode("line", { class: "tick", x1: tick.x, x2: tick.x, y1: bottom, y2: bottom + 5 }),
+    svgNode("text", { class: "tick-label", x: tick.x, y: bottom + geometry.xLabelBaseline, "text-anchor": "middle" }, tick.label),
+  ]));
+
+  el.dots.setAttribute("d", chart.dotPath);
+  el.averageHalo.setAttribute("d", chart.averagePath);
+  el.average.setAttribute("d", chart.averagePath);
+  setAttributes(el.evLine, { x1: left, x2: right, y1: chart.expectedY, y2: chart.expectedY });
+  setAttributes(el.evName, { x: right + 6, y: chart.expectedY - geometry.evNameRise });
+  setAttributes(el.evValue, { x: right + 6, y: chart.expectedY + geometry.evValueDrop });
+  el.evValue.textContent = formatExpected(scenario);
+  el.evLine.setAttribute("visibility", revealed ? "visible" : "hidden");
+  el.evLabel.setAttribute("visibility", revealed ? "visible" : "hidden");
+  setAttributes(el.xTitle, { x: (left + right) / 2, y: geometry.xTitleBaseline });
+  el.xTitle.textContent = geometry.xTitle;
+  setAttributes(el.yTitle, { x: -(top + bottom) / 2, y: geometry.yTitleX });
+
+  el.chartDesc.textContent = describeChart(scenario, shown, { expectedShown: revealed });
+}
+
+function renderRecap(scenario, shown) {
+  el.recap.replaceChildren(...recapLines(scenario, state.prediction, shown).map((line) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = line;
+    return paragraph;
+  }));
+}
+
+function renderExplain(scenario, gates) {
+  const wasEarned = state.explainEarned;
+  state.explainEarned = gates.explainEarned;
+  el.explainBox.classList.toggle("is-waiting", !state.explainEarned);
+  if (!state.explainEarned) {
+    // Withheld: laid out open but invisible, so its height is reserved from load.
+    el.explain.open = true;
+  } else if (!wasEarned) {
+    el.explain.open = false;
+  }
+  el.notPossible.textContent = scenario.notPossible;
+  el.settle.textContent = scenario.settle;
+  el.writePrompt.textContent = scenario.writePrompt;
+}
+
+function repaint() {
+  const scenario = currentScenario();
+  const gates = pageGates({
+    locked: state.prediction.locked,
+    n: state.run.outcomes.length,
+    explainEarned: state.explainEarned,
+  });
+  renderScenario(scenario);
+  renderPrediction();
+  const shown = renderStats(scenario, gates);
+  renderPlayControls(gates);
+  renderChart(scenario, shown, gates);
+  renderRecap(scenario, shown);
+  renderExplain(scenario, gates);
+  return shown;
+}
+
+function chooseScenario(id) {
+  if (id === state.scenarioId) return;
+  state.scenarioId = id;
+  state.run = createRun({ scenarioId: id, seed: state.seed });
+  state.prediction = freshPrediction();
+  el.predictionNumber.value = "";
+  resetSeedBox();
+  repaint();
+  announce(narrateGameChange(currentScenario()));
+}
+
+function lockPrediction() {
+  const { value } = typedPrediction();
+  if (state.prediction.locked || value === null || state.prediction.canEqual === null) return;
+  state.prediction = { number: value, canEqual: state.prediction.canEqual, locked: true };
+  repaint();
+  announce(narrateLock(currentScenario(), state.prediction));
+  el.playOne.focus();
+}
+
+function play(button) {
+  const count = Number(button.dataset.plays);
+  if (!state.prediction.locked) return;
+  if (count > 1 && state.run.outcomes.length === 0) return;
+  const earnedBefore = state.explainEarned;
+  const result = playMany(state.run, count);
+  const shown = repaint();
+  const scenario = currentScenario();
+  let message;
+  if (result.added === 0) {
+    message = `This run has reached the ${formatCount(MAX_PLAYS)}-play limit. Start over to play again.`;
+  } else if (count === 1) {
+    message = narrateSingle(scenario, shown);
+  } else {
+    message = narrateBatch(scenario, shown, result);
+  }
+  announce(!earnedBefore && state.explainEarned ? `${message} ${UNLOCK_SENTENCE}` : message);
+  if (button.disabled) el.startOver.focus();
+}
+
+function startOver() {
+  state.run = createRun({ scenarioId: state.scenarioId, seed: state.seed });
+  resetSeedBox();
+  repaint();
+  announce("Run cleared. Your prediction is still locked. Press Play 1 to start again.");
+  el.playOne.focus();
+}
+
+el.scenarioButtons.forEach((button) => {
+  button.addEventListener("click", () => chooseScenario(button.dataset.scenario));
+});
+el.predictionNumber.addEventListener("input", renderPrediction);
+el.equalButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    if (state.prediction.locked) return;
+    state.prediction.canEqual = button.dataset.equal === "yes";
+    renderPrediction();
+  });
+});
+el.predictionForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  lockPrediction();
+});
+el.playButtons.forEach((button) => {
+  button.addEventListener("click", () => play(button));
+});
+el.startOver.addEventListener("click", startOver);
+
+el.seedForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    state.seed = normalizeSeed(el.seedInput.value);
+    el.seedInput.value = String(state.seed);
+    state.run = createRun({ scenarioId: state.scenarioId, seed: state.seed });
+    repaint();
+    announce(state.prediction.locked
+      ? `Run restarted with seed ${state.seed}. Your prediction is still locked. Press Play 1 to begin.`
+      : `Seed set to ${state.seed}. Lock in a prediction to start playing.`);
+  } catch (error) {
+    el.seedInput.setCustomValidity(error.message);
+    el.seedInput.reportValidity();
+    announce(error.message);
+  }
+});
+el.seedInput.addEventListener("input", () => el.seedInput.setCustomValidity(""));
+
+if (typeof narrowQuery.addEventListener === "function") {
+  narrowQuery.addEventListener("change", repaint);
+} else if (typeof narrowQuery.addListener === "function") {
+  narrowQuery.addListener(repaint);
+}
+
+repaint();
+</script>
+</body>
+</html>

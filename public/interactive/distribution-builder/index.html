@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution Builder</title>
+<style>
+:root {
+  color-scheme: light;
+  /* Lines of text reserved for blocks whose wording changes after interaction, so the page keeps
+     one height in a fixed-height frame. Wide tier: columns about 440px or more. */
+  --l-total: 1;
+  --l-note: 4;
+  --l-reason: 3;
+  --l-xcounts: 1;
+  --l-recap: 2;
+  --l-equal: 3;
+  --l-mode: 3;
+}
+* { box-sizing: border-box; }
+html { background: #ffffff; }
+body {
+  margin: 0;
+  color: #202124;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+main { width: min(100%, 1040px); margin: 0 auto; padding: 12px 18px 20px; }
+p { margin: 0 0 0.6rem; }
+h1 {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid #4a3466;
+  color: #1f3864;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+h2 { margin: 0 0 0.45rem; color: #1f3864; font-size: 1.12rem; line-height: 1.25; }
+h3 { margin: 0.6rem 0 0.3rem; color: #1f3864; font-size: 1rem; }
+button, input { font: inherit; }
+button {
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8798;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #eef3f8; }
+button:disabled { cursor: not-allowed; color: #4b5563; background: #eceff3; border-color: #c4cad3; }
+button.primary { color: #ffffff; background: #1f3864; border-color: #1f3864; }
+button.primary:hover:not(:disabled) { background: #2b4a80; }
+button.primary:disabled { color: #4b5563; background: #e3e7ed; border-color: #c4cad3; }
+input[type="text"] {
+  min-height: 40px;
+  padding: 0.4rem 0.5rem;
+  color: #202124;
+  background: #ffffff;
+  border: 1px solid #7b8798;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+input[readonly] { background: #eceff3; }
+input[aria-invalid="true"] { border: 2px solid #9b1c1c; background: #fdf3f3; }
+button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px #202124;
+}
+label { color: #1f3864; font-weight: 700; }
+.lead { color: #3f4854; }
+.card {
+  margin: 0 0 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+.builder { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 12px; align-items: start; }
+.builder > * { min-width: 0; }
+.field { display: grid; gap: 3px; margin-bottom: 0.55rem; }
+.field input { width: 100%; }
+.starters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.45rem; }
+.note { margin: 0 0 0.45rem; color: #4b5563; font-size: 0.88rem; }
+.rows { margin: 0 0 0.5rem; padding: 0; list-style: none; }
+/* One row is 0.7rem of padding, a 40px (2.5rem) line of controls, and a 1px border. */
+.row { padding: 0.35rem 0; border-top: 1px solid #e6e9ee; }
+.row-inputs {
+  display: grid;
+  grid-template-columns: 1.5rem auto minmax(3.5rem, 1fr) auto minmax(3.5rem, 1fr) auto;
+  grid-template-areas: "num xl xi pl pi rm";
+  gap: 6px;
+  align-items: center;
+}
+.row-number { grid-area: num; color: #4b5563; text-align: right; font-variant-numeric: tabular-nums; }
+.row-inputs .lx { grid-area: xl; }
+.row-inputs .ix { grid-area: xi; }
+.row-inputs .lp { grid-area: pl; }
+.row-inputs .ip { grid-area: pi; }
+.row-inputs .remove { grid-area: rm; }
+.row-inputs label { white-space: nowrap; }
+.row-inputs input { width: 100%; min-width: 0; }
+.row-msgs { margin: 0.25rem 0 0 2rem; color: #8a1c1c; font-size: 0.88rem; overflow-wrap: anywhere; }
+.row-msgs span { display: block; }
+.row-msgs span:empty { display: none; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.row-actions .note { margin: 0; }
+/* Empty room for the rows a student may still add, up to six, so adding rows does not grow the page. */
+.row-reserve { height: calc(var(--reserve, 3) * (3.2rem + 1px)); }
+.total-line { min-height: calc(var(--l-total) * 1.45em); margin-bottom: 0.3rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.checks { margin: 0 0 0.45rem; padding: 0; list-style: none; }
+.checks li {
+  margin: 0 0 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-left: 5px solid #7b8798;
+  background: #f4f6f9;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.checks li[data-state="met"] { border-left-color: #2d6a4f; background: #edf8f1; }
+.checks li[data-state="unmet"] { border-left-color: #9b1c1c; background: #fdf0f0; }
+.check-name { display: block; color: #1f3864; font-weight: 700; }
+.check-status { display: block; }
+.check-note { min-height: calc(var(--l-note) * 1.45em); margin: 0; color: #3f4854; font-size: 0.9rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.guess-row { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; margin-top: 0.25rem; }
+.guess-row input { flex: 1 1 6rem; width: 6rem; min-width: 4rem; max-width: 9rem; }
+.guess-row button { flex: none; }
+.reason { min-height: calc(var(--l-reason) * 1.45em); margin: 0.45rem 0 0; color: #4b5563; font-size: 0.9rem; overflow-wrap: anywhere; }
+.status { min-height: calc(2 * 1.45em); margin-bottom: 0.55rem; color: #3f4854; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* Before the first Compute, and whenever the table is invalid, the results stay laid out but
+   invisible (their text is cleared), so the frame height does not change when they appear. */
+#results-body[hidden] { display: block !important; visibility: hidden; }
+.results-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.results-layout > * { min-width: 0; }
+.x-counts { min-height: calc(var(--l-xcounts) * 1.45em); overflow-wrap: anywhere; }
+.stats { display: grid; gap: 4px; margin: 0 0 0.55rem; }
+.stat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 10px;
+  min-width: 0;
+  padding: 0.3rem 0.55rem;
+  background: #f4f6f9;
+  border-left: 4px solid #1f3864;
+}
+.stat dt { color: #4b5563; font-size: 0.9rem; }
+.stat dd { min-height: 1.45em; margin: 0 0 0 auto; color: #1f3864; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.recap { min-height: calc(var(--l-recap) * 1.45em + 0.9rem); padding: 0.45rem 0.6rem; border-left: 5px solid #4a3466; background: #f5f2f9; font-variant-numeric: tabular-nums; }
+.equal { min-height: calc(var(--l-equal) * 1.45em); font-variant-numeric: tabular-nums; }
+.table-wrap { margin: 0 0 0.45rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { margin-bottom: 0.25rem; color: #4b5563; font-size: 0.88rem; text-align: left; }
+th, td { padding: 0.28rem 0.45rem; border: 1px solid #c7d0dd; text-align: right; white-space: nowrap; }
+thead th { color: #ffffff; background: #1f3864; }
+tfoot th, tfoot td { background: #eef3f8; font-weight: 700; }
+.mode-note { min-height: calc(var(--l-mode) * 1.45em); }
+/* Room for the work-table rows not yet filled, up to six. */
+.table-reserve { height: calc(var(--reserve, 6) * (0.56rem + 1.45rem + 1px)); }
+.chart { display: block; width: 100%; max-width: 100%; height: 270px; }
+.chart text {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  fill: #202124;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+pre {
+  margin: 0 0 0.45rem;
+  padding: 0.5rem 0.65rem;
+  overflow-x: auto;
+  background: #f6f8fa;
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.r-code { min-height: calc(8 * 0.86rem * 1.4 + 1rem + 2px); }
+.r-out { min-height: calc(4 * 0.86rem * 1.4 + 1rem + 2px); }
+/* While "Show what R prints" is closed, hold the room its four output lines take when open. */
+.r-reserve { height: 0; }
+#r-details:not([open]) + .r-reserve { height: calc(0.35rem + 4 * 0.86rem * 1.4 + 1rem + 2px + 0.45rem); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+details summary { color: #1f3864; font-weight: 700; cursor: pointer; }
+details[open] summary { margin-bottom: 0.35rem; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.noscript-panel table { max-width: 32rem; }
+[hidden] { display: none !important; }
+
+/* Mid tier: two narrow columns. */
+@media (min-width: 701px) and (max-width: 999px) {
+  :root { --l-total: 2; --l-note: 5; --l-reason: 4; --l-xcounts: 2; --l-recap: 3; --l-equal: 4; --l-mode: 4; }
+}
+@media (max-width: 700px) {
+  main { padding: 10px 12px 18px; }
+  .builder { grid-template-columns: 1fr; }
+  .results-layout { grid-template-columns: 1fr; }
+}
+/* Small tier: one narrow column. */
+@media (max-width: 560px) {
+  :root { --l-total: 2; --l-note: 4; --l-reason: 3; --l-xcounts: 2; --l-recap: 3; --l-equal: 4; --l-mode: 4; }
+}
+@media (max-width: 480px) {
+  .row-inputs { grid-template-columns: 1.2rem auto minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 4px; }
+  .row-inputs input { padding-inline: 0.4rem; }
+  .row-inputs .remove { padding-inline: 0.45rem; }
+  .row-msgs { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<!--
+  Misconception targeted (from the spec): "the two requirements are a formality; a probability
+  table is just numbers."
+  How the interaction targets it: the page checks every row and the running total while the
+  student types, says why a broken requirement matters, and it refuses to compute E(X), the
+  variance, the chart, or the R output until the table meets both requirements and lists each
+  value once, with the student's own guess for E(X) committed first.
+  This widget uses no randomness, so there is no seed and no RNG.
+-->
+<main>
+  <h1>Distribution Builder</h1>
+  <p class="lead">Type each value of X and its probability p(x). The page checks the two requirements while you type, and it will not compute anything from a table that breaks them.</p>
+
+  <noscript>
+    <style>.interactive-content { display: none !important; }</style>
+    <section class="card noscript-panel" aria-labelledby="noscript-title">
+      <h2 id="noscript-title">Distribution Builder without JavaScript</h2>
+      <p>This tool needs JavaScript to check your own table. Here are the rules it checks and one table worked in full.</p>
+      <p><strong>Requirement 1:</strong> p(x) is at least 0 for every value x. <strong>Requirement 2:</strong> the probabilities add to exactly 1. A table also lists each value of X only once.</p>
+      <p>Formulas: E(X) = &mu; = &Sigma; x p(x). The variance is &sigma;<sup>2</sup> = &Sigma; (x &minus; &mu;)<sup>2</sup> p(x). The standard deviation &sigma; is the square root of the variance.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>X = the number of heads in two tosses of a fair coin</caption>
+          <thead><tr><th scope="col">x</th><th scope="col">p(x)</th><th scope="col">x p(x)</th><th scope="col">(x &minus; &mu;)<sup>2</sup> p(x)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>1/4</td><td>0</td><td>1/4</td></tr>
+            <tr><td>1</td><td>1/2</td><td>1/2</td><td>0</td></tr>
+            <tr><td>2</td><td>1/4</td><td>1/2</td><td>1/4</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>1</td><td>1</td><td>1/2</td></tr></tfoot>
+        </table>
+      </div>
+      <p>Both requirements hold: every p(x) is at least 0, and 1/4 + 1/2 + 1/4 = 1. So E(X) = 1, the variance is 1/2, and the standard deviation is the square root of 1/2, about 0.7071. One standard deviation on each side of the mean runs from about 0.2929 to about 1.7071.</p>
+      <p>E(X) = 1 is one of the values. X can equal it, but it is still a long-run average, not a prediction of the next value.</p>
+    </section>
+  </noscript>
+
+  <div class="interactive-content">
+    <div class="builder">
+      <section class="card" aria-labelledby="table-title">
+        <h2 id="table-title">Your table</h2>
+        <div class="field">
+          <label for="x-label">What does X count? (optional)</label>
+          <input id="x-label" type="text" maxlength="80" autocomplete="off" placeholder="for example, heads in two tosses">
+        </div>
+        <div class="starters" role="group" aria-label="Starter tables">
+          <button type="button" id="starter-coins">Two coin tosses</button>
+          <button type="button" id="starter-mistake">A table with a mistake</button>
+          <button type="button" id="starter-clear">Clear</button>
+        </div>
+        <p class="note">Type decimals such as 0.25 or fractions such as 1/4. Fractions stay exact. Blank rows are ignored.</p>
+        <ol class="rows" id="rows" aria-label="Rows of the table"></ol>
+        <div class="row-actions">
+          <button type="button" id="add-row">Add a row</button>
+          <p class="note" id="row-count">3 of 12 rows.</p>
+        </div>
+        <div class="row-reserve" id="row-reserve"></div>
+      </section>
+
+      <div>
+        <section class="card" aria-labelledby="check-title">
+          <h2 id="check-title">Requirements check</h2>
+          <p class="total-line" id="total-line">Enter probabilities to see what they add to.</p>
+          <ul class="checks">
+            <li id="check-1" data-state="waiting"><span class="check-name">Requirement 1: every p(x) is at least 0</span><span class="check-status" id="check-1-status">Waiting for probabilities.</span></li>
+            <li id="check-2" data-state="waiting"><span class="check-name">Requirement 2: the probabilities add to exactly 1</span><span class="check-status" id="check-2-status">Waiting for probabilities.</span></li>
+            <li id="check-3" data-state="waiting"><span class="check-name">Each value of X is listed once</span><span class="check-status" id="check-3-status">Waiting for values of X.</span></li>
+          </ul>
+          <p class="check-note" id="check-note">Why these rules: each observation of X lands on exactly one value in the table, so no p(x) can be negative and together they must add to exactly 1.</p>
+        </section>
+
+        <section class="card" aria-labelledby="predict-title">
+          <h2 id="predict-title">Predict first</h2>
+          <form id="guess-form" novalidate>
+            <label for="guess">Where do you think the balance point is? Your guess for E(X):</label>
+            <div class="guess-row">
+              <input id="guess" type="text" autocomplete="off" spellcheck="false" aria-describedby="compute-reason">
+              <button type="submit" class="primary" id="compute" disabled>Compute</button>
+              <button type="button" id="new-guess" hidden>Make a new guess</button>
+            </div>
+            <p class="reason" id="compute-reason">Compute stays off until the table meets both requirements and you enter a guess.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <section class="card results" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p class="status" id="status">Results appear after you press Compute.</p>
+      <p class="sr-only" id="announcer" aria-live="polite"></p>
+      <div id="results-body" hidden>
+        <div class="results-layout">
+          <div>
+            <p class="x-counts" id="x-counts"></p>
+            <dl class="stats">
+              <div class="stat"><dt>E(X), the mean</dt><dd id="stat-mean"></dd></div>
+              <div class="stat"><dt>Variance</dt><dd id="stat-var"></dd></div>
+              <div class="stat"><dt>Standard deviation</dt><dd id="stat-sd"></dd></div>
+            </dl>
+            <p class="recap" id="guess-recap"></p>
+            <p class="equal" id="equal-sentence"></p>
+            <div class="table-wrap">
+              <table>
+                <caption>Work table</caption>
+                <thead><tr><th scope="col">x</th><th scope="col">p(x)</th><th scope="col">x p(x)</th><th scope="col">(x &minus; &mu;)<sup>2</sup> p(x)</th></tr></thead>
+                <tbody id="work-body"></tbody>
+                <tfoot><tr><th scope="row">Total</th><td id="total-p"></td><td id="total-xp"></td><td id="total-dev"></td></tr></tfoot>
+              </table>
+            </div>
+            <p class="note mode-note" id="mode-note"></p>
+            <div class="table-reserve" id="table-reserve"></div>
+          </div>
+          <div>
+            <svg id="chart" class="chart" viewBox="0 0 640 270" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Bar chart of p(x) with the balance point E(X)</title>
+              <desc id="chart-desc">No distribution is drawn yet. After a valid table and a guess, this chart shows a bar for p(x) at each value of X, a dashed line at the balance point E(X), and the one standard deviation interval marked on the axis.</desc>
+              <g id="chart-layer"></g>
+            </svg>
+            <h3>Same calculation in R</h3>
+            <pre class="r-code"><code id="r-code"></code></pre>
+            <details id="r-details">
+              <summary id="r-summary">Show what R prints</summary>
+              <pre class="r-out"><code id="r-output"></code></pre>
+            </details>
+            <div class="r-reserve"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import {
+  CHART,
+  MAX_ROWS,
+  RESERVE_ROWS,
+  START_ROWS,
+  STARTERS,
+  assertResults,
+  chartModel,
+  checkNote,
+  computeControl,
+  computeDistribution,
+  describeChart,
+  expectationSentence,
+  formatValue,
+  guessSentence,
+  modeNote,
+  parseEntry,
+  rCode,
+  readinessAnnouncement,
+  resultsView,
+  rPrintedLines,
+  sdWords,
+  starterValuesKept,
+  tableKey,
+  validateTable,
+  valueWords,
+  xText,
+} from "./core.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const byId = (id) => document.getElementById(id);
+const el = {
+  xLabel: byId("x-label"),
+  rows: byId("rows"),
+  addRow: byId("add-row"),
+  rowCount: byId("row-count"),
+  rowReserve: byId("row-reserve"),
+  totalLine: byId("total-line"),
+  checks: [1, 2, 3].map((n) => ({ item: byId(`check-${n}`), status: byId(`check-${n}-status`) })),
+  checkNote: byId("check-note"),
+  guessForm: byId("guess-form"),
+  guess: byId("guess"),
+  compute: byId("compute"),
+  newGuess: byId("new-guess"),
+  computeReason: byId("compute-reason"),
+  status: byId("status"),
+  announcer: byId("announcer"),
+  resultsBody: byId("results-body"),
+  xCounts: byId("x-counts"),
+  statMean: byId("stat-mean"),
+  statVar: byId("stat-var"),
+  statSd: byId("stat-sd"),
+  guessRecap: byId("guess-recap"),
+  equalSentence: byId("equal-sentence"),
+  workBody: byId("work-body"),
+  totalP: byId("total-p"),
+  totalXp: byId("total-xp"),
+  totalDev: byId("total-dev"),
+  modeNote: byId("mode-note"),
+  tableReserve: byId("table-reserve"),
+  chart: byId("chart"),
+  chartDesc: byId("chart-desc"),
+  chartLayer: byId("chart-layer"),
+  rCode: byId("r-code"),
+  rOutput: byId("r-output"),
+};
+
+const blankRows = (count) => Array.from({ length: count }, () => ({ x: "", p: "" }));
+const state = {
+  rows: blankRows(START_ROWS),
+  computed: false,
+  guess: null,
+  guessKey: "",
+  result: null,
+  labelFromStarter: false,
+  chartWidth: 0,
+  lastReason: "",
+  announceTimer: 0,
+  lastAnnounced: "",
+};
+
+function say(text, immediate = false) {
+  clearTimeout(state.announceTimer);
+  const speak = () => {
+    if (!immediate && text === state.lastAnnounced) return;
+    state.lastAnnounced = text;
+    el.announcer.textContent = text;
+  };
+  if (immediate) speak();
+  else state.announceTimer = setTimeout(speak, 800);
+}
+
+const reserve = (node, count) => node.style.setProperty("--reserve", String(Math.max(0, count)));
+
+function buildRows() {
+  el.rows.textContent = "";
+  state.rows.forEach((row, index) => {
+    const n = index + 1;
+    const item = document.createElement("li");
+    item.className = "row";
+    item.innerHTML = `<div class="row-inputs">
+        <span class="row-number" aria-hidden="true">${n}</span>
+        <label class="lx" for="x-${n}">x<span class="sr-only"> in row ${n}</span></label>
+        <input class="ix" id="x-${n}" type="text" autocomplete="off" spellcheck="false" data-field="x" data-index="${index}" aria-describedby="x-msg-${n}">
+        <label class="lp" for="p-${n}">p(x)<span class="sr-only"> in row ${n}</span></label>
+        <input class="ip" id="p-${n}" type="text" autocomplete="off" spellcheck="false" data-field="p" data-index="${index}" aria-describedby="p-msg-${n} total-line">
+        <button type="button" class="remove" id="remove-${n}" data-index="${index}" aria-label="Remove row ${n}">Remove</button>
+      </div>
+      <div class="row-msgs" id="msgs-${n}" hidden><span id="x-msg-${n}"></span><span id="p-msg-${n}"></span></div>`;
+    item.querySelector(".ix").value = row.x;
+    item.querySelector(".ip").value = row.p;
+    item.querySelector(".remove").disabled = state.rows.length === 1;
+    el.rows.appendChild(item);
+  });
+  const count = state.rows.length;
+  el.addRow.disabled = count >= MAX_ROWS;
+  if (count >= MAX_ROWS) el.rowCount.textContent = `${MAX_ROWS} of ${MAX_ROWS} rows, the most this table holds.`;
+  else if (count === 1) el.rowCount.textContent = `1 of ${MAX_ROWS} rows. A table keeps at least one row, so Remove is off.`;
+  else el.rowCount.textContent = `${count} of ${MAX_ROWS} rows.`;
+  reserve(el.rowReserve, RESERVE_ROWS - count);
+}
+
+function renderRowMessages(validation) {
+  validation.rows.forEach((row) => {
+    const n = row.rowNumber;
+    const xInput = byId(`x-${n}`);
+    const pInput = byId(`p-${n}`);
+    if (!xInput || !pInput) return;
+    byId(`x-msg-${n}`).textContent = row.xMessage ? `x: ${row.xMessage}` : "";
+    byId(`p-msg-${n}`).textContent = row.pMessage ? `p(x): ${row.pMessage}` : "";
+    xInput.setAttribute("aria-invalid", String(Boolean(row.xMessage)));
+    pInput.setAttribute("aria-invalid", String(Boolean(row.pMessage)));
+    byId(`msgs-${n}`).hidden = !(row.xMessage || row.pMessage);
+  });
+}
+
+function renderChecks(validation) {
+  el.totalLine.textContent = validation.totalText;
+  [validation.requirement1, validation.requirement2, validation.distinct].forEach((check, index) => {
+    el.checks[index].item.dataset.state = check.state;
+    el.checks[index].status.textContent = check.text;
+  });
+  el.checkNote.textContent = checkNote(validation, el.xLabel.value);
+}
+
+function renderComputeControl(validation, guess) {
+  const control = computeControl(validation, guess, state.computed);
+  el.compute.disabled = control.disabled;
+  el.compute.hidden = control.computeHidden;
+  el.newGuess.hidden = control.newGuessHidden;
+  el.guess.readOnly = control.readOnly;
+  el.guess.setAttribute("aria-invalid", String(control.guessInvalid));
+  el.computeReason.textContent = control.reason;
+}
+
+function clearResults(description) {
+  el.resultsBody.hidden = true;
+  [el.xCounts, el.statMean, el.statVar, el.statSd, el.guessRecap, el.equalSentence, el.workBody, el.totalP, el.totalXp,
+    el.totalDev, el.modeNote, el.rCode, el.rOutput, el.chartLayer].forEach((node) => {
+    node.textContent = "";
+  });
+  reserve(el.tableReserve, RESERVE_ROWS);
+  el.chartDesc.textContent = description;
+}
+
+function drawSvg(name, attributes, text) {
+  const node = document.createElementNS(SVG_NS, name);
+  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+  if (text !== undefined) node.textContent = text;
+  el.chartLayer.appendChild(node);
+  return node;
+}
+
+function drawChart(result) {
+  state.chartWidth = Math.round(el.chart.getBoundingClientRect().width);
+  const model = chartModel(result, state.guess, state.chartWidth);
+  const r = (value) => Math.round(value * 10) / 10;
+  el.chart.setAttribute("viewBox", `0 0 ${model.width} ${model.height}`);
+  el.chartLayer.textContent = "";
+  drawSvg("line", { x1: CHART.edge, x2: model.width - CHART.edge, y1: CHART.base, y2: CHART.base, stroke: "#4b5563", "stroke-width": 1.5 });
+  model.bars.forEach((bar) => {
+    drawSvg("rect", { x: r(bar.x), y: r(bar.y), width: r(bar.width), height: r(bar.height), fill: "#c5d3e8", stroke: "#1f3864", "stroke-width": 1 });
+  });
+  const sd = model.sd;
+  drawSvg("line", { x1: r(sd.x1), x2: r(sd.x2), y1: CHART.sdY, y2: CHART.sdY, stroke: "#2d6a4f", "stroke-width": 3 });
+  [sd.x1, sd.x2].forEach((x) => drawSvg("line", { x1: r(x), x2: r(x), y1: CHART.sdY - 8, y2: CHART.sdY + 8, stroke: "#2d6a4f", "stroke-width": 2 }));
+  const mean = model.mean;
+  drawSvg("line", { x1: r(mean.cx), x2: r(mean.cx), y1: CHART.meanLineTop, y2: CHART.base, stroke: "#8a3b00", "stroke-width": 2.5, "stroke-dasharray": "7 4" });
+  drawSvg("polygon", { points: `${r(mean.cx)},${CHART.base + 1} ${r(mean.cx - 9)},${CHART.base + 16} ${r(mean.cx + 9)},${CHART.base + 16}`, fill: "#8a3b00" });
+  if (model.guess && model.guess.cx !== undefined) {
+    drawSvg("line", { x1: r(model.guess.cx), x2: r(model.guess.cx), y1: CHART.guessLineTop, y2: CHART.base, stroke: "#4a3466", "stroke-width": 2, "stroke-dasharray": "2 4" });
+  }
+  // Text last, so its white halo keeps every label readable over the lines.
+  const label = (item, extra = {}) => drawSvg("text", { x: r(item.x), y: item.y, "text-anchor": "middle", ...extra }, item.text);
+  model.bars.forEach((bar) => {
+    if (bar.pLabel) label(bar.pLabel);
+    if (bar.xLabel) label(bar.xLabel);
+  });
+  label(mean.label, { "font-weight": 700 });
+  if (model.guess) label(model.guess.label);
+  label(sd.label);
+  el.chartDesc.textContent = `${describeChart(result)}${model.guess ? ` ${model.guess.words}` : ""}`;
+  return model;
+}
+
+function paintResults(result, sameTable) {
+  const mode = result.mode;
+  const cell = (value) => formatValue(value, mode).text;
+  const label = el.xLabel.value.trim().replace(/[.\s]+$/, "");
+  el.xCounts.textContent = label ? `X counts: ${label}.` : "";
+  el.statMean.textContent = valueWords(result.mu, mode).text;
+  el.statVar.textContent = valueWords(result.variance, mode).text;
+  el.statSd.textContent = sdWords(result);
+  el.guessRecap.textContent = guessSentence(state.guess, result, sameTable);
+  el.equalSentence.textContent = expectationSentence(result);
+
+  el.workBody.textContent = "";
+  result.entries.forEach((entry) => {
+    const tr = document.createElement("tr");
+    [xText(entry), cell(entry.p), cell(entry.xp), cell(entry.dev2p)].forEach((text, index) => {
+      const node = document.createElement(index === 0 ? "th" : "td");
+      if (index === 0) node.scope = "row";
+      node.textContent = text;
+      tr.appendChild(node);
+    });
+    el.workBody.appendChild(tr);
+  });
+  reserve(el.tableReserve, RESERVE_ROWS - result.entries.length);
+  el.totalP.textContent = cell(result.totalP);
+  el.totalXp.textContent = cell(result.totalXp);
+  el.totalDev.textContent = cell(result.totalDev2p);
+  if (el.totalXp.textContent !== cell(result.mu)) {
+    throw new Error("Invariant failed: the displayed E(X) is not the displayed total of the x p(x) column.");
+  }
+  if (el.totalDev.textContent !== cell(result.variance)) {
+    throw new Error("Invariant failed: the displayed variance is not the displayed total of the (x - mu)^2 p(x) column.");
+  }
+
+  const model = drawChart(result);
+  el.modeNote.textContent = modeNote(result, model.crowded);
+  el.rCode.textContent = rCode(result);
+  el.rOutput.textContent = rPrintedLines(result).join("\n");
+}
+
+function renderResults(validation) {
+  const view = resultsView(validation, state.computed);
+  el.status.textContent = view.status;
+  if (!view.show) {
+    clearResults(view.desc);
+    state.result = null;
+    return null;
+  }
+  el.resultsBody.hidden = true;
+  const result = computeDistribution(validation);
+  assertResults(validation, result);
+  paintResults(result, tableKey(validation) === state.guessKey);
+  el.resultsBody.hidden = false;
+  state.result = result;
+  return result;
+}
+
+function update({ announce = true } = {}) {
+  const validation = validateTable(state.rows);
+  // A starter's "What does X count?" text is cleared once the values of X are no longer the starter's.
+  if (state.labelFromStarter && !starterValuesKept(validation, STARTERS.coins.rows)) {
+    el.xLabel.value = "";
+    state.labelFromStarter = false;
+  }
+  renderRowMessages(validation);
+  renderChecks(validation);
+  renderComputeControl(validation, parseEntry(el.guess.value, "x"));
+  const result = renderResults(validation);
+  if (announce) {
+    let text;
+    if (!state.computed) text = readinessAnnouncement(validation);
+    else if (!result) text = `Results hidden. ${validation.problem}`;
+    else {
+      const earlier = tableKey(validation) === state.guessKey ? "" : " Your guess was for an earlier table.";
+      text = `Results updated. E(X) is ${valueWords(result.mu, result.mode).text}. The standard deviation is ${sdWords(result)}.${earlier}`;
+    }
+    say(text);
+  }
+  return { validation, result };
+}
+
+function resetPrediction() {
+  state.computed = false;
+  state.guess = null;
+  state.guessKey = "";
+  el.guess.value = "";
+  el.guess.readOnly = false;
+}
+
+function loadRows(rows, label) {
+  state.rows = rows.map((row) => ({ x: row.x, p: row.p }));
+  while (state.rows.length < START_ROWS) state.rows.push({ x: "", p: "" });
+  el.xLabel.value = label;
+  state.labelFromStarter = Boolean(label);
+  resetPrediction();
+  buildRows();
+  return update({ announce: false });
+}
+
+el.rows.addEventListener("input", (event) => {
+  const input = event.target;
+  if (!input.dataset || !input.dataset.field) return;
+  state.rows[Number(input.dataset.index)][input.dataset.field] = input.value;
+  update();
+});
+
+el.rows.addEventListener("click", (event) => {
+  const button = event.target.closest("button.remove");
+  if (!button || state.rows.length <= 1) return;
+  const index = Number(button.dataset.index);
+  state.rows.splice(index, 1);
+  buildRows();
+  update({ announce: false });
+  byId(`x-${Math.min(index, state.rows.length - 1) + 1}`).focus();
+  say(`Row ${index + 1} removed. The table now has ${state.rows.length} ${state.rows.length === 1 ? "row" : "rows"}.`, true);
+});
+
+el.addRow.addEventListener("click", () => {
+  if (state.rows.length >= MAX_ROWS) return;
+  state.rows.push({ x: "", p: "" });
+  buildRows();
+  update({ announce: false });
+  byId(`x-${state.rows.length}`).focus();
+  if (state.rows.length === MAX_ROWS) say(el.rowCount.textContent, true);
+});
+
+byId("starter-coins").addEventListener("click", () => {
+  const { validation } = loadRows(STARTERS.coins.rows, STARTERS.coins.label);
+  say(`Loaded two coin tosses. ${validation.totalText} Enter your guess for E(X), then Compute.`, true);
+});
+
+byId("starter-mistake").addEventListener("click", () => {
+  const { validation } = loadRows(STARTERS.mistake.rows, STARTERS.mistake.label);
+  say(`Loaded a table with a mistake. ${validation.totalText} ${el.checkNote.textContent}`, true);
+});
+
+byId("starter-clear").addEventListener("click", () => {
+  loadRows(blankRows(START_ROWS), "");
+  byId("x-1").focus();
+  say("Table cleared.", true);
+});
+
+el.xLabel.addEventListener("input", () => {
+  state.labelFromStarter = false;
+  update({ announce: false });
+});
+
+el.guess.addEventListener("input", () => {
+  update({ announce: false });
+  const reason = el.computeReason.textContent;
+  if (reason !== state.lastReason) {
+    state.lastReason = reason;
+    say(reason);
+  }
+});
+
+// Enter does nothing while Compute is off, so say why instead.
+el.guess.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || !el.compute.disabled) return;
+  event.preventDefault();
+  say(el.computeReason.textContent, true);
+});
+
+el.guessForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (state.computed) return;
+  const validation = validateTable(state.rows);
+  const guess = parseEntry(el.guess.value, "x");
+  if (!validation.valid || guess.status !== "ok") {
+    update({ announce: false });
+    say(el.computeReason.textContent, true);
+    return;
+  }
+  state.computed = true;
+  state.guess = guess;
+  state.guessKey = tableKey(validation);
+  const { result } = update({ announce: false });
+  el.newGuess.focus();
+  say(`${guessSentence(guess, result)} The variance is ${valueWords(result.variance, result.mode).text}, and the standard deviation is ${sdWords(result)}.`, true);
+});
+
+el.newGuess.addEventListener("click", () => {
+  resetPrediction();
+  update({ announce: false });
+  el.guess.focus();
+  say("Enter a new guess for E(X). Results stay hidden until you compute again.", true);
+});
+
+// The chart is drawn in CSS pixels, so redraw it when its width changes.
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(() => {
+    const width = Math.round(el.chart.getBoundingClientRect().width);
+    if (!state.result || !width || width === state.chartWidth) return;
+    const model = drawChart(state.result);
+    el.modeNote.textContent = modeNote(state.result, model.crowded);
+  }).observe(el.chart);
+}
+
+buildRows();
+update({ announce: false });
+</script>
+</body>
+</html>
